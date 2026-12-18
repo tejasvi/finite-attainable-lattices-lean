@@ -3,9 +3,14 @@
 This file is the inventory of a Lean 4 formalization of part of the paper. Paper version: version 1 (Zenodo
 10.5281/zenodo.25136334, whose record includes the TeX source; `main.tex` sha256
 `951d83404d1cd8d483f0b3d9d7af0d96b4e511ebb5b4fb1a59a7aaec8aeb492e`); numbers and `main.tex` line numbers below
-refer to it unless stated otherwise. The record is released with version 2 of the paper: there, every formalized
+refer to it unless stated otherwise. The record accompanies version 2 of the paper: there, every formalized
 statement of version 1 is unchanged and keeps its number, except Propositions 7.1 and 7.2, which are
-Propositions 9.1 and 9.2; the last column of the table in §2 gives the numbers in version 2. Below, [10] is the
+Propositions 9.1 and 9.2; the last column of the table in §2 gives the numbers in version 2. The first version
+of this record (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper (Zenodo
+10.5281/zenodo.25381446), whose paragraph on the formalization describes that version; the present version
+adds the results of §3 (Corollary 3.2 and Lemma 3.4 in general form, and §3 for the construction of [10]), the
+last sentence of Theorem 6.7, the results of §5.3 and further results for the construction of [10] (see §1).
+Below, [10] is the
 preprint Claude (Anthropic), "A counterexample to the invariant subspace problem on ℓ²", Hexagon 2612.00240
 (reference [10] in version 2 of the paper and [7] in version 1). The Lean project is the folder `lean/`; paths
 below are relative to `lean/`.
@@ -34,6 +39,30 @@ below are relative to `lean/`.
     WOT cluster point of the normalized powers (Corollary 3.2), bounded ratios (Lemma 3.3 with `s = 1`) and
     `0 ∈ σ(A)` (Lemma 3.4)); and, for such `A` that are moreover quasinilpotent (as (Q) ensures, Lemma 3.4),
     the second part of Theorem A, so that Theorem A is formalized for them;
+  - §3 of the paper: Corollary 3.2 and Lemma 3.4 in general form; and, for any data satisfying the description
+    of the construction in §2.3 (`D_n ≥ 3` slots, `T_n` nilpotent with a cyclic vector), the facts (P1)–(P4) and
+    condition (S) of Definition 2.6 (`IsA5Construction`), Lemmas 3.1 and 3.3 and, when the operator `A` of the
+    construction is transitive, Lemma 3.4 (its second sentence under (Q)), the properties `PropsA5S` and
+    Theorems A (the second part under (Q); with Theorem 4.4 and Corollary 4.5) and B for `A`. These results take
+    from [10] exactly what the paper takes (l.174–185): the description of the construction in §2.3, the facts
+    (P1)–(P4) and the transitivity of `A` ([10, Theorem 1.1]), as hypotheses; (P5), which provides parameters
+    satisfying (S) and (Q), is not needed for them;
+  - the last sentence of Theorem 6.7 (the restrictions and compressions of `T` to the five intervals are similar
+    to `A`, `0`, `2A`, `2A`, `A`), in the general form of Remark 6.8(ii), so that Theorem 6.7 is formalized in
+    full in that form;
+  - §5.3: Proposition 5.6 (adjoining a disjoint chain) in general form, with the bound of Lemma 5.5 on `T₁` as
+    hypothesis; the class `𝒦` of Definition 5.4 (an inductive predicate), Lemma 5.5 and Theorem 5.7, and
+    Example 5.8 (i) and (iii) (`1 ⊕ 2²` with gaps `(1; 1, ∞)` and `(1; ∞, ∞)`, their duals, and the chains with
+    gaps `(1, …, 1, ∞, …, ∞, 1, …, 1)`), for every operator `A` with the properties used in §5 (`IsKBase`:
+    transitive on an infinite-dimensional space, `‖A‖ ≤ 1`, quasinilpotent, persistent powers, bounded ratios for
+    every `s`; the space separable); Example 5.8 (ii) (Boolean lattices) is a case of the second part of Theorem A;
+  - for the operator `A` of the construction (with (Q) for §5.3), when it is transitive: the properties `IsKBase`,
+    hence Theorem 5.7 and Example 5.8 (i), (iii) for `A`; the last sentence of Proposition 5.1 (`1 ⊕ 2²` with gaps
+    `1, 1, ∞`), the example of Lemma 6.5, and Theorem 6.7 including its last sentence. With these, every lemma,
+    proposition, theorem and corollary of version 1 is formalized: those whose proofs use [10] with the facts taken
+    from [10] (above) as hypotheses, except Corollary 3.2 and Proposition 5.6, which are formalized in general form
+    (for the operator of the construction their hypotheses are given by Lemma 3.1, respectively by `IsKBase` and
+    Lemma 5.5 for `𝒦`, all formalized);
   - Corollary 4.5 in general form: for a transitive operator `B` on a separable infinite-dimensional space with
     persistent powers that is quasinilpotent,
     `Lat(B ⊗ I + I ⊗ N) = {H ⊗ V : V ∈ Lat N}` for every cyclic matrix `N`, and every finite product of finite
@@ -43,23 +72,26 @@ below are relative to `lean/`.
     necessity part of Theorem 8.4 (Theorem D). With
     these, every lemma, proposition, theorem and corollary of version 1 or version 2 whose proof does not use
     [10] is formalized.
-- **Not formalized:** the results whose proofs use the transitive operator of [10] as such: that it exists
-  with the properties `PropsA5S` and, under (Q), is quasinilpotent (§2.3 and §3 of the paper derive this from
-  [10]), Remark 4.6 (products of chains under (S) alone), the class `𝒦` and the other results listed in the
-  paragraph of the introduction on the dependence on [10] (l.174–188) beyond Theorems A and B and
-  Corollary 4.5; in version 2, §7, the
-  sufficiency part of Theorem 8.4 (Theorem D) and Proposition 8.5, whose proofs use [10]; and the remarks.
-  See §4.
+- **Not formalized:** the facts that the paper takes from [10] (the description of the construction and
+  (P1)–(P5) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the remarks
+  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the example after Proposition 5.6
+  (`Lat(A ⊕ cA)`, a case of Theorem 5.7 for `C₁ ⊔ C₁`) and the discussions in §7.3 and §7.4; in version 2, §7,
+  the sufficiency part of Theorem 8.4 (Theorem D) and Proposition 8.5, whose proofs use
+  [10]. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
   (`audit/AxiomsISP.lean`). There is no `sorry`, no `axiom` and no `native_decide`.
-- **No named hypothesis** is used. Apart from Theorems A (first part) and B, the proofs of the formalized
-  results, in the paper as here, do not use [10].
+- **No named hypothesis** is used. Apart from the results for the operators of the construction of [10] (§3,
+  Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5 and Theorem 6.7 for these operators), the proofs of the
+  formalized results, in the paper as here, do not use [10].
   Proposition 4.3 and Theorem 6.2 are criteria; the paper applies them to operators built from the
-  operator of [10] (Theorems 4.4 and 6.7). Theorem 6.7 is formalized in general form: the properties of
-  `A` used by its proof (those of Lemma 6.5) and the conclusion of Lemma 6.3 for `x₁`, `U` are
-  hypotheses. Theorems A (first part) and B are formalized for every operator with the properties
-  `PropsA5S`; that the operator of [10] has these properties is proved in the paper (§3, from [10]) and is
-  not formalized.
+  operator of [10] (Theorems 4.4 and 6.7). Theorem 6.7 is formalized in general form (the properties of
+  `A` used by its proof, those of Lemma 6.5, and the conclusion of Lemma 6.3 for `x₁`, `U` are hypotheses) and
+  for the operator of the construction. Theorems A and B are formalized for every operator with the properties
+  `PropsA5S` (the second
+  part of Theorem A for quasinilpotent ones), and the paper's proof (§3) that the operator of the construction
+  of [10] has these properties is formalized from the description of the construction in §2.3, the facts
+  (P1)–(P4) and condition (S) (together `IsA5Construction` in `ISP/Spec10.lean`) and the transitivity of the
+  operator, which are hypotheses of the statements.
 
 ## 2. Paper-to-Lean key
 Statements are `def stmt_X : Prop`: those of §2 and Theorem C in `ISP/Spec.lean` (with the definitions `Lat`,
@@ -72,11 +104,23 @@ statements `douglasStmt`, `bandsStmt`, `secularStmt` and their combination `hote
 the proof), and those of Theorem A (first part) and Theorem B in `ISP/Spec6.lean` (with `ell2` and `PropsA5S`),
 those of Corollary 4.5 (general form) and the second part of Theorem A in `ISP/Spec8.lean` (with `tensorCLM`,
 `tensorOp`, `tensorSub`, `matLat`, `IsCyclicMatrix`, and the auxiliary statements `stmt_spec_sep`,
-`stmt_cor_products_lat`), and those of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
+`stmt_cor_products_lat`), those of §3 in `ISP/Spec9.lean` (general forms of Corollary 3.2 and Lemma 3.4, with
+the auxiliary statements `stmt_wot_cluster` and `stmt_props_of_primitive`) and `ISP/Spec10.lean` (for the
+construction of [10], with `blockDim`, `Blk`, `mSeq`, `A5Data`, `piSlotProj`, `viaSlot`, `xOp`, `yOp`,
+`slotProj`, `zOp`, `embedBlk`, `SatisfiesQ`, `IsA5Construction` and the auxiliary statement
+`stmt_level_estimate`), the last sentence of Theorem 6.7 in `ISP/Spec11.lean` (with `IsSimilar`), Proposition 5.6 in
+`ISP/Spec12.lean` (with `interFst`, `interSnd`, `sumFam`, `coordSub`), the class `𝒦`, Lemma 5.5 and Theorem 5.7 in
+`ISP/Spec13.lean` (with `IsKBase`, `KProps`, `KTriple`, `kOne`, `kChain`, `kBot`, `kTop`, `kUnion`, `InK`, `KGood`
+and the induction steps `stmt_K_one`, …, `stmt_K_union`), Example 5.8 and the results of §5.3 for the construction
+in `ISP/Spec14.lean` (with `AttainsWithGaps` and the auxiliary statement `stmt_isKBase_construction`), the
+results of §§5, 6 for the construction in `ISP/Spec15.lean`,
+and those of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
 `IsDimOneCover`, `IsOneCover`, `IsInfCover`, `IsCoverChain`, `IsMkInterval`, `IsDownsetIso`, `HasDim`, and the
 parts `stmt_thm_nec_a`, `stmt_thm_nec_b` of Theorem 8.1, which organize its proof). Proofs are theorems `ISP.X :
-stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB` and `stmt_thmD_nec`, which are
-about `ℓ²`, have no universe parameter). The paper letters its main theorems A, B, C in order (`\Alph` counter);
+stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB`, `stmt_thmD_nec` and those of
+`ISP/Spec10.lean`, `ISP/Spec13.lean`, `ISP/Spec14.lean`, `ISP/Spec15.lean`, which are about `ℓ²` or in `Type`, have
+no universe parameter).
+The paper letters its main theorems A, B, C in order (`\Alph` counter);
 the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of Theorem C (constraints).
 
 | Paper item | main.tex | Lean statement | Lean theorem | File | v2 |
@@ -95,14 +139,33 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 | Theorem C, last sentence | 135–136 | `stmt_thmD_fin` | `ISP.thmD_fin` | `ISP/ThmD.lean` | Theorem C |
 | Theorem 6.2 (visibility criterion): under (a)–(d), `Lat T = {0, A, B, C, H}`, a pentagon | 725–735 | `stmt_thm_visibility` | `ISP.thm_visibility` | `ISP/Sec67.lean` | Theorem 6.2 |
 | Lemma 6.3 (a Hilbert hotel for operator ranges): for injective `A` with dense, non-closed range there are `x₁ ∉ ran A` and a unitary `U` with `U(ran A) = ran A ∔ ℂ x₁ = ran [A, x₁]` | 756–762 | `stmt_lem_hotel` | `ISP.lem_hotel` | `ISP/HotelDouglas.lean`, `HotelBands.lean`, `HotelSecularReal.lean`, `HotelSecularOp.lean`, `HotelSecular.lean`, `HotelForm.lean`, `HotelAssembly.lean`, `ISP/Main.lean` | Lemma 6.3 |
-| Lemma 6.5 (disjointness of `S₁` and `cA`): for transitive `A` on `H₀ ≅ ℓ²` and `m_n → ∞` such that `A^{m_n}/‖A^{m_n}‖` has a nonzero WOT cluster point and `‖A^{m_n − 1}‖/‖A^{m_n}‖` is bounded, `x₁ ∉ ran A`, `S₁ = [[A, x₁], [0, 0]]` and `|c| > 1`: `Lat S₁ = {0, H₀ ⊕ 0, H₀ ⊕ ℂ}` and `Lat(S₁ ⊕ cA) = {L₁ ⊕ L₂ : L₁ ∈ Lat S₁, L₂ ∈ {0, H₀}}` | 814–822 | `stmt_lem_disjoint` | `ISP.lem_disjoint` | `ISP/DisjointAux.lean`, `Disjoint.lean` | Lemma 6.5 |
-| Theorem 6.7 (the pentagon), general form (Remark 6.8(ii), l.925–926): for `A` with the hypotheses of Lemma 6.5, `x₁ ∉ ran A` and a unitary `U` with `U(ran A) = ran M`, `M = [A, x₁]` (the conclusion of Lemma 6.3): `Ŵ = A⁻¹U^*M` is bounded and invertible with `MŴ⁻¹ = UA`, and `T = [[S₁, 2Ŵ⁻¹ − JU], [0, 2A]]` has `Lat T = {0, 𝒜, ℬ, 𝒞, H}`, a pentagon, with `dim 𝒜 = ∞`, `dim(ℬ ⊖ 𝒜) = 1`, `dim ℬ^⊥ = dim 𝒞 = dim 𝒞^⊥ = ∞` (the last sentence, on the operators of the five intervals, is not stated) | 854–873 | `stmt_thm_pentagon` | `ISP.thm_pentagon` | `ISP/PentagonAux.lean`, `Pentagon.lean` | Theorem 6.7 (Remark 6.8(ii)) |
+| Lemma 6.5 (disjointness of `S₁` and `cA`): for transitive `A` on `H₀ ≅ ℓ²` and `m_n → ∞` such that `A^{m_n}/‖A^{m_n}‖` has a nonzero WOT cluster point and `‖A^{m_n − 1}‖/‖A^{m_n}‖` is bounded, `x₁ ∉ ran A`, `S₁ = [[A, x₁], [0, 0]]` and `\|c\| > 1`: `Lat S₁ = {0, H₀ ⊕ 0, H₀ ⊕ ℂ}` and `Lat(S₁ ⊕ cA) = {L₁ ⊕ L₂ : L₁ ∈ Lat S₁, L₂ ∈ {0, H₀}}` | 814–822 | `stmt_lem_disjoint` | `ISP.lem_disjoint` | `ISP/DisjointAux.lean`, `Disjoint.lean` | Lemma 6.5 |
+| Theorem 6.7 (the pentagon), general form (Remark 6.8(ii), l.925–926): for `A` with the hypotheses of Lemma 6.5, `x₁ ∉ ran A` and a unitary `U` with `U(ran A) = ran M`, `M = [A, x₁]` (the conclusion of Lemma 6.3): `Ŵ = A⁻¹U^*M` is bounded and invertible with `MŴ⁻¹ = UA`, and `T = [[S₁, 2Ŵ⁻¹ − JU], [0, 2A]]` has `Lat T = {0, 𝒜, ℬ, 𝒞, H}`, a pentagon, with `dim 𝒜 = ∞`, `dim(ℬ ⊖ 𝒜) = 1`, `dim ℬ^⊥ = dim 𝒞 = dim 𝒞^⊥ = ∞` (the last sentence is in the next row) | 854–873 | `stmt_thm_pentagon` | `ISP.thm_pentagon` | `ISP/PentagonAux.lean`, `Pentagon.lean` | Theorem 6.7 (Remark 6.8(ii)) |
+| Theorem 6.7, last sentence, general form: the compressions of `T` to `𝒜`, `ℬ ⊖ 𝒜`, `ℬ^⊥`, `𝒞`, `𝒞^⊥` are similar to `A`, `0`, `2A`, `2A`, `A` | 871–872 | `stmt_thm_pentagon_last` | `ISP.thm_pentagon_last` | `ISP/PentagonLast.lean` | Theorem 6.7 |
 | Proposition 7.1 (commuting couplings split): for injective `B` on `H ≠ 0` and `0 ≠ c ≠ 1`, the graph of `((c−1)B)^{-1}` on `ran B` is a closed invariant subspace of `[[B, I], [0, cB]]` other than `0`, `H ⊕ 0`, `H ⊕ H` | 936–941 | `stmt_prop_split` | `ISP.prop_split` | `ISP/Sec67.lean` | Proposition 9.1 |
 | Proposition 7.2 (normalized polynomial sequences produce bounded intertwiners): `q_k(B₁) → 0`, `q_k(B₂) → 0` strongly and `Δ_{q_k} → W` in the WOT imply `B₁ W = W B₂` | 960–963 | `stmt_prop_certificate` | `ISP.prop_certificate` | `ISP/Sec67.lean` | Proposition 9.2 |
 | Theorem A, first part, for `A` with `PropsA5S`: for every `n ≥ 1`, `Lat 𝒥_n(A)` is the `(n+1)`-element chain `{H ⊗ span(e_1, …, e_k) : 0 ≤ k ≤ n}`, all of whose gaps are infinite-dimensional | 110–111 | `stmt_thmA_first` | `ISP.thmA_first` | `ISP/ThmAB.lean` | Theorem A |
 | Theorem A, second part, for quasinilpotent `A` with `PropsA5S`: `Lat(A ⊗ I + I ⊗ N) = {ℓ² ⊗ V : V ∈ Lat N}` for every cyclic matrix `N`; every finite product of finite chains is attainable on `ℓ² ⊗ ℂᵐ ≅ ℓ²` with all gaps infinite-dimensional | 111–113 | `stmt_thmA_second` | `ISP.thmA_second` | `ISP/ProductsAttain.lean`, `ISP/Main.lean` | Theorem A |
 | Corollary 4.5, general form: for transitive `B` with persistent powers (as in Proposition 4.3) that is quasinilpotent, `Lat(B ⊗ I + I ⊗ N) = {H ⊗ V : V ∈ Lat N}` for every cyclic `N`, and every finite product of finite chains is attained by some `B ⊗ I + I ⊗ N` with all gaps infinite-dimensional | 467–471 | `stmt_cor_products_gen` | `ISP.cor_products_gen` | `ISP/SpecSepAux.lean`, `SpecSep.lean`, `ProductsTensor.lean`, `ProductsQN.lean`, `Products.lean`, `ProductsAttain.lean`, `ISP/Main.lean` | Corollary 4.5 |
 | Theorem B (the pentagon) for `A` with `PropsA5S`: the operator `T` of Theorem 6.7 on `ℓ² = H₀ ⊕ ℂ ⊕ H₀` (with `x₁`, `U` from Lemma 6.3) has `Lat T = {0, 𝒜, ℬ, 𝒞, ℓ²} ≅ N₅`, `𝒞` the graph of `G = U^* [A, x₁]`, with gap dimensions `(∞, 1, ∞)` and `(∞, ∞)` | 123–130 | `stmt_thmB` | `ISP.thmB` | `ISP/ThmAB.lean`, `ISP/Main.lean` | Theorem B |
+| Corollary 3.2, general form: if `Re ⟨A^{m_n} ξ, ζ⟩ ≥ ‖A^{m_n}‖/2 > 0` for all `n`, then `A^{m_n}/‖A^{m_n}‖` has a WOT cluster point, and every WOT cluster point `W` has `Re ⟨W ξ, ζ⟩ ≥ 1/2` and `A W = W A`, and, for transitive `A`, `ker W = 0` and dense range | 361–364 | `stmt_cor_W_gen` | `ISP.cor_W_gen` | `ISP/WotCluster.lean` | Corollary 3.2 |
+| Lemma 3.4, general form (first sentence): a transitive operator on an infinite-dimensional space that is a norm limit of nilpotent operators is injective with dense, non-closed range, `0 ∈ σ(A)`, `A^*` is not surjective, and `A` and `A^*` have no eigenvectors | 386–389 | `stmt_abasic_gen` | `ISP.abasic_gen` | `ISP/Abasic.lean` | Lemma 3.4 |
+| Lemma 3.4, general form (the argument under (Q)): if for every `n ≥ 1` some `N_n` with `N_n^{d_n} = 0` and `R_n > 0` with `R_n ≥ ∑_{k<d_n} n^{k+1} ‖N_n^k‖` have `‖A − N_n‖ ≤ 1/(2 R_n)`, then `A` is quasinilpotent | 386–389 | `stmt_abasic_qn_gen` | `ISP.abasic_qn_gen` | `ISP/Abasic.lean` | Lemma 3.4 |
+| Lemma 3.1 (persistent powers) for data satisfying (P1)–(P4) and (S): `m_n → ∞`, and unit vectors `ξ, ζ ∈ K_1 ⊂ ℓ²` with `Re ⟨A^{m_n} ξ, ζ⟩ ≥ ‖A^{m_n}‖/2 > 0` for all `n ≥ 1` | 329–332 | `stmt_lem_persistent` | `ISP.lem_persistent` | `ISP/LevelEstimateAux.lean`, `LevelEstimate.lean`, `PersistentAux.lean`, `PersistentAux2.lean`, `Persistent.lean`, `ISP/Main.lean` | Lemma 3.1 |
+| Lemma 3.3 (bounded ratios) for such data: `sup {‖A^{m_n − s}‖/‖A^{m_n}‖ : m_n ≥ s} < ∞` for every `s` | 371–373 | `stmt_lem_ratios` | `ISP.lem_ratios` | `ISP/Ratios.lean` (with the files of Lemma 3.1), `ISP/Main.lean` | Lemma 3.3 |
+| Lemma 3.4 for such data with transitive `A` (quasinilpotence under (Q)) | 386–389 | `stmt_abasic_construction` | `ISP.abasic_construction` | `ISP/Construction.lean`, `ISP/Main.lean` | Lemma 3.4 |
+| The operator of such data has the properties `PropsA5S` if it is transitive (§3) | 324–400 | `stmt_propsA5S_of_construction` | `ISP.propsA5S_of_construction` | `ISP/Construction.lean`, `ISP/Main.lean` | §3 |
+| Theorem A, first part (Theorem 4.4), for the operator of such data, if it is transitive | 110–111, 458–461 | `stmt_thmA_first_construction` | `ISP.thmA_first_construction` | `ISP/Construction.lean`, `ISP/Main.lean` | Theorem A (Theorem 4.4) |
+| Theorem A, second part (Corollary 4.5), for the operator of such data under (Q), if it is transitive | 111–113, 467–471 | `stmt_thmA_second_construction` | `ISP.thmA_second_construction` | `ISP/Construction.lean`, `ISP/Main.lean` | Theorem A (Corollary 4.5) |
+| Theorem B for the operator of such data, if it is transitive | 123–130 | `stmt_thmB_construction` | `ISP.thmB_construction` | `ISP/Construction.lean`, `ISP/Main.lean` | Theorem B |
+| Proposition 5.6 (adjoining a disjoint chain), general form: for `A` transitive on a separable infinite-dimensional space with `‖A‖ ≤ 1`, persistent powers and bounded ratios for every `s`, and `T₁` with the bound of Lemma 5.5, every `M ∈ Lat(T₁ ⊕ 𝒥_n(cA))` (`c > c_*`) is `(M ∩ K₁) ⊕ (M ∩ K₂)`; if `T₁` realizes `P₁`, then `T₁ ⊕ 𝒥_n(cA)` realizes `P₁ ⊔ C_n` | 618–622 | `stmt_prop_disjoint_gen` | `ISP.prop_disjoint_gen` | `ISP/DisjointChainAux.lean`, `DisjointChainSplit.lean`, `DisjointChainReal.lean`, `DisjointChain.lean` | Proposition 5.6 |
+| Lemma 5.5 and Theorem 5.7 (the class `𝒦` of Definition 5.4), general form: for `(P, T, c_*) ∈ 𝒦` (with `A` as in §5), the bound of Lemma 5.5; `T` is quasinilpotent and realizes `P`; vectors as in (K3) exist; the gaps are one-dimensional for the points of (K1), (K3) and infinite-dimensional for the points of the chains of (K2), (K4) | 580–596, 601–607, 661–665 | `stmt_thm_K` | `ISP.thm_K` | `ISP/KClassBase.lean`, `KClassChain.lean`, `KClassStep.lean` (with Proposition 5.6), `ISP/Main2.lean` | Definition 5.4, Lemma 5.5, Theorem 5.7 |
+| Theorem 5.7 for the class `𝒦` built from the operator of data satisfying (P1)–(P4), (S) and (Q), if it is transitive | 661–665 | `stmt_thm_K_construction` | `ISP.thm_K_construction` | `ISP/KConstruction.lean`, `ISP/Main2.lean` | Theorem 5.7 |
+| Example 5.8 (i) and (iii), general form: `1 ⊕ 2²` with gaps `(1; 1, ∞)` and `(1; ∞, ∞)`, their duals, and the chains with gaps `(1, …, 1, ∞, …, ∞, 1, …, 1)` are attainable | 678–692 | `stmt_ex_K` | `ISP.ex_K` | `ISP/KExamplesAux.lean`, `KExamples.lean`, `ISP/Main2.lean` | Example 5.8 |
+| Example 5.8 (i) and (iii) for the operator of data satisfying (P1)–(P4), (S) and (Q), if it is transitive | 678–692 | `stmt_ex_K_construction` | `ISP.ex_K_construction` | `ISP/KConstruction.lean`, `ISP/Main2.lean` | Example 5.8 |
+| Proposition 5.1, last sentence, for the operator of data satisfying (P1)–(P4) and (S), if it is transitive: `1 ⊕ 2²` with gap dimensions `1, 1, ∞` | 517–518 | `stmt_prop_V_construction` | `ISP.prop_V_construction` | `ISP/ConstructionV1.lean` | Proposition 5.1 |
+| Lemma 6.5 for the operator of such data (its parenthetical example) | 814–822 | `stmt_lem_disjoint_construction` | `ISP.lem_disjoint_construction` | `ISP/ConstructionV1.lean` | Lemma 6.5 |
+| Theorem 6.7, including its last sentence, for the operator of such data, if it is transitive | 854–873 | `stmt_thm_pentagon_construction` | `ISP.thm_pentagon_construction` | `ISP/ConstructionV1.lean` | Theorem 6.7 |
 | Theorem 8.1 (one-dimensional gaps; new in version 2): for finite `Lat T` and a `1`-cover `x ⋖ x'` with eigenvalue `λ`: (a) if `x ≤ y` and `x' ≰ y`, then `[x, x' ∨ y] ≅ [x, y] × 2` via `w ↦ w`, `w ↦ w ∨ x'`, every `w ⋖ w ∨ x'` is a `1`-cover with eigenvalue `λ`, and no `1`-cover in `[x, y]` has eigenvalue `λ`; (b) dually for `z ≤ x'`, `z ≰ x`; for quasinilpotent `T`, every cover in these intervals is an `∞`-cover | — | `stmt_thm_nec` | `ISP.thm_nec` | `ISP/NecA.lean`, `NecB.lean`, `NecFull.lean`, `ISP/Main.lean` | Theorem 8.1 |
 | Corollary 8.2 (a)–(d) (new in version 2): for `dim H = ∞` and finite `Lat T`: every maximal chain has an `∞`-cover, and if one maximal chain of `[a, b]` consists of `1`-covers, all do; no member has two distinct upper (or lower) `1`-covers with the same eigenvalue; in `Lat T ≅ N₅` only `A ⋖ B` can be a `1`-cover; in an interval `≅ M_k`, `k ≥ 3`, every cover is an `∞`-cover | — | `stmt_cor_nec_abcd` | `ISP.cor_nec_abcd` | `ISP/CorNecAux.lean`, `CorNec.lean`, `ISP/Main.lean` | Corollary 8.2 |
 | Corollary 8.2(e): if `Lat T ≅ 𝒪(P)`, the dimension of the gap of `S ⋖ S ∪ {p}`, and its eigenvalue if it is one-dimensional, depend only on `p`; incomparable elements with one-dimensional gaps have different eigenvalues | — | `stmt_cor_nec_e` | `ISP.cor_nec_e` | `ISP/CorNecEAux.lean`, `CorNecE.lean`, `ISP/Main.lean` | Corollary 8.2 |
@@ -217,17 +280,50 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   `↥(Lat T) ≃o (∀ i, Fin (n_i + 1))` and every cover an `∞`-cover; `H ⊗ ℂᵐ` is isometric to `ℓ²` (for `ℓ²`)
   when `m ≥ 1`, which holds unless the product has one element. Persistent powers are as in Proposition 4.3;
   "quasinilpotent" is `spectralRadius ℂ B = 0`.
+- In §3 (`ISP/Spec9.lean`), a WOT cluster point is a `MapClusterPt` in `H →WOT[ℂ] H`; "`A` is a norm limit of
+  nilpotent operators" is: for every `ε > 0` some `N` with `N^k = 0` has `‖A − N‖ < ε`.
+- For the construction of [10] (`ISP/Spec10.lean`): `d_n = D_1 ⋯ D_n` is `blockDim D n` and `K_n` is
+  `EuclideanSpace ℂ (Fin d_n)`; `K_{n+1} = K_n^{D_{n+1}}` is a linear isometry onto `PiLp 2 (Fin D_{n+1} → K_n)`
+  (part of the data); `xOp n`, `yOp n`, `slotProj n k` and `zOp n` act on `K_{n+1}` and are the paper's `x`,
+  `y_{n+1}`, the slot projections and `Z_{n+1}`; the embedding `b ↦ ([b]_0 + [b]_{D_{n+1}−1})/√2` is
+  `embedBlk n`; `K_1 ⊂ K_2 ⊂ ⋯ ⊂ ℓ²` is a compatible family of linear isometries `J n`, and `B ↦ B̂` a family of
+  isometric unital algebra homomorphisms `hat n` extending `B`. `IsA5Construction` assumes what §3 uses:
+  `D_n ≥ 3`, `T_n^{d_n} = 0` and `T_n^k ≠ 0` for `k < d_n`, (P1)–(P3) at the levels `n ≥ 2`, (P4) for `n ≥ 1`,
+  and (S), stated for every `1 ≤ k < d_{n−1}` in place of `κ_{n−1}`; the conditions on the multipliers `u_j`
+  and `T_0 = 0` are not needed, and `Z² = x²(E_+ + E_−)`, `‖x‖ ≤ 1` and the isometry of the embedding follow
+  from the definitions. (Q) is `SatisfiesQ`. The exponents of Lemma 3.1 are `mSeq` (`m_1 = 2`,
+  `m_{n+1} = m_n − 2 + 2 d_n`).
+- In the last sentence of Theorem 6.7 (`ISP/Spec11.lean`), `X` is similar to `Y` if `S X = Y S` for a continuous
+  linear equivalence `S` (`IsSimilar`); the restriction to the invariant `𝒜`, `𝒞` is the compression; the
+  orthogonal projections onto the five subspaces are instance arguments (as in Lemma 2.1(b)); "similar to `0`" on
+  `ℬ ⊖ 𝒜` is stated as: the compression is `0`.
+- In Proposition 5.6 (`ISP/Spec12.lean`), `M ∩ K₁`, `M ∩ K₂` are `interFst M`, `interSnd M`; `P₁ ⊔ C_n` is the
+  disjoint union `Q ⊕ Fin n` (Mathlib's order on `Sum`), with summands `sumFam` (`K_q ⊕ 0` and `0 ⊕ (ℓ² ⊗ ℂ e_k)`,
+  `coordSub`); the bound of Lemma 5.5 is assumed with `∑_{0 ≤ s ≤ N}` in place of `max_{0 ≤ s ≤ N}` (a weaker
+  hypothesis, equivalent up to the constant).
+- In §5.3 (`ISP/Spec13.lean`), a triple `(P, T, c_*)` with its decomposition is a `KTriple` (a finite poset, a
+  Hilbert space in `Type`, the subspaces `K_p`, the operator, `c_*`, and a mark `chain` for the points of the chains
+  of (K2), (K4)); the class `𝒦` is the inductive predicate `InK A` (the smallest class containing the triples of
+  (K1), (K2) and closed under (K3), (K4)); `IsKBase A` lists the properties of `A` used in §5 (where `A` is built
+  under (S) and (Q)); `KProps` and `KGood` collect the conclusions of Lemma 5.5 and Theorem 5.7 (the bound with `∑`
+  in place of `max`, equivalent since the constant is existential).
+- In Example 5.8 (`ISP/Spec14.lean`), "`𝒪(P)` is attainable on `ℓ²` with given gap dimensions" is
+  `AttainsWithGaps`: some operator on a separable infinite-dimensional Hilbert space realizes `P` through subspaces
+  of these dimensions (bundled as a `KTriple`, with an order isomorphism to `P`); in (i), `V` is
+  `WithBot (Unit ⊕ Unit)` and its dual `WithTop (Unit ⊕ Unit)`; in (iii), the chain is `Fin (r + n + s)`.
+- In Proposition 5.1 for the construction (`ISP/Spec15.lean`), the gaps of `a`, `b`, `c` are `ℂ_a`,
+  `(ℂ_a ⊕ ℂ_b) ⊖ ℂ_a` and `(ℂ_a ⊕ ℓ²) ⊖ ℂ_a`; in Theorem 6.7 for the construction, `x₁` and `U` are any as in
+  Lemma 6.3.
 
 ## 4. Not formalized
-- The results whose proofs use the operator `A` of [10] as such, which the paper lists in its paragraph on the
-  dependence on [10] (l.174–188): that `A` exists with the properties `PropsA5S` (§2.3 and §3: persistent powers
-  of `A`, …), Theorems A and B for that operator (they are formalized for every operator with the properties
-  `PropsA5S`, the second part of Theorem A for quasinilpotent ones), Theorem 4.4 and Corollary 4.5 for that
-  operator (Corollary 4.5 is formalized in general form), Remark 4.6, the last sentence of Proposition 5.1, the
-  class `𝒦` (Definition 5.4 through Example 5.8), the parenthetical example in Lemma 6.5, Theorem 6.7 for the
-  operator of [10] (its general form is formalized, except the last sentence on the operators of the five
-  intervals), and the statements about `A` elsewhere.
-- The remarks.
+- The facts that the paper takes from [10]: the description of the construction and (P1)–(P5) in §2.3, and the
+  transitivity of the operators of the construction ([10, Theorem 1.1]). The results for these operators (§3,
+  Theorems A and B, Theorem 4.4, Corollary 4.5, §5.3, Proposition 5.1, Lemma 6.5 and Theorem 6.7) are formalized
+  with the description, (P1)–(P4), transitivity and, for §5.3, (Q) as hypotheses (Corollary 3.2 and Proposition
+  5.6 in general form).
+- Example 5.8 (iv) (iterates), the example after Proposition 5.6 (`Lat(A ⊕ cA)`, l.657–659; a case of Theorem 5.7
+  for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4.
+- The remarks (among them Remark 4.6).
 - In version 2: §7 (test vectors and heterogeneous couplings), the sufficiency part of Theorem 8.4 (Theorem D)
   and the example after it, and Proposition 8.5, whose proofs use [10].
 - The §2.1 conventions are used inside the proofs only as far as needed (for example the interval
@@ -322,6 +418,32 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   The hypothesis `c ≠ 0` is not used.
 - Proposition 7.2: as in the paper (l.965–967): compare the `(1,2)` entries of `T q(T) = q(T) T`, test
   against vectors (with the adjoint of `B₁`) and pass to the limit.
+- Corollary 3.2 (general form): WOT cluster points by ultrafilter limits of `⟪F_n v, w⟫` (closed discs are
+  compact) and the Riesz representation of the resulting bounded sesquilinear form; the properties pass to the
+  limit along an ultrafilter.
+- Lemma 3.4 (general form): `A` is not invertible because the invertible operators form an open set; `A^*` is
+  injective (no eigenvector for `0`), so `A^*` onto would make `A^*`, hence `A`, invertible. Under (Q): an
+  explicit inverse of `z − N_n` (a finite geometric sum) and a Neumann series for `z − A`.
+- Lemmas 3.1 and 3.3 for the construction: the estimate at one level (`stmt_level_estimate`, with `Q = x^p Z²`,
+  which acts by `T_n^{p+2}` in the slots `0` and `D_{n+1} − 1` and by `0` elsewhere) and the recursions of the
+  paper for `ρ_n = a_n/b_n` and `r_n(s)`; the vectors `ξ^{(n)}` are iterated embeddings, and the start vectors are
+  chosen with `Re ρ_1 > 7/8` (in place of a norming vector, `ρ_1 = 1`), which leaves the margin `7/8 − 3/8 = 1/2`.
+  Lemma 3.4: `A` is the norm limit of the nilpotent `T̂_n`, since (S) with `k = 1` gives `6 τ_{n+1} ≤ η_{n+1}` and
+  `η_n → 0`.
+- Theorem 6.7, last sentence (the statement keeps the setting of Theorem 6.7; the proof uses neither separability
+  nor the hypotheses on `m`, the WOT cluster point and the ratios): `𝒜` through the first coordinate;
+  `T ℬ ⊆ 𝒜` gives the compression `0` on `ℬ ⊖ 𝒜`;
+  `ℬ^⊥` through the last coordinate; on `𝒞` the bounded bijection `h ↦ (V h, A h)` intertwines `2A` (using
+  `M J = A` and `M V = U A`); on `𝒞^⊥`, `z ↦ z₂ − U^* M z₁` vanishes on `𝒞` and intertwines the compression with
+  `U^* A U`.
+- Proposition 5.6: without compressions or the graph operator: if the closure of the projection of `M` to `K₂` (a
+  member `H^{(j')}` of `Lat 𝒥_n(cA)`) is larger than `M ∩ K₂ = H^{(j)}`, normalized orbit vectors give, along an
+  ultrafilter, a weak limit that makes the WOT cluster point `W` vanish on `H^{(j')}`, contradicting
+  `Re ⟨W ξ, ζ⟩ ≥ 1/2`.
+- Lemma 5.5 and Theorem 5.7: induction along `InK`; quasinilpotence follows from the bound of Lemma 5.5 by
+  Gelfand's formula (`‖A^{k−s}‖ ≤ ‖A^{k−N}‖` for `s ≤ N`); (K2) by Proposition 4.3 for `cA`, (K3) by
+  Proposition 5.2, (K4) by Proposition 5.6. Example 5.8: explicit members of `𝒦` (the vectors of (K3) chosen by
+  Theorem 5.7), with order isomorphisms to the target posets.
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `ISP`). The verification
@@ -329,7 +451,7 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that verification.
 - **Axioms:** `audit/AxiomsISP.lean` (e.g. `lake env lean audit/AxiomsISP.lean`) prints the axioms of the
-  twenty-eight theorems and checks, by `example`, that each proves its statement, in every universe.
-- **Audits:** independent reviews compared every statement with the paper (all twenty-eight faithful; the
+  forty-seven theorems and checks, by `example`, that each proves its statement, in every universe.
+- **Audits:** independent reviews compared every statement with the paper (all forty-seven faithful; the
   encoding notes are in §3) and checked every proof, the composition of the final theorems and their
   axioms (no problem found); their corrections to this documentation are applied.

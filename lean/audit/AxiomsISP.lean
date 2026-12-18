@@ -1,4 +1,4 @@
-import ISP.Main
+import ISP.Main2
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -28,6 +28,25 @@ import ISP.Main
 #print axioms ISP.thmD_nec
 #print axioms ISP.cor_products_gen
 #print axioms ISP.thmA_second
+#print axioms ISP.cor_W_gen
+#print axioms ISP.abasic_gen
+#print axioms ISP.abasic_qn_gen
+#print axioms ISP.lem_persistent
+#print axioms ISP.lem_ratios
+#print axioms ISP.abasic_construction
+#print axioms ISP.propsA5S_of_construction
+#print axioms ISP.thmA_first_construction
+#print axioms ISP.thmA_second_construction
+#print axioms ISP.thmB_construction
+#print axioms ISP.thm_pentagon_last
+#print axioms ISP.prop_disjoint_gen
+#print axioms ISP.thm_K
+#print axioms ISP.thm_K_construction
+#print axioms ISP.ex_K
+#print axioms ISP.ex_K_construction
+#print axioms ISP.prop_V_construction
+#print axioms ISP.lem_disjoint_construction
+#print axioms ISP.thm_pentagon_construction
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -57,3 +76,22 @@ example : ISP.stmt_thmE.{w} := ISP.thmE.{w}
 example : ISP.stmt_thmD_nec := ISP.thmD_nec
 example : ISP.stmt_cor_products_gen.{w} := ISP.cor_products_gen.{w}
 example : ISP.stmt_thmA_second := ISP.thmA_second
+example : ISP.stmt_cor_W_gen.{w} := ISP.cor_W_gen.{w}
+example : ISP.stmt_abasic_gen.{w} := ISP.abasic_gen.{w}
+example : ISP.stmt_abasic_qn_gen.{w} := ISP.abasic_qn_gen.{w}
+example : ISP.stmt_lem_persistent := ISP.lem_persistent
+example : ISP.stmt_lem_ratios := ISP.lem_ratios
+example : ISP.stmt_abasic_construction := ISP.abasic_construction
+example : ISP.stmt_propsA5S_of_construction := ISP.propsA5S_of_construction
+example : ISP.stmt_thmA_first_construction := ISP.thmA_first_construction
+example : ISP.stmt_thmA_second_construction := ISP.thmA_second_construction
+example : ISP.stmt_thmB_construction := ISP.thmB_construction
+example : ISP.stmt_thm_pentagon_last.{w} := ISP.thm_pentagon_last.{w}
+example : ISP.stmt_prop_disjoint_gen.{w} := ISP.prop_disjoint_gen.{w}
+example : ISP.stmt_thm_K := ISP.thm_K
+example : ISP.stmt_thm_K_construction := ISP.thm_K_construction
+example : ISP.stmt_ex_K := ISP.ex_K
+example : ISP.stmt_ex_K_construction := ISP.ex_K_construction
+example : ISP.stmt_prop_V_construction := ISP.prop_V_construction
+example : ISP.stmt_lem_disjoint_construction := ISP.lem_disjoint_construction
+example : ISP.stmt_thm_pentagon_construction := ISP.thm_pentagon_construction

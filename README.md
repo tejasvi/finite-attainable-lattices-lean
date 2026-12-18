@@ -4,10 +4,16 @@
 
 This folder contains a Lean 4 formalization of some of the results of the paper above whose proofs do not
 use [10], the preprint Claude (Anthropic), "A counterexample to the invariant subspace problem on ℓ²",
-Hexagon 2612.00240 (reference [10] in version 2 of the paper and [7] in version 1), and of Theorems A and B
+Hexagon 2612.00240 (reference [10] in version 2 of the paper and [7] in version 1); of Theorems A and B
 for every operator with the properties that the paper derives for the operator of [10] (the second part of
-Theorem A for quasinilpotent such operators). The record is released with version 2 of the paper. Numbers
-refer to version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in version 2 the formalized
+Theorem A for quasinilpotent such operators); of that derivation (§3 of the paper), with the facts about the
+construction of [10] that the paper takes from [10] as hypotheses; and of the results of §5.3 (the class `𝒦`) and
+the remaining results of version 1 for the operators of [10], on the same terms (Corollary 3.2 and Proposition 5.6
+in general form). The record accompanies version 2 of the
+paper (Zenodo 10.5281/zenodo.25381446). Its first version (Zenodo 10.5281/zenodo.25381451) was released with
+version 2 of the paper, whose paragraph on the formalization describes that version; the present version adds the
+results of §3 and §5.3 and the further results for the operators of [10] listed below. Numbers refer to
+version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in version 2 the formalized
 statements of version 1 are unchanged and Propositions 7.1, 7.2 are numbered 9.1, 9.2. The formalized results
 are:
 - Lemma 2.1, Propositions 2.2 and 2.3, Corollary 2.4;
@@ -25,16 +31,31 @@ are:
   [10] that the paper proves in §3 (`PropsA5S` in `lean/ISP/Spec6.lean`);
 - the second part of Theorem A for every quasinilpotent such operator, and Corollary 4.5 (products of chains)
   in general form;
+- §3: Corollary 3.2 and Lemma 3.4 in general form; and, for data satisfying the description of the construction
+  of [10] in §2.3 (`D_n ≥ 3` slots, `T_n` nilpotent with a cyclic vector), the facts (P1)–(P4) and condition (S)
+  of Definition 2.6 (`IsA5Construction` in `lean/ISP/Spec10.lean`), Lemmas 3.1 and 3.3 for the operator `A` of
+  the construction and, when `A` is transitive, Lemma 3.4 (the quasinilpotence under (Q)), the properties
+  `PropsA5S` and Theorems A (the second part under (Q)) and B for `A`;
+- the last sentence of Theorem 6.7 (the operators of the five intervals), in the general form of Remark 6.8(ii);
+- §5.3: Proposition 5.6 (adjoining a disjoint chain) in general form; the class `𝒦` (Definition 5.4), Lemma 5.5
+  and Theorem 5.7, and Example 5.8 (i) and (iii), for every operator `A` with the properties that §5 uses
+  (`IsKBase` in `lean/ISP/Spec13.lean`) and for the operator of the construction under (Q) when it is transitive
+  (Example 5.8 (ii), the Boolean lattices, is a case of the second part of Theorem A);
+- for the operator of the construction, when it is transitive: the last sentence of Proposition 5.1, the example
+  of Lemma 6.5, and Theorem 6.7 including its last sentence;
 - new in version 2 of the paper: Theorem 8.1 (one-dimensional gaps), Corollary 8.2, Theorem E and the
   necessity part of Theorem 8.4 (Theorem D).
 
-That the operator of [10] has the properties `PropsA5S` (§§2.3 and 3 of the paper) is not formalized, nor
-are the other results whose proofs use that operator. All theorems use
+The description of the construction of [10] in §2.3, the facts (P1)–(P4) about it and the transitivity of its
+operator ([10, Theorem 1.1]) are taken from [10] and enter the Lean statements as hypotheses. Not formalized are
+the remarks, Example 5.8 (iv), the example after Proposition 5.6 and the discussions in §7.3 and §7.4 of
+version 1, and, in version 2, §7, the
+sufficiency part of Theorem 8.4 (Theorem D) and Proposition 8.5. All theorems use
 only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
 `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec8.lean`: definitions and the statements
+- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec15.lean`: definitions and the statements
   `stmt_*` (no proofs).
 - `lean/ISP/ThmD.lean`: Lemma 2.1 and Theorem C (Lean names `thmD`, `stmt_thmD` follow its LaTeX label `thmD`).
 - `lean/ISP/MatLin.lean`, `MatJordan.lean`, `MatFin.lean`, `Matrices.lean`: Proposition 2.2.
@@ -55,8 +76,22 @@ only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there i
 - `lean/ISP/SpecSepAux.lean`, `SpecSep.lean`, `ProductsTensor.lean`, `ProductsQN.lean`, `Products.lean`,
   `ProductsAttain.lean`: Corollary 4.5 (general form) and the second part of Theorem A (assembled in
   `lean/ISP/Main.lean`).
-- `lean/ISP/Main.lean`: imports all of the above.
-- `lean/audit/AxiomsISP.lean`: axioms of the twenty-eight theorems and identity checks.
+- `lean/ISP/WotCluster.lean`: Corollary 3.2 (general form); `lean/ISP/Abasic.lean`: Lemma 3.4 (general form)
+  and the properties `PropsA5S` from basic ones.
+- `lean/ISP/LevelEstimateAux.lean`, `LevelEstimate.lean`, `PersistentAux.lean`, `PersistentAux2.lean`,
+  `Persistent.lean`, `Ratios.lean`: Lemmas 3.1 and 3.3 for the construction; `lean/ISP/Construction.lean`:
+  Lemma 3.4, the properties `PropsA5S` and Theorems A and B for the construction (all assembled in
+  `lean/ISP/Main.lean`).
+- `lean/ISP/PentagonLast.lean`: the last sentence of Theorem 6.7 (general form).
+- `lean/ISP/DisjointChainAux.lean`, `DisjointChainSplit.lean`, `DisjointChainReal.lean`, `DisjointChain.lean`:
+  Proposition 5.6 (general form).
+- `lean/ISP/KClassBase.lean`, `KClassChain.lean`, `KClassStep.lean`: Lemma 5.5 and Theorem 5.7 (the class `𝒦`);
+  `lean/ISP/KExamplesAux.lean`, `KExamples.lean`: Example 5.8; `lean/ISP/KConstruction.lean`: the properties of
+  §5.3 for the operator of the construction; `lean/ISP/ConstructionV1.lean`: Proposition 5.1 (last sentence),
+  Lemma 6.5 (example) and Theorem 6.7 for that operator (all assembled in `lean/ISP/Main2.lean`).
+- `lean/ISP/Main.lean`, `Main2.lean`: import all of the above (`Main2` imports `Main`; the root `ISP.lean`
+  imports `Main2`).
+- `lean/audit/AxiomsISP.lean`: axioms of the forty-seven theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).
