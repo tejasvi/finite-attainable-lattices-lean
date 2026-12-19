@@ -8,15 +8,22 @@ the preprint Claude (Anthropic), "A counterexample to the invariant subspace pro
 (reference [11] in version 3 of the paper, [10] in version 2 and [7] in version 1; denoted [10] below); Theorems A
 and B for every operator with the properties that the paper derives for the operator of [10] (the second part of
 Theorem A for quasinilpotent such operators); that derivation (§3 of the paper), with the facts about the
-construction of [10] that the paper takes from [10] as named premises; and the results of §5.3 (the class `𝒦`)
-and the remaining results of version 1 for the operators of [10], on the same terms. The present version
-accompanies version 3 of the paper. Version 1 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the
-paper (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of
-Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in general form); the
-present version adds Corollary 3.2 and Proposition 5.6 for the operators of the construction. Numbers refer to
+construction of [10] that the paper takes from [10] as named premises; the results of §5.3 (the class `𝒦`) and
+the remaining results of version 1 for the operators of [10], on the same terms; and, from version 2 (kept in
+version 3), all remaining results of version 2 (§7: Lemmas 7.1–7.3 and Theorem 7.5; §8: Theorem 8.1, Corollary 8.2,
+Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E) together with §9 of version 3 (admissible
+assignments and doubling, which does not use [10]). The present version accompanies version 3 of the paper (Zenodo
+10.5281/zenodo.25404283). Version 1 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper
+(Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of
+Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in general form);
+version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper) added Corollary 3.2 and
+Proposition 5.6 for the operators of the construction; the present version adds Lemmas 7.1–7.3 and Theorem 7.5
+(v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4 (Theorem D), Proposition 8.5
+(`L_7`), and §9 of version 3 (Theorems 9.1 and 9.4, Lemma 9.2, Propositions 9.3 and 9.5, Example 9.6). Numbers refer to
 version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement
 of version 1 is unchanged and keeps its number, except Propositions 7.1, 7.2, which are numbered 9.1, 9.2 in
-version 2 and 12.1, 12.2 in version 3 (the §8 results new in version 2 keep their numbers in version 3). The
+version 2 and 12.1, 12.2 in version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 keep their numbers in
+version 3). The
 formalized results are:
 - Lemma 2.1, Propositions 2.2 and 2.3, Corollary 2.4;
 - the main Theorem C (constraints on a pentagon `Lat T ≅ N₅`, including that `N₅` is not attainable on
@@ -45,21 +52,31 @@ formalized results are:
   (Example 5.8 (ii), the Boolean lattices, is a case of the second part of Theorem A);
 - for the operator of the construction, when it is transitive: the last sentence of Proposition 5.1,
   Proposition 5.6 (under (Q)), the example of Lemma 6.5, and Theorem 6.7 including its last sentence;
-- new in version 2 of the paper: Theorem 8.1 (one-dimensional gaps), Corollary 8.2, Theorem E and the
-  necessity part of Theorem 8.4 (Theorem D).
+- new in version 2 of the paper (unchanged in version 3, except Theorem 7.5 → 7.7): Lemmas 7.1–7.3 (prescribed
+  decay of powers and test vectors), Theorem 7.5 (v3: Theorem 7.7, heterogeneous three-element chain), Theorem 8.1
+  (one-dimensional gaps), Corollary 8.2, **Theorem 8.4 (Theorem D)** in full (both necessity and sufficiency:
+  `𝒪(P)` with prescribed gap dimensions `δ : P → {1, ∞}` is attainable by a quasinilpotent operator on `ℓ²` iff
+  `δ⁻¹(1)` is a chain and `δ⁻¹(∞) ≠ ∅`), Proposition 8.5 (the non-modular `7`-element lattice `L_7`), and
+  Theorem E — completing every numbered/lettered theorem, lemma, proposition and corollary of version 2;
+- new in version 3 of the paper (§9, admissible assignments and doubling, no use of [10]): Theorem 9.1 (Day
+  doubling preserves admissibility iff (D1)–(D3)), Lemma 9.2 (doubling-generated ⇒ bad-pair-free), Proposition 9.3
+  (semimodular lattices), Theorem 9.4 (doubling-generated characterization for quotient-bad-pair-free, semimodular
+  and modular lattices, plus a `14`-element counterexample; without the computer-search clause `|L| ≤ 13`),
+  Proposition 9.5 (twisted doubling `M[C; R]`), and Example 9.6 (`H_2`).
 
-The description of the construction of [10] in §2.3, the facts (P1)–(P4) about it and the transitivity of its
-operator ([10, Theorem 1.1]) are taken from [10], and the Lean statements about the construction are formalized
-relative to them as named premises. Not formalized are the remarks, Example 5.8 (iv), the example after
-Proposition 5.6 and the discussions in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3); in versions 2
-and 3, §7, the sufficiency part of
-Theorem 8.4 (Theorem D) and Proposition 8.5; and, in version 3, §§9–11 (doubling, countable and well-founded
-posets, Theorem F). All theorems use
+The description of the construction of [10] in §2.3, the facts (P1)–(P7) about it and the transitivity of its
+operators ([10, Theorem 1.1]) are taken from [10], and the Lean statements about the construction are formalized
+relative to them as named premises (for Theorem D sufficiency, packaged as `stmt_A5_exists`). Not formalized are
+the remarks, Example 5.8 (iv), the example after Proposition 5.6, the inline example after Theorem 8.4, the
+discussions in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3), the `|L| ≤ 13`
+computer-search clause of Theorem 9.4, and, in version 3, §7.3 (dual test vectors) and §§10–11 (countable and
+well-founded posets, Theorem F). All
+theorems use
 only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
 `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec15.lean`, `Spec17.lean`: definitions and the statements
+- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec19.lean`: definitions and the statements
   `stmt_*` (no proofs).
 - `lean/ISP/ThmD.lean`: Lemma 2.1 and Theorem C (Lean names `thmD`, `stmt_thmD` follow its LaTeX label `thmD`).
 - `lean/ISP/MatLin.lean`, `MatJordan.lean`, `MatFin.lean`, `Matrices.lean`: Proposition 2.2.
@@ -94,9 +111,20 @@ only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there i
   §5.3 for the operator of the construction; `lean/ISP/ConstructionV1.lean`: Proposition 5.1 (last sentence),
   Lemma 6.5 (example) and Theorem 6.7 for that operator; `lean/ISP/ConstructionV2.lean`: Corollary 3.2 and
   Proposition 5.6 for that operator (all assembled in `lean/ISP/Main2.lean`).
-- `lean/ISP/Main.lean`, `Main2.lean`: import all of the above (`Main2` imports `Main`; the root `ISP.lean`
-  imports `Main2`).
-- `lean/audit/AxiomsISP.lean`: axioms of the forty-nine theorems and identity checks.
+- `lean/ISP/DistDecay.lean`, `LevelEstimateAdj.lean`, `HatStar.lean`, `DistTestVec.lean`, `DistW2Aux.lean`,
+  `DistW2.lean`, `DistTVBase.lean`: Lemmas 7.1–7.3 and `TVBase` for the construction of [10];
+  `lean/ISP/DistTransport.lean`, `DistOpAux.lean`, `DistOp.lean`, `DistLimits.lean`, `DistTriPow.lean`,
+  `DistCaseOne.lean`, `DistStep1Aux.lean`, `DistStep1Bounds.lean`, `DistStep1.lean`, `DistStep2.lean`,
+  `DistRealizes.lean`, `DistDataExists.lean`: sufficiency and full equivalence of Theorem 8.4 (Theorem D),
+  assembled in `lean/ISP/Main3.lean`.
+- `lean/ISP/DoubAdm.lean`, `DoubCore.lean`, `DoubF3.lean`, `DoubTwisted.lean`, `DoubDual.lean`, `DoubSemimod.lean`,
+  `DoubQuot.lean`, `DoubQuotLift.lean`, `DoubQuotAdm.lean`, `DoubThm.lean`: §9 of version 3 (Theorems 9.1 and 9.4,
+  Lemma 9.2, Propositions 9.3 and 9.5, Example 9.6 `H_2`).
+- `lean/ISP/ThmHeteroAux.lean`, `ThmHetero.lean`: Theorem 7.5 (v3: Theorem 7.7); `lean/ISP/PropL7Aux.lean`,
+  `PropL7Lat.lean`, `PropL7.lean`: Proposition 8.5 (`L_7`), all assembled in `lean/ISP/Main4.lean`.
+- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`: import all of the above (`Main4` imports `Main3`,
+  which imports `Main2`, which imports `Main`; the root `ISP.lean` imports `Main4`).
+- `lean/audit/AxiomsISP.lean`: axioms of the sixty-seven theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

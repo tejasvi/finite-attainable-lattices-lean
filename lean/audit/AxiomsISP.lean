@@ -1,4 +1,4 @@
-import ISP.Main2
+import ISP.Main4
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -49,6 +49,24 @@ import ISP.Main2
 #print axioms ISP.thm_pentagon_construction
 #print axioms ISP.cor_W_construction
 #print axioms ISP.prop_disjoint_construction
+#print axioms ISP.decay_construction
+#print axioms ISP.testvectors
+#print axioms ISP.w2_construction
+#print axioms ISP.tv_supply
+#print axioms ISP.thmDist_suff_of_supply
+#print axioms ISP.thmDist_of_supply
+#print axioms ISP.thmDist_suff
+#print axioms ISP.thmDist
+#print axioms ISP.thm_F3
+#print axioms ISP.lem_badpairinv
+#print axioms ISP.prop_S1semimod
+#print axioms ISP.prop_twisted
+#print axioms ISP.ex_H2
+#print axioms ISP.thm_doubling
+#print axioms ISP.thm_hetero_gen
+#print axioms ISP.thm_hetero_construction
+#print axioms ISP.prop_L7_gen
+#print axioms ISP.prop_L7_construction
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -99,3 +117,21 @@ example : ISP.stmt_lem_disjoint_construction := ISP.lem_disjoint_construction
 example : ISP.stmt_thm_pentagon_construction := ISP.thm_pentagon_construction
 example : ISP.stmt_cor_W_construction := ISP.cor_W_construction
 example : ISP.stmt_prop_disjoint_construction := ISP.prop_disjoint_construction
+example : ISP.stmt_decay_construction := ISP.decay_construction
+example : ISP.stmt_testvectors := ISP.testvectors
+example : ISP.stmt_W2_construction := ISP.w2_construction
+example : ISP.stmt_A5_exists → ISP.stmt_tv_supply := ISP.tv_supply
+example : ISP.stmt_tv_supply → ISP.stmt_thmDist_suff := ISP.thmDist_suff_of_supply
+example : ISP.stmt_tv_supply → ISP.stmt_thmDist := ISP.thmDist_of_supply
+example : ISP.stmt_A5_exists → ISP.stmt_thmDist_suff := ISP.thmDist_suff
+example : ISP.stmt_A5_exists → ISP.stmt_thmDist := ISP.thmDist
+example : ISP.stmt_thm_F3 := ISP.thm_F3
+example : ISP.stmt_lem_badpairinv := ISP.lem_badpairinv
+example : ISP.stmt_prop_S1semimod := ISP.prop_S1semimod
+example : ISP.stmt_prop_twisted := ISP.prop_twisted
+example : ISP.stmt_ex_H2 := ISP.ex_H2
+example : ISP.stmt_thm_doubling := ISP.thm_doubling
+example : ISP.stmt_thm_hetero_gen := ISP.thm_hetero_gen
+example : ISP.stmt_thm_hetero_construction := ISP.thm_hetero_construction
+example : ISP.stmt_prop_L7_gen := ISP.prop_L7_gen
+example : ISP.stmt_prop_L7_construction := ISP.prop_L7_construction

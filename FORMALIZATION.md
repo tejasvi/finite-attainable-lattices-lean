@@ -4,14 +4,18 @@ This file is the inventory of a Lean 4 formalization of part of the paper (title
 after a counterexample to the invariant subspace problem" in versions 1 and 2). Paper version: version 1 (Zenodo
 10.5281/zenodo.25136334, whose record includes the TeX source; `main.tex` sha256
 `951d83404d1cd8d483f0b3d9d7af0d96b4e511ebb5b4fb1a59a7aaec8aeb492e`); numbers and `main.tex` line numbers below
-refer to it unless stated otherwise. The present version accompanies version 3 of the paper: in versions 2 and 3,
-every formalized statement of version 1 is unchanged and keeps its number, except Propositions 7.1 and 7.2, which
-are Propositions 9.1 and 9.2 in version 2 and Propositions 12.1 and 12.2 in version 3 (the §8 results new in
-version 2 are unchanged and keep their numbers in version 3); the last column of the table in §2 gives the
-numbers in versions 2 and 3. Version 1 of this record (Zenodo 10.5281/zenodo.25381451) was released with
-version 2 of the paper (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the
-last sentence of Theorem 6.7, §5.3 and further results for the construction of [10]; the present version adds
-Corollary 3.2 and Proposition 5.6 for the construction of [10] (see §1). Below, [10] is the preprint Claude
+refer to it unless stated otherwise. The present version accompanies version 3 of the paper (Zenodo
+10.5281/zenodo.25404283): in versions 2 and 3, every formalized statement of version 1 is unchanged and keeps its
+number, except Propositions 7.1 and 7.2, which are Propositions 9.1 and 9.2 in version 2 and Propositions 12.1
+and 12.2 in version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 are unchanged and keep their numbers in
+version 3); the last column of the table in §2 gives the numbers in versions 2 and 3. Version 1 of this record
+(Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper (Zenodo 10.5281/zenodo.25381446);
+version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of Theorem 6.7, §5.3 and further results
+for the construction of [10]; version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper)
+added Corollary 3.2 and Proposition 5.6 for the construction of [10]; the present version adds Lemmas 7.1–7.3 and
+Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4 (Theorem D),
+Proposition 8.5 (`L_7`), and §9 of version 3 (admissible assignments and doubling; see §1). Below, [10] is the
+preprint Claude
 (Anthropic), "A counterexample to the invariant subspace problem on ℓ²", Hexagon 2612.00240 (reference [11] in
 version 3 of the paper, [10] in version 2 and [7] in version 1). The Lean project is the folder `lean/`; paths
 below are relative to `lean/`.
@@ -67,21 +71,40 @@ below are relative to `lean/`.
     persistent powers that is quasinilpotent,
     `Lat(B ⊗ I + I ⊗ N) = {H ⊗ V : V ∈ Lat N}` for every cyclic matrix `N`, and every finite product of finite
     chains is attained by such an operator with all gaps infinite-dimensional;
-  - the results of §8 of version 2 of the paper whose proofs do not use [10] (new in version 2), with their
-    summaries in its introduction: Theorem 8.1 (one-dimensional gaps), Corollary 8.2, Theorem E and the
-    necessity part of Theorem 8.4 (Theorem D). With
-    these, every lemma, proposition, theorem and corollary of version 1 or version 2 whose proof does not use
-    [10] is formalized.
+  - the results of §8 of version 2 of the paper whose proofs do not use [10] (new in version 2, unchanged in
+    version 3), with their summaries in its introduction: Theorem 8.1 (one-dimensional gaps), Corollary 8.2,
+    Theorem E and the necessity part of Theorem 8.4 (Theorem D). With these, every lemma, proposition, theorem and
+    corollary of version 1 or version 2 whose proof does not use [10] is formalized;
+  - Lemmas 7.1–7.3 of §7 (prescribed decay of powers, test vectors, and WOT limit estimates) and the sufficiency
+    part and full equivalence of **Theorem 8.4 (Theorem D)**: for a finite poset `P` and `δ : P → {1, ∞}`,
+    `𝒪(P)` with gap dimensions `δ` is attainable by a quasinilpotent operator on `ℓ²` iff `δ⁻¹(1)` is a chain and
+    `δ⁻¹(∞) ≠ ∅`. Theorem D is formalized both in general form (relative to `stmt_tv_supply`) and relative to the
+    paper's input from [10] via (P5)–(P7) (`stmt_A5_exists` in `ISP/Spec16.lean`) as named premises;
+  - Theorem 7.5 (v3: Theorem 7.7, heterogeneous three-element chain `Lat [[A, u ⊗ v^*], [0, B]] = {0, ℓ² ⊕ 0, ℓ² ⊕ H₂}`,
+    in general form and for the construction under `(S_u)` alone) and Proposition 8.5 (the non-modular `7`-element
+    lattice `L_7` with prescribed gap dimensions, in general form and for the construction under `(S)` and `(Q)`).
+    With these, **every numbered/lettered theorem, lemma, proposition and corollary of version 2** (37 results,
+    including all five main theorems A–E) is formalized, those whose proofs use [10] relative to the ingredients
+    taken from [10] as named premises;
+  - §9 of version 3 (admissible assignments and doubling; does not use [10]): Theorem 9.1 (Day doubling preserves
+    admissibility iff (D1)–(D3)), Lemma 9.2 (every doubling-generated assignment is bad-pair-free), Proposition 9.3
+    (semimodular lattices), Theorem 9.4 (doubling-generated characterization for quotient-bad-pair-free, upper/lower
+    semimodular and modular lattices, plus a `14`-element non-doubling-generated admissible assignment; omitting
+    only the `|L| ≤ 13` computer-search clause), Proposition 9.5 (twisted doubling `M[C; R]`), and Example 9.6
+    (`H_2 = 2^3[C; R]`). With this, every full result of version 3 whose proof does not use [10], Aleman–Bergman,
+    or the `|L| ≤ 13` computer search is formalized (the necessity parts of Theorems 10.1, 11.7 and F for infinite
+    countable/well-founded posets are not formalized).
 - **Not formalized:** the facts that the paper takes from [10] (the description of the construction and
-  (P1)–(P5) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the remarks
-  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the example after Proposition 5.6
-  (`Lat(A ⊕ cA)`, a case of Theorem 5.7 for `C₁ ⊔ C₁`) and the discussions in §7.3 and §7.4 (§12.3 and §12.4 of
-  version 3); in versions 2 and 3, §7, the sufficiency part of Theorem 8.4 (Theorem D) and Proposition 8.5, whose
-  proofs use [10]; and, in version 3, §§9–11 (doubling, countable and well-founded posets, Theorem F). See §4.
+  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the remarks
+  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples after
+  Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 (§12.3 and §12.4 of version 3),
+  the `|L| ≤ 13` computer-search clause of Theorem 9.4, and, in version 3, §7.3 (dual test vectors) and §§10–11
+  (countable and well-founded posets, Theorem F). See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
   (`audit/AxiomsISP.lean`). There is no `sorry`, no `axiom` and no `native_decide`.
 - **No extra axiom** is used. Apart from the results for the operators of the construction of [10] (§3,
-  Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5 and Theorem 6.7 for these operators), the proofs of the
+  Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3, Theorem 7.5 (v3: 7.7),
+  Theorem D sufficiency and Proposition 8.5), the proofs of the
   formalized results, in the paper as here, do not use [10].
   Proposition 4.3 and Theorem 6.2 are criteria; the paper applies them to operators built from the
   operator of [10] (Theorems 4.4 and 6.7). Theorem 6.7 is formalized in general form (the properties of
@@ -114,13 +137,23 @@ construction of [10], with `blockDim`, `Blk`, `mSeq`, `A5Data`, `piSlotProj`, `v
 and the induction steps `stmt_K_one`, …, `stmt_K_union`), Example 5.8 and the results of §5.3 for the construction
 in `ISP/Spec14.lean` (with `AttainsWithGaps` and the auxiliary statement `stmt_isKBase_construction`), the
 results of §§5, 6 for the construction in `ISP/Spec15.lean`, Corollary 3.2 and Proposition 5.6 for the construction
-in `ISP/Spec17.lean`,
-and those of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
+in `ISP/Spec17.lean`, Lemmas 7.1–7.3 and the sufficiency part and full equivalence of Theorem 8.4 (Theorem D) in
+`ISP/Spec16.lean` (with `TVProps`, `TVBase`, `HasP7`, `testSet`, `SatisfiesSu`, `DecayParams`, `stmt_A5_exists`,
+`BlockSp`, `DistSp`, `DistData`, `DistData.op`, `DistData.Good`, `DistData.IsStep`, `DistData.StepDone`, and the
+auxiliary statements `stmt_hat_star`, `stmt_level_estimate_adj`, `stmt_tvbase_construction`, `stmt_dist_case_one`,
+`stmt_dist_step1`, `stmt_dist_step2`, `stmt_triangular_pow`, `stmt_tv_limits`, `stmt_weak_lim`, `stmt_dist_qn`,
+`stmt_dist_realizes`, `stmt_dist_data_exists`, `stmt_dist_transport`, `stmt_realizes_downsetIso`),
+§9 of version 3 (admissible assignments and doubling) in `ISP/Spec18.lean` (with `IsOneCov`, `IsInfCov`,
+`IsMaxChain`, `IsAdmissible`, `IsConvex`, `DoubCond`, `TwistCond`, `DoubCarrier`, `doubProj`, `twistLE`,
+`doubAssign`, `twistedAssign`, `IsTwistedLat`, `TwistAdj`, `AdmLat`, `AdmLatIso`, `IsDoubGen`, `IsUpTrans`,
+`IsDownTrans`, `SameClass`, `HasBadPair`, `BadPairFree`, `IsUpperSemimod`, `IsLowerSemimod`, `h2C`, `h2R`),
+Theorem 7.5 (v3: 7.7) and Proposition 8.5 in `ISP/Spec19.lean` (with `opL7`, `phiL7`, `uSubL7`, `y1SubL7`,
+`aSubL7`, `cSubL7`, `bSubL7`, `IsL7Lat`),
+and the necessity results of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
 `IsDimOneCover`, `IsOneCover`, `IsInfCover`, `IsCoverChain`, `IsMkInterval`, `IsDownsetIso`, `HasDim`, and the
 parts `stmt_thm_nec_a`, `stmt_thm_nec_b` of Theorem 8.1, which organize its proof). Proofs are theorems `ISP.X :
 stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB`, `stmt_thmD_nec` and those of
-`ISP/Spec10.lean`, `ISP/Spec13.lean`, `ISP/Spec14.lean`, `ISP/Spec15.lean`, `ISP/Spec17.lean`, which are about `ℓ²`
-or in `Type`, have
+`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec19.lean`, which are about `ℓ²` or in `Type`, have
 no universe parameter).
 The paper letters its main theorems A, B, C in order (`\Alph` counter);
 the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of Theorem C (constraints).
@@ -176,6 +209,24 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 | Corollary 8.2, last sentence: for quasinilpotent `T`, no member has two distinct `1`-covers above or below it, every interval all of whose covers are `1`-covers is a chain, and in (e) the elements with one-dimensional gaps form a chain | — | `stmt_cor_nec_qn` | `ISP.cor_nec_qn` | `ISP/CorNecAux.lean`, `CorNec.lean`, `ISP/Main.lean` | Corollary 8.2 |
 | Theorem E (one-dimensional gaps; new in version 2): the isomorphisms of Theorem 8.1(a), (b) and the exclusion of `1`-covers with eigenvalue `λ`; all gaps in an interval `≅ M_k`, `k ≥ 3`, are infinite-dimensional; for quasinilpotent `T`, no member has two distinct one-dimensional gaps above or below it | — | `stmt_thmE` | `ISP.thmE` | `ISP/CorNec.lean`, `ISP/Main.lean` | Theorem E |
 | Theorem 8.4 (Theorem D), necessity (new in version 2): if there are a quasinilpotent `T` on `ℓ²` and a lattice isomorphism `S ↦ M_S` of `𝒪(P)` onto `Lat T` with gap dimensions `δ : P → {1, ∞}`, then `δ⁻¹(1)` is a chain and `δ⁻¹(∞) ≠ ∅` | — | `stmt_thmD_nec` | `ISP.thmD_nec` | `ISP/CorNecE.lean`, `ISP/Main.lean` | Theorem 8.4 (Theorem D) |
+| Lemma 7.1 (prescribed decay of powers; new in version 2), for the construction: under `DecayParams β ρ`, `‖(β A)^a‖ ≤ ρ_a` for all `a ≥ 1` | — | `stmt_decay_construction` | `ISP.decay_construction` | `ISP/DistDecay.lean` | Lemma 7.1 |
+| Lemma 7.2 (test vectors; new in version 2), for the construction under `HasP7`: `u^{(n)} ∉ ran T_n`, unique `ψ_n^{(t)} = (T_n^*)^{t−1} ψ_n^{(1)}` with `‖ψ_n^{(t)}‖ ≤ ‖ψ_n^{(1)}‖` | — | `stmt_testvectors` | `ISP.testvectors` | `ISP/DistTestVec.lean` | Lemma 7.2 |
+| Lemma 7.3 (a), (b) (test-vector estimates; new in version 2), for the construction under `(S_u)`, at finite stages | — | `stmt_W2_construction` | `ISP.w2_construction` | `ISP/HatStar.lean`, `LevelEstimateAdj.lean`, `DistW2Aux.lean`, `DistW2.lean`, `ISP/Main3.lean` | Lemma 7.3 |
+| Lemma 7.1 + Lemmas 7.2–7.3 (`stmt_tv_supply`), relative to `stmt_A5_exists` (the paper's input from [10] via (P5)–(P7)) | — | `stmt_A5_exists → stmt_tv_supply` | `ISP.tv_supply` | `ISP/DistTVBase.lean`, `DistDataExists.lean`, `ISP/Main3.lean` | Lemmas 7.1–7.3 |
+| Theorem 8.4 (Theorem D), sufficiency, general form (from `stmt_tv_supply`): if `δ⁻¹(1)` is a chain and `δ⁻¹(∞) ≠ ∅`, a quasinilpotent `T` on `ℓ²` realizes `P` with gap dimensions `δ` | — | `stmt_tv_supply → stmt_thmDist_suff` | `ISP.thmDist_suff_of_supply` | `ISP/DistTransport.lean`, `DistOp*.lean`, `DistLimits.lean`, `DistTriPow.lean`, `DistCaseOne.lean`, `DistStep1*.lean`, `DistStep2.lean`, `DistRealizes.lean`, `DistDataExists.lean`, `ISP/Main3.lean` | Theorem 8.4 (Theorem D) |
+| Theorem D (Theorem 8.4), full iff, general form (from `stmt_tv_supply`, combining necessity and sufficiency) | — | `stmt_tv_supply → stmt_thmDist` | `ISP.thmDist_of_supply` | `ISP/Main3.lean` | Theorem D (Theorem 8.4) |
+| Theorem 8.4 (Theorem D), sufficiency, relative to `stmt_A5_exists` (the paper's input from [10] via (P5)–(P7)) | — | `stmt_A5_exists → stmt_thmDist_suff` | `ISP.thmDist_suff` | `ISP/Main3.lean` | Theorem 8.4 (Theorem D) |
+| **Theorem D** (Theorem 8.4), full iff, relative to `stmt_A5_exists`: `𝒪(P)` with gap dimensions `δ : P → {1, ∞}` is attainable by a quasinilpotent operator on `ℓ²` iff `δ⁻¹(1)` is a chain and `δ⁻¹(∞) ≠ ∅` | — | `stmt_A5_exists → stmt_thmDist` | `ISP.thmDist` | `ISP/Main3.lean` | Theorem D (Theorem 8.4) |
+| Theorem 7.5 (v3: Theorem 7.7, heterogeneous three-element chain), general form: for transitive `A` with `‖A‖ ≤ 1`, `TVProps A u m ψ`, transitive `B` on separable infinite-dimensional `H₂` with `‖B^i‖ ≤ ρ_i`, and `v ≠ 0`, `Lat [[A, u ⊗ v^*], [0, B]] = {0, ℓ² ⊕ 0, ℓ² ⊕ H₂}` | — | `stmt_thm_hetero_gen` | `ISP.thm_hetero_gen` | `ISP/ThmHeteroAux.lean`, `ThmHetero.lean` | Theorem 7.5 (v3: 7.7) |
+| Theorem 7.5 (v3: Theorem 7.7) for the operator of the construction under `(S_u)` (no `(Q)` needed), if transitive | — | `stmt_thm_hetero_construction` | `ISP.thm_hetero_construction` | `ISP/ThmHetero.lean` | Theorem 7.5 (v3: 7.7) |
+| Proposition 8.5 (`L_7`, non-modular `7`-element lattice; new in version 2), general form: for `A` with `IsKBase A` on separable `H` and `ψ ∉ ran A^*`, `T(h, s, k) = (A h + k, 2 ⟨k, ψ⟩, 2 A k)` is quasinilpotent with `ker T = u` and `Lat T ≅ L_7` with prescribed gap dimensions | — | `stmt_prop_L7_gen` | `ISP.prop_L7_gen` | `ISP/PropL7Aux.lean`, `PropL7Lat.lean`, `PropL7.lean` | Proposition 8.5 |
+| Proposition 8.5 (`L_7`) for the operator of the construction under `(S)` and `(Q)`, if transitive (`∃ ψ ∉ ran A^*` and `Lat T ≅ L_7` for every such `ψ`) | — | `stmt_prop_L7_construction` | `ISP.prop_L7_construction` | `ISP/PropL7.lean` | Proposition 8.5 |
+| Theorem 9.1 (Day doubling preserves admissibility; new in version 3): for convex `C ⊆ M`, `M[C]` is a lattice with `π` a lattice hom, and if `(M, δ)` is admissible then `(M[C], δ')` is admissible iff `C` satisfies (D1)–(D3) | — | `stmt_thm_F3` | `ISP.thm_F3` | `ISP/DoubAdm.lean`, `DoubCore.lean`, `DoubF3.lean` | v3: Theorem 9.1 |
+| Lemma 9.2 (new in version 3): every doubling-generated assignment is bad-pair-free | — | `stmt_lem_badpairinv` | `ISP.lem_badpairinv` | `ISP/DoubF3.lean` | v3: Lemma 9.2 |
+| Proposition 9.3 (new in version 3): on upper or lower semimodular finite lattices, every admissible assignment is bad-pair-free and every maximal chain contains a unique cover from each translation class `Π(e)` | — | `stmt_prop_S1semimod` | `ISP.prop_S1semimod` | `ISP/DoubDual.lean`, `DoubSemimod.lean` | v3: Proposition 9.3 |
+| Proposition 9.5 (twisted doubling `M[C; R]`; new in version 3): under (R1)–(R3), `M[C; R]` is a lattice with `π` a lattice hom; if `\|M\| ≥ 2`, `δ_R` is admissible, classes correspond to components of `G(C, R)`, `f_c⁺ ≤ f_d⁻ ↔ R c d`, and a component meeting `R` is not doubling-generated | — | `stmt_prop_twisted` | `ISP.prop_twisted` | `ISP/DoubTwisted.lean` | v3: Proposition 9.5 |
+| Example 9.6 (`H_2`; new in version 3): `2^3[h2C; h2R]` is a `14`-element lattice whose assignment `δ_R` is admissible and not doubling-generated | — | `stmt_ex_H2` | `ISP.ex_H2` | `ISP/DoubTwisted.lean` | v3: Example 9.6 |
+| Theorem 9.4 (doubling characterization; new in version 3, without `\|L\| ≤ 13` computer search): doubling-generated ⇒ admissible & bad-pair-free; quotient-bad-pair-free, upper/lower semimodular and modular lattices have all admissible assignments doubling-generated; a `14`-element non-doubling-generated admissible assignment exists | — | `stmt_thm_doubling` | `ISP.thm_doubling` | `ISP/DoubQuot.lean`, `DoubQuotLift.lean`, `DoubQuotAdm.lean`, `DoubThm.lean`, `ISP/Main4.lean` | v3: Theorem 9.4 |
 
 ## 3. Encoding choices
 - Hilbert spaces are complex inner product spaces with `CompleteSpace` (for the finite-dimensional
@@ -319,20 +370,43 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   `(ℂ_a ⊕ ℂ_b) ⊖ ℂ_a` and `(ℂ_a ⊕ ℓ²) ⊖ ℂ_a`; in Theorem 6.7 for the construction, `x₁` and `U` are any as in
   Lemma 6.3. In Corollary 3.2 and Proposition 5.6 for the construction (`ISP/Spec17.lean`), the exponents of
   Lemma 3.1 are `mSeq c.D (n + 1)` and `(P₁, T₁, c_*)` ranges over `InK c.A`.
+- In §7 and Theorem 8.4 (Theorem D) (`ISP/Spec16.lean`): `HasP7` records the three consequences of (P7) used by
+  Lemma 7.2 (last slot in `ran T_{n+1}`, `slot0 (ran T_n) ⊆ ran T_{n+1}`, and `slot0 (K_n) ⊄ ran T_{n+1}`);
+  `SatisfiesSu` encodes `(S_u)` and `DecayParams` the parameter bounds of the proof of Lemma 7.1; `stmt_A5_exists`
+  packages the paper's input from [10] via (P5)–(P7) as a single named premise. `TVProps` and `TVBase` collect the
+  properties of `B'` and `u` used by §8.2 (Lemma 7.3(a) at finite stages `k ≥ n`, Lemma 7.3(b) eventually with
+  `+ e`, which passes to `4 · 2^{−n}` in the limit), and `stmt_tv_supply` is Lemma 7.1 in general form.
+  `DistSp κ = PiLp 2 (fun p => BlockSp (κ p))` is the block space (`ℂ` for `false`, `ℓ²` for `true`), `DistData.op`
+  is the cover-coupled block operator `T`, and `DistData.Good` encodes the linear extension, chain condition,
+  couplings, decay (2) and sequence bounds (3). `stmt_thmDist` states Theorem D as an equivalence whose forward
+  direction matches `stmt_thmD_nec` (`ISP/Spec7.lean`) verbatim.
+- In §9 of version 3 (`ISP/Spec18.lean`): finite lattices are `(L : Type)` with `[Lattice L] [BoundedOrder L]
+  [Fintype L]`; cover assignments are `δ : L → L → Bool` (`true` for `1`-covers, `false` for `∞`-covers);
+  `IsAdmissible` encodes (A1)–(A4) (matching Corollary 8.2(a) and Theorem 8.1(a),(b) for quasinilpotent operators);
+  `M[C; R]` has carrier `DoubCarrier M C = {p : M × Bool // p.1 ∈ C ∨ p.2 = false}` with order `twistLE R` (Day's
+  doubling `M[C]` is `R = fun _ _ => False`), and `IsTwistedLat` packages its lattice structure and the lattice
+  homomorphism `doubProj`; `IsDoubGen` is the inductive predicate of assignments obtained up to `AdmLatIso` from
+  `(L, ∞)` (`|L| ≥ 2`) by convex doublings satisfying (D1)–(D3); upper/lower semimodularity are the Birkhoff cover
+  conditions (equivalent to standard semimodularity on finite lattices).
+- In Theorem 7.5 (v3: 7.7) and Proposition 8.5 (`ISP/Spec19.lean`): `‖B^i‖ ≤ ρ_i` is stated as the equivalent
+  universal inequalities without finite-maximum boilerplate (`stmt_thm_hetero_construction` assumes `(S_u)` without
+  `(Q)`, as in the paper); `opL7 A ψ` acts on `H ⊕ ℂ ⊕ H = WithLp 2 (WithLp 2 (H × ℂ) × H)`, and `IsL7Lat` states
+  the exact lattice relations and all nine covering pairs and gap dimensions of `L_7`.
 
 ## 4. Not formalized
-- The facts that the paper takes from [10]: the description of the construction and (P1)–(P5) in §2.3, and the
+- The facts that the paper takes from [10]: the description of the construction and (P1)–(P7) in §2.3, and the
   transitivity of the operators of the construction ([10, Theorem 1.1]). The results for these operators (§3,
-  Theorems A and B, Theorem 4.4, Corollary 4.5, §5.3, Proposition 5.1, Lemma 6.5 and Theorem 6.7) are formalized
-  relative to the description, (P1)–(P4), transitivity and, for §5.3, (Q) as named premises.
+  Theorems A and B, Theorem 4.4, Corollary 4.5, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3,
+  Theorem 7.5 (v3: 7.7), Theorem D and Proposition 8.5) are formalized relative to these facts as named premises
+  (for Theorem D sufficiency, packaged as `stmt_A5_exists`).
 - Example 5.8 (iv) (iterates), the example after Proposition 5.6 (`Lat(A ⊕ cA)`, l.657–659; a case of Theorem 5.7
   for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4.
 - The remarks (among them Remark 4.6).
-- In versions 2 and 3: §7 (test vectors and heterogeneous couplings; including §7.3 dual test vectors in
-  version 3), the sufficiency part of Theorem 8.4 (Theorem D) and the example after it, and Proposition 8.5,
-  whose proofs use [10].
-- In version 3: §§9–11 (admissible assignments and doubling, countable posets with finite principal ideals,
-  well-founded posets and Theorem F).
+- In version 2: only the inline example after Theorem 8.4 (`diag(α, β) ⊕ A`, three-element antichain without
+  quasinilpotence); every numbered/lettered theorem, lemma, proposition and corollary of version 2 is formalized.
+- In version 3: the `|L| ≤ 13` computer-search clause of Theorem 9.4 (and the minimality remark in Example 9.6),
+  §7.3 (dual test vectors, Lemmas 7.5–7.6), the inline example after Theorem 8.4, and §§10–11 (countable posets
+  with finite principal ideals, well-founded posets and Theorem F).
 - The §2.1 conventions are used inside the proofs only as far as needed (for example the interval
   isomorphism `[M, N] ≅ Lat` of the gap compression is used in one direction).
 
@@ -451,6 +525,34 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   Gelfand's formula (`‖A^{k−s}‖ ≤ ‖A^{k−N}‖` for `s ≤ N`); (K2) by Proposition 4.3 for `cA`, (K3) by
   Proposition 5.2, (K4) by Proposition 5.6. Example 5.8: explicit members of `𝒦` (the vectors of (K3) chosen by
   Theorem 5.7), with order isomorphisms to the target posets.
+- Lemmas 7.1–7.3 (`ISP/DistDecay.lean`, `DistTestVec.lean`, `HatStar.lean`, `LevelEstimateAdj.lean`,
+  `DistW2*.lean`): Lemma 7.1 splits `a < d₁` vs `d_n ≤ a < d_{n+1}` with (P1)–(P4) and `DecayParams`; Lemma 7.2
+  builds the cyclic basis `{T_n^j u^{(n)} : j < d_n}` from `HasP7` and applies Riesz representation; `hat_star`
+  proves that isometric unital homomorphisms of `B(K_n)` preserve adjoints via contractive idempotents and
+  polarization of matrix units (no spectral theorem); Lemma 7.3(a) uses a Weierstrass product telescoping bound
+  (`r_d ≤ (8/7) 2^{−n}`), and Lemma 7.3(b) telescopes `‖q_d − δ_st‖ ≤ (24/7)(2^{−n} − 2^{−(n+d)})` (achieving
+  `< 4 · 2^{−n}` for all `k' ≥ n + 5`).
+- Theorem 8.4 (Theorem D), sufficiency (`ISP/Dist*.lean`): works in a single block space `DistSp κ` (no nested
+  types or `LinearPMap`), proving `M ≤ H_{P_k} ⇒ M = H_S` by induction along a linear extension; quasinilpotence
+  of `DistData.op` follows algebraically from block upper triangularity (`spectrum ⊆ ⋃ spectrum(diag)`); Step 1
+  replaces path counting by `ISP.triangular_pow` (induction on `|F|` splitting off a minimum-rank block) applied to
+  the final segment `F`, ultrafilter weak limits (`ISP.weak_lim`, `ISP.tv_limits`), dominated convergence, and
+  test-vector pairing; Step 2 uses compactness of the unit sphere of the finite-dimensional `1`-block sum and Riesz
+  representation; `ISP.dist_data_exists` chooses the blocks sequentially via `ρ a = (1 + ∑ ζ_i(N a)⁻¹)⁻¹` and
+  running minima for `ζ`; `ISP.dist_transport` transports `DistSp κ` to `ℓ²` via an explicit countable orthonormal
+  basis.
+- §9 of version 3 (`ISP/Doub*.lean`): `DoubCore` builds the bounded lattice `M[C; R]` under (R1)–(R3) (with Day's
+  `M[C]` as `R = False`) and characterizes its covers; `DoubF3` proves Theorem 9.1 and Lemma 9.2; `DoubTwisted`
+  proves Proposition 9.5 and verifies Example 9.6 (`H_2`, `|H_2| = 14`, explicit 5-edge path in `G(h2C, h2R)`);
+  `DoubDual`/`DoubSemimod` prove Proposition 9.3 by induction on `|[u, v]|` and order duality; `DoubQuot*`/`DoubThm`
+  form the quotient `L / θ` by the congruence generated by a `1`-cover `e`, show `L ≃o (L / θ)[C]`, descend
+  admissibility, and prove Theorem 9.4 (with quotient preservation of semimodularity and `IsModularLattice →
+  IsUpperSemimod`).
+- Theorem 7.5 (v3: 7.7) (`ISP/ThmHetero*.lean`): Lemma 4.1 (`lem_graph`) + `ISP.tv_limits` (`β = 1`) + Tannery
+  dominated convergence + pairing with `ψ_n^{(1)}`; `thm_hetero_construction` builds `TVProps` directly under `(S_u)`
+  without `(Q)`. Proposition 8.5 (`ISP/PropL7*.lean`): quasinilpotence via direct bijectivity of `z − T`; `Lat(A ⊕ 2A)`
+  via `ISP.prop_disjoint_gen`; classification via `Ψ : a ⊕ 𝒞 → H` and preimage checks; all 9 covers and gap
+  dimensions (`bᗮ` contains `(-A^* y, 0, y)`).
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `ISP`). The verification
@@ -458,7 +560,7 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that verification.
 - **Axioms:** `audit/AxiomsISP.lean` (e.g. `lake env lean audit/AxiomsISP.lean`) prints the axioms of the
-  forty-nine theorems and checks, by `example`, that each proves its statement, in every universe.
-- **Audits:** independent reviews compared every statement with the paper (all forty-nine faithful; the
+  sixty-seven theorems and checks, by `example`, that each proves its statement, in every universe.
+- **Audits:** independent reviews compared every statement with the paper (all sixty-seven faithful; the
   encoding notes are in §3) and checked every proof, the composition of the final theorems and their
   axioms (no problem found); their corrections to this documentation are applied.
