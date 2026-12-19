@@ -6,7 +6,7 @@ import ISP.Spec11
 # the construction of [10] (no proofs)
 
 Paper: "Finite attainable lattices after a counterexample to the invariant subspace problem", version 1 (the same in
-version 2): the last sentence of Proposition 5.1 (l.514–518), the parenthetical example in Lemma 6.5 (l.814–822) and
+version 2): the last sentence of Proposition 5.1 (l.517–518), the parenthetical example in Lemma 6.5 (l.814–822) and
 Theorem 6.7 (l.854–873), for the operator `A` of data satisfying the facts (P1)–(P4) and condition (S)
 (`IsA5Construction`, `ISP/Spec10.lean`), when `A` is transitive ([10, Theorem 1.1]). Their general forms are
 `stmt_prop_V`, `stmt_lem_disjoint` (`ISP/Spec3.lean`), `stmt_thm_pentagon` (`ISP/Spec4.lean`) and

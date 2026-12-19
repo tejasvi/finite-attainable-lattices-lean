@@ -47,6 +47,8 @@ import ISP.Main2
 #print axioms ISP.prop_V_construction
 #print axioms ISP.lem_disjoint_construction
 #print axioms ISP.thm_pentagon_construction
+#print axioms ISP.cor_W_construction
+#print axioms ISP.prop_disjoint_construction
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -95,3 +97,5 @@ example : ISP.stmt_ex_K_construction := ISP.ex_K_construction
 example : ISP.stmt_prop_V_construction := ISP.prop_V_construction
 example : ISP.stmt_lem_disjoint_construction := ISP.lem_disjoint_construction
 example : ISP.stmt_thm_pentagon_construction := ISP.thm_pentagon_construction
+example : ISP.stmt_cor_W_construction := ISP.cor_W_construction
+example : ISP.stmt_prop_disjoint_construction := ISP.prop_disjoint_construction

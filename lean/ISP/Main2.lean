@@ -5,6 +5,7 @@ import ISP.KClassStep
 import ISP.KConstruction
 import ISP.KExamples
 import ISP.ConstructionV1
+import ISP.ConstructionV2
 
 /-!
 # Theorem 6.7 (last sentence), Proposition 5.6, the class `𝒦` and the results for the construction of [10], assembled
@@ -15,7 +16,8 @@ The last sentence of Theorem 6.7 (general form) is in `ISP/PentagonLast.lean`, P
 follow from Theorem 5.7 (`ISP/KExamples*.lean`). For data satisfying the description of the construction of [10] in
 §2.3, (P1)–(P4), (S) and (Q) whose operator is transitive, `ISP/KConstruction.lean` gives the properties used in §5.3,
 hence Theorem 5.7 and Example 5.8 for that operator (assembled below), and `ISP/ConstructionV1.lean` gives the last
-sentence of Proposition 5.1, the example of Lemma 6.5 and Theorem 6.7 for that operator.
+sentence of Proposition 5.1, the example of Lemma 6.5 and Theorem 6.7 for that operator, and
+`ISP/ConstructionV2.lean` gives Corollary 3.2 and Proposition 5.6 for that operator.
 -/
 
 namespace ISP
