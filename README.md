@@ -14,18 +14,21 @@ version 3), all remaining results of version 2 (§7: Lemmas 7.1–7.3 and Theore
 Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E) together with §7.3 (dual test vectors),
 §9 (admissible assignments and doubling, which does not use [10]), §10 (countable posets with finite principal
 ideals, plus Donoghue's theorem on weighted backward shifts), and §11 (well-founded posets: Theorem 11.1,
-Corollary 11.2, Lemmas 11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8) of version 3. The present version
-accompanies version 3 of the paper (Zenodo
+Corollary 11.2, Lemmas 11.3–11.6, Lemma 11.8 relative to Aleman–Bergman canonical-system unicellularity, and
+Theorem 11.7 / Theorem F) of version 3. The present version accompanies version 3 of the paper (Zenodo
 10.5281/zenodo.25404283). Version 1 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper
 (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of
 Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in general form);
 version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper) added Corollary 3.2 and
 Proposition 5.6 for the operators of the construction; version 4 (Zenodo 10.5281/zenodo.25425103) added
 Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4
-(Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; the present version adds §7.3 of version 3 (Lemmas 7.5
-and 7.6, dual test vectors and `W_2*`), Donoghue's theorem on weighted backward shifts, §10 of version 3
+(Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo 10.5281/zenodo.25440457) added
+§7.3 of version 3 (Lemmas 7.5 and 7.6), Donoghue's theorem on weighted backward shifts, §10 of version 3
 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6,
-and Theorem 11.7 / Theorem F relative to Lemma 11.8). Numbers refer to
+and Theorem 11.7 / Theorem F relative to Lemma 11.8); the present version adds Lemma 11.8 (compact
+quasinilpotent run block: Hilbert–Schmidt construction, elementary symmetric function decay, `L²` Volterra
+operator, maximal nest, and unitary identification, relative to the Aleman–Bergman unicellularity input
+`stmt_AB25_unicellular`) and Theorem 11.7 / Theorem F directly from `stmt_AB25_unicellular`. Numbers refer to
 version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement
 of version 1 is unchanged and keeps its number, except Propositions 7.1, 7.2, which are numbered 9.1, 9.2 in
 version 2 and 12.1, 12.2 in version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 keep their numbers in
@@ -82,24 +85,27 @@ formalized results are:
   graph exclusion `lem:Aprime`, and `R`-component bound `lem:Rcomp`), **Theorem 11.1** in full (every countable
   well-founded poset with `δ⁻¹(1)` a chain of order type `< ω · 2` and either `P` infinite or `δ⁻¹(∞) ≠ ∅`, plus
   all-`∞` realizations for nonempty well-founded and co-well-founded countable posets — without Aleman–Bergman),
-  **Corollary 11.2** (every `{1, ∞}` gap pattern on the chain `ω + 2 = 𝒪(ω + 1)`), and **Theorem 11.7 /
-  Theorem F** in full for well-founded and co-well-founded countable posets relative to Lemma 11.8
-  (`stmt_runblock`) and `stmt_A5_dual_exists`.
+  **Corollary 11.2** (every `{1, ∞}` gap pattern on the chain `ω + 2 = 𝒪(ω + 1)`), **Lemma 11.8** (compact
+  quasinilpotent run block `𝔚` with `(W1)`–`(W3)`, relative to `stmt_AB25_unicellular`, with `(W1)`,
+  compactness, quasinilpotence, `(W3)`, and the `L²` Volterra operator and its adjoint proved without
+  Aleman–Bergman), and **Theorem 11.7 / Theorem F** in full for well-founded and co-well-founded countable
+  posets relative to `stmt_AB25_unicellular` and `stmt_A5_dual_exists` (and also relative to `stmt_runblock`).
 
 The description of the construction of [10] in §2.3, the facts (P1)–(P7) about it and the transitivity of its
-operators ([10, Theorem 1.1]) are taken from [10], and the Lean statements about the construction are formalized
-relative to them as named premises (packaged as `stmt_A5_exists` for Theorem D and Theorem 10.1 sufficiency, and
-as `stmt_A5_dual_exists` for Theorem 11.1, Corollary 11.2 and Theorem 11.7 / Theorem F sufficiency); Theorem 11.7
-/ Theorem F additionally takes Lemma 11.8 (`stmt_runblock`, whose proof in the paper uses Aleman–Bergman on
-canonical systems) as a named premise. Not formalized are the remarks, Example 5.8 (iv), the example after
+operators ([10, Theorem 1.1]) are taken from [10], and the unicellularity of the rank-one canonical-system
+Volterra operator `𝒱` on `𝒦 ⊆ L²(0, L + 1)` in §11.1 is taken from Aleman–Bergman (reference `[1]` in version 3);
+the Lean statements that use them are formalized relative to them as named premises (`stmt_A5_exists`,
+`stmt_A5_dual_exists`, and `stmt_AB25_unicellular`). With this, all six main theorems (A–F) and every numbered
+theorem, lemma, proposition, and corollary of version 3 are formalized (omitting only the `|L| ≤ 13`
+computer-search clause of Theorem 9.4). Not formalized are the remarks, Example 5.8 (iv), the example after
 Proposition 5.6, the inline example after Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3 and
-§12.4 of version 3), the `|L| ≤ 13` computer-search clause of Theorem 9.4, and Lemma 11.8. All
+§12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. All
 theorems use
 only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
 `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec22.lean`: definitions and the statements
+- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec23.lean`: definitions and the statements
   `stmt_*` (no proofs).
 - `lean/ISP/ThmD.lean`: Lemma 2.1 and Theorem C (Lean names `thmD`, `stmt_thmD` follow its LaTeX label `thmD`).
 - `lean/ISP/MatLin.lean`, `MatJordan.lean`, `MatFin.lean`, `Matrices.lean`: Proposition 2.2.
@@ -164,9 +170,14 @@ only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there i
   and Corollary 11.2 (`ω + 2`); `lean/ISP/WFThmFRun.lean`, `WFThmFBlocks.lean`, `WFThmFData.lean`,
   `WFThmFStep1.lean`, `WFThmFSuccInf.lean`, `WFThmFSucc.lean`, `WFThmFLift.lean`, `WFThmFRealizes.lean`:
   Theorem 11.7 / Theorem F relative to Lemma 11.8, all assembled in `lean/ISP/Main6.lean`.
-- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`: import all of the
-  above (`Main6` imports `Main5`, …, which imports `Main`; the root `ISP.lean` imports `Main6`).
-- `lean/audit/AxiomsISP.lean`: axioms of the ninety-three theorems and identity checks.
+- `lean/ISP/RunBlockMass.lean`, `RunBlockHS.lean`, `RunBlockElem.lean`, `RunBlockIntervals.lean`,
+  `RunBlockVolterra.lean`, `RunBlockSigma.lean`, `RunBlockNest.lean`, `RunBlockLat.lean`: §11.1 of version 3
+  (Lemma 11.8 from `stmt_AB25_unicellular`, and Theorem 11.7 / Theorem F directly from `stmt_AB25_unicellular`,
+  assembled in `lean/ISP/Main7.lean`).
+- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`, `Main7.lean`:
+  import all of the above (`Main7` imports `Main6`, …, which imports `Main`; the root `ISP.lean` imports
+  `Main7`).
+- `lean/audit/AxiomsISP.lean`: axioms of the ninety-eight theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

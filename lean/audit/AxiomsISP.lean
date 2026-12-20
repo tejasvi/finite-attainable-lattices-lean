@@ -1,4 +1,4 @@
-import ISP.Main6
+import ISP.Main7
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -93,6 +93,11 @@ import ISP.Main6
 #print axioms ISP.cor_omega2
 #print axioms ISP.thm_wfiff_of_dual
 #print axioms ISP.thm_wfiff
+#print axioms ISP.runblock_op_decay
+#print axioms ISP.runblock_volterra
+#print axioms ISP.lem_runblock
+#print axioms ISP.thm_wfiff_of_AB25_dual
+#print axioms ISP.thm_wfiff_of_AB25
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -187,3 +192,8 @@ example : ISP.stmt_tv_dual_supply → ISP.stmt_cor_omega2 := ISP.cor_omega2_of_d
 example : ISP.stmt_A5_dual_exists → ISP.stmt_cor_omega2 := ISP.cor_omega2
 example : ISP.stmt_runblock → ISP.stmt_tv_dual_supply → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_dual
 example : ISP.stmt_runblock → ISP.stmt_A5_dual_exists → ISP.stmt_thm_wfiff := ISP.thm_wfiff
+example : ISP.stmt_runblock_op_decay := ISP.runblock_op_decay
+example : ISP.stmt_runblock_volterra := ISP.runblock_volterra
+example : ISP.stmt_AB25_unicellular → ISP.stmt_runblock := ISP.lem_runblock
+example : ISP.stmt_AB25_unicellular → ISP.stmt_tv_dual_supply → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_AB25_dual
+example : ISP.stmt_AB25_unicellular → ISP.stmt_A5_dual_exists → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_AB25

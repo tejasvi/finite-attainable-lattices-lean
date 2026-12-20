@@ -14,10 +14,14 @@ version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of Theor
 for the construction of [10]; version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper)
 added Corollary 3.2 and Proposition 5.6 for the construction of [10]; version 4 (Zenodo 10.5281/zenodo.25425103)
 added Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of
-Theorem 8.4 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; the present version adds §7.3 of version 3
-(Lemmas 7.5 and 7.6, dual test vectors and `W_2*`), Donoghue's theorem on weighted backward shifts, §10 of
-version 3 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas
-11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8; see §1). Below, [10] is the
+Theorem 8.4 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo
+10.5281/zenodo.25440457) added §7.3 of version 3 (Lemmas 7.5 and 7.6), Donoghue's theorem on weighted backward
+shifts, §10 of version 3 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary
+11.2, Lemmas 11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8); the present version adds Lemma
+11.8 (`ISP.lem_runblock`, relative to the Aleman–Bergman canonical-system unicellularity input
+`stmt_AB25_unicellular`, with its Hilbert–Schmidt construction, elementary symmetric function decay, and `L²`
+Volterra operator proved without Aleman–Bergman) and Theorem 11.7 / Theorem F directly from
+`stmt_AB25_unicellular` (see §1). Below, [10] is the
 preprint Claude
 (Anthropic), "A counterexample to the invariant subspace problem on ℓ²", Hexagon 2612.00240 (reference [11] in
 version 3 of the paper, [10] in version 2 and [7] in version 1). The Lean project is the folder `lean/`; paths
@@ -106,22 +110,24 @@ below are relative to `lean/`.
     dual test-vector supply `ISP.tv_dual_supply`; Lemmas 11.3–11.6 (`wf_qn`, `wf_path`, `wf_Aprime`, `wf_Rcomp`);
     Theorem 11.1 in full (`δ⁻¹(1)` of order type `< ω · 2`, plus all-`∞` realizations for nonempty well-founded
     and co-well-founded countable posets, without Aleman–Bergman); Corollary 11.2 (every gap pattern on `ω + 2`);
-    and Theorem 11.7 / Theorem F in full relative to Lemma 11.8 (`stmt_runblock`) and `stmt_A5_dual_exists`.
-    Together with the earlier items, all six main theorems (Theorems A–F) and every numbered theorem, lemma,
-    proposition, and corollary of version 3 except Lemma 11.8 are formalized (omitting only the `|L| ≤ 13`
-    computer-search clause of Theorem 9.4, with Lemma 11.8 as a named premise for Theorem 11.7 / Theorem F).
+    Lemma 11.8 (`ISP.lem_runblock`, relative to `stmt_AB25_unicellular`, with `ISP.runblock_op_decay` and
+    `ISP.runblock_volterra` proved without [10] or Aleman–Bergman); and Theorem 11.7 / Theorem F in full
+    relative to `stmt_AB25_unicellular` (or `stmt_runblock`) and `stmt_A5_dual_exists`. Together with the earlier
+    items, all six main theorems (Theorems A–F) and every numbered theorem, lemma, proposition, and corollary of
+    version 3 are formalized (omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4).
 - **Not formalized:** the facts that the paper takes from [10] (the description of the construction and
-  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); Lemma 11.8
-  (compact quasinilpotent run block, whose proof in the paper uses Aleman–Bergman on canonical systems); the
-  remarks (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples
-  after Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3
-  and §12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. See §4.
+  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the
+  Aleman–Bergman canonical-system unicellularity theorem cited in §11.1 (`stmt_AB25_unicellular`); the remarks
+  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples after
+  Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3 and
+  §12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
   (`audit/AxiomsISP.lean`). There is no `sorry`, no `axiom` and no `native_decide`.
 - **No extra axiom** is used. Apart from the results for the operators of the construction of [10] (§3,
   Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3, Lemmas 7.5–7.6, Theorem 7.5
   (v3: 7.7), Theorem D sufficiency, Proposition 8.5, Theorem 10.1 sufficiency, Theorem 11.1, Corollary 11.2, and
-  Theorem 11.7 / Theorem F sufficiency, with the last also taking Lemma 11.8 as a named premise), the proofs of
+  Theorem 11.7 / Theorem F sufficiency) and the two results that take the Aleman–Bergman unicellularity input
+  `stmt_AB25_unicellular` as a named premise (Lemma 11.8 and Theorem 11.7 / Theorem F sufficiency), the proofs of
   the formalized results, in the paper as here, do not use [10] or Aleman–Bergman.
   Proposition 4.3 and Theorem 6.2 are criteria; the paper applies them to operators built from the
   operator of [10] (Theorems 4.4 and 6.7). Theorem 6.7 is formalized in general form (the properties of
@@ -171,12 +177,13 @@ Theorem 7.5 (v3: 7.7) and Proposition 8.5 in `ISP/Spec19.lean` (with `opL7`, `ph
 `countBlockSub`, `lpDiagCLM`, `lpProjOn`, `CountData`, `CountData.op`, `CountData.Good`), §11 of version 3 in
 `ISP/Spec22.lean` (with `DualTVProps`, `TVDualBase`, `stmt_tv_dual_supply`, `stmt_A5_dual_exists`, `ChainTypeLt`,
 `ell2ProjOn`, `stmt_runblock`, `blockAsC`, `barRatioConst`, `WFBaseData`, `WFBaseData.op`, `WFBaseData.GoodBase`,
-`WFBaseData.GoodFin`, `rankOneCLM`),
+`WFBaseData.GoodFin`, `rankOneCLM`), §11.1 of version 3 in `ISP/Spec23.lean` (with `cumMass`, `singInterval`,
+`runH`, `runTheta`, `runThetaVal`, `runMeas`, `runKSpace`, `IsVolterraOp`, `stmt_AB25_unicellular`),
 and the necessity results of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
 `IsDimOneCover`, `IsOneCover`, `IsInfCover`, `IsCoverChain`, `IsMkInterval`, `IsDownsetIso`, `HasDim`, and the
 parts `stmt_thm_nec_a`, `stmt_thm_nec_b` of Theorem 8.1, which organize its proof). Proofs are theorems `ISP.X :
 stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB`, `stmt_thmD_nec` and those of
-`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec22.lean` except `stmt_realizesCountable_adjoint` and
+`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec23.lean` except `stmt_realizesCountable_adjoint` and
 `stmt_wf_Aprime`, which are about `ℓ²` or in `Type`, have no universe parameter).
 The paper letters its main theorems A, B, C in order (`\Alph` counter);
 the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of Theorem C (constraints).
@@ -276,6 +283,11 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 | Corollary 11.2 (`ω + 2`; new in version 3): every `{1, ∞}` assignment of gap dimensions to the chain `ω + 2 = 𝒪(ω + 1)` (`WithTop ℕ`) is attained by a quasinilpotent operator on `ℓ²`, from `stmt_A5_dual_exists` | — | `stmt_A5_dual_exists → stmt_cor_omega2` | `ISP.cor_omega2` | `ISP/Main6.lean` | v3: Corollary 11.2 |
 | Theorem 11.7 / Theorem F, full equivalence (new in version 3), from `stmt_runblock` and `stmt_tv_dual_supply` | — | `stmt_runblock → stmt_tv_dual_supply → stmt_thm_wfiff` | `ISP.thm_wfiff_of_dual` | `ISP/WFThmF*.lean`, `ISP/Main6.lean` | v3: Theorem 11.7 / Theorem F |
 | Theorem 11.7 / Theorem F, full equivalence (new in version 3): for a countable well-founded or co-well-founded poset `P` and `δ : P → {1, ∞}`, a quasinilpotent realization on `ℓ²` exists iff `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅`, from `stmt_runblock` and `stmt_A5_dual_exists` | — | `stmt_runblock → stmt_A5_dual_exists → stmt_thm_wfiff` | `ISP.thm_wfiff` | `ISP/Main6.lean` | v3: Theorem 11.7 / Theorem F |
+| Lemma 11.8, elementary part (new in version 3, no Aleman–Bergman): for any nonempty countable well-ordered `(α, <)` and positive `κ`, `ρ`, existence of positive summable `m_γ ≤ κ_γ` and a compact quasinilpotent Hilbert–Schmidt operator `𝔚` on `ℓ²(α)` satisfying `(W1)` and `(W3)` | — | `stmt_runblock_op_decay` | `ISP.runblock_op_decay` | `ISP/RunBlockMass.lean`, `RunBlockHS.lean`, `RunBlockElem.lean` | v3: Lemma 11.8 ((W1), (W3), compact, qn) |
+| Lemma 11.8, Volterra operator (new in version 3, no Aleman–Bergman): singular-interval partition of `(0, L)` up to a null set, closedness of `𝒦 = runKSpace m`, existence of the Volterra operator `𝒱` on `𝒦`, and explicit Fubini integral formula for `𝒱^*` | — | `stmt_runblock_volterra` | `ISP.runblock_volterra` | `ISP/RunBlockIntervals.lean`, `RunBlockVolterra.lean` | v3: Lemma 11.8 (`𝒱`, `𝒱^*`) |
+| Lemma 11.8 in full (compact quasinilpotent run block; new in version 3): for every nonempty countable well-ordered `(α, <)` and positive `κ`, `ρ`, existence of `0 < m_γ ≤ κ_γ`, angles `θ_γ`, and compact quasinilpotent `𝔚` on `ℓ²(α)` satisfying `(W1)`–`(W3)`, from `stmt_AB25_unicellular` | — | `stmt_AB25_unicellular → stmt_runblock` | `ISP.lem_runblock` | `ISP/RunBlock*.lean`, `ISP/Main7.lean` | v3: Lemma 11.8 |
+| Theorem 11.7 / Theorem F, full equivalence (new in version 3), directly from `stmt_AB25_unicellular` and `stmt_tv_dual_supply` | — | `stmt_AB25_unicellular → stmt_tv_dual_supply → stmt_thm_wfiff` | `ISP.thm_wfiff_of_AB25_dual` | `ISP/Main7.lean` | v3: Theorem 11.7 / Theorem F |
+| Theorem 11.7 / Theorem F, full equivalence (new in version 3), directly from `stmt_AB25_unicellular` and `stmt_A5_dual_exists` | — | `stmt_AB25_unicellular → stmt_A5_dual_exists → stmt_thm_wfiff` | `ISP.thm_wfiff_of_AB25` | `ISP/Main7.lean` | v3: Theorem 11.7 / Theorem F |
 
 ## 3. Encoding choices
 - Hilbert spaces are complex inner product spaces with `CompleteSpace` (for the finite-dimensional
@@ -464,10 +476,17 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   `stmt_tv_dual_supply` and `stmt_A5_dual_exists` package blocks built under both `(S_u)` and `(S^*_v)` along
   a common exponent sequence `m`. For countably infinite `P`, fixing `P ≃ ℕ` puts the potential at `π(p) = p + 1`
   on `CountSp κ = lp (blk κ) 2`, with a well-order `wo : LinearOrder ℕ` extending `ord`; `WFBaseData.op` adds the
-  diagonal to the unconditionally operator-norm-convergent `ℕ × ℕ` coupling sum, and `WFBaseData.GoodBase`
+  diagonal to the absolutely operator-norm-convergent `ℕ × ℕ` coupling sum, and `WFBaseData.GoodBase`
   encodes `(eq:wf1)`–`(eq:wf2)` (`K = 4`) uniformly across all three cases of §11. `stmt_runblock` encodes
   Lemma 11.8 `(W1)–(W3)` on `ℓ²(α) = lp (fun _ : α => ℂ) 2` for every nonempty countable well-ordered `(α, <)`
   (its interval-compression lattice property follows directly from `(W2)`).
+- In §11.1 of version 3 (`ISP/Spec23.lean`): for positive summable masses `m : α → ℝ` with total mass
+  `L = ∑' γ, m γ`, `cumMass m γ = ∑'_{a < γ} m a`, `singInterval m γ = (c(γ), c(γ) + m γ)`, `runTheta m` is
+  `runH m / (4 (L + 1))` (constant value `runThetaVal m γ` on `I_γ`), `runMeas L` is Lebesgue measure restricted
+  to `(0, L + 1)`, and `runKSpace m` is the subspace `𝒦` of `L²(0, L + 1)` of functions constant a.e. on each
+  `I_γ`. `IsVolterraOp m V` characterizes `(𝒱 u)(t) = -∫_0^t sin(θ(t) - θ(r)) u(r) dr` on `𝒦`, and
+  `stmt_AB25_unicellular` states that `Lat 𝒱` is a chain (the canonical-system unicellularity input cited from
+  Aleman–Bergman).
 
 ## 4. Not formalized
 - The facts that the paper takes from [10]: the description of the construction and (P1)–(P7) in §2.3, and the
@@ -477,9 +496,9 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   Corollary 11.2, and Theorem 11.7 / Theorem F sufficiency) are formalized relative to these facts as named
   premises (packaged as `stmt_A5_exists` for Theorem D, Theorem 10.1 sufficiency and the finite-`δ⁻¹(1)` case of
   Theorem 11.1, and as `stmt_A5_dual_exists` when `(S^*_v)` dual test vectors are also used).
-- Lemma 11.8 (`lem:runblock`, compact quasinilpotent run block, whose proof in the paper uses Aleman–Bergman on
-  canonical systems): Theorem 11.7 / Theorem F (`ISP.thm_wfiff_of_dual`, `ISP.thm_wfiff`) is formalized relative
-  to `stmt_runblock` as a named premise.
+- The canonical-system unicellularity theorem cited from Aleman–Bergman (reference `[1]` in version 3) in §11.1:
+  Lemma 11.8 (`ISP.lem_runblock`) and Theorem 11.7 / Theorem F (`ISP.thm_wfiff_of_AB25_dual`,
+  `ISP.thm_wfiff_of_AB25`) are formalized relative to `stmt_AB25_unicellular` as a named premise.
 - Example 5.8 (iv) (iterates), the example after Proposition 5.6 (`Lat(A ⊕ cA)`, l.657–659; a case of Theorem 5.7
   for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of
   version 3).
@@ -487,8 +506,9 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 - In version 2: only the inline example after Theorem 8.4 (`diag(α, β) ⊕ A`, three-element antichain without
   quasinilpotence); every numbered/lettered theorem, lemma, proposition and corollary of version 2 is formalized.
 - In version 3: the `|L| ≤ 13` computer-search clause of Theorem 9.4 (and the minimality remark in Example 9.6),
-  the inline example after Theorem 8.4, and Lemma 11.8 (the proof of `stmt_runblock` via canonical systems and
-  Aleman–Bergman).
+  the inline example after Theorem 8.4, and the external canonical-system unicellularity input from
+  Aleman–Bergman (`stmt_AB25_unicellular`). Every main theorem (A–F) and every numbered theorem, lemma,
+  proposition, and corollary of version 3 is formalized.
 - The §2.1 conventions are used inside the proofs only as far as needed (for example the interval
   isomorphism `[M, N] ≅ Lat` of the gap compression is used in one direction).
 
@@ -659,7 +679,8 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   subspace `M S₀ ⊔ ℂ(v₁ + v₂)` and finite-dimensionality check; `WFDualSupply` combines `testvectors`,
   `w2_construction_of`, `decay_construction`, `dual_testvectors`, `w2star_construction` and `w2star_limits` along
   the common sequence `mSeq c.D`. `WFQn` proves Lemma 11.3 by ordinal-free transfinite induction on `wo`-initial
-  segments (using Gelfand power-norm monotonicity on `H_{D_n}` and the `4^{-n}` compression bound on `I \ D_n`). `WFPath*`
+  segments (using Gelfand power-norm monotonicity on `H_{D_n}` and the `4^{-n}` compression bound on `I \ D_n`).
+  `WFPath*`
   proves Lemma 11.4 with the exact constant `s_i = 12 (i + 1)²` (`K = 4`) via the elementary rational telescoping
   bound `∑_{d=1}^M 1/d² ≤ 5969/3600` (giving `1/2 − 5969/14400 = 1231/14400 > 1/12`, avoiding `π`). `WFAprime`
   proves Lemma 11.5 via ultrafilter WOT limits, dominated convergence and evaluation on `φ_n^{(1)}`. `WFRcomp*`
@@ -669,6 +690,18 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   limit step, all-`∞` well-founded and co-well-founded corollary) and deduces Corollary 11.2 on `WithTop ℕ`.
   `WFThmF*` derives the interval-compression minimal-vector property directly from `(W2)` of `stmt_runblock` and
   proves Theorem 11.7 / Theorem F for both well-founded and co-well-founded posets.
+- §11.1 of version 3 (`ISP/RunBlock*.lean`): `RunBlockMass`/`RunBlockHS`/`RunBlockElem` construct `m`
+  recursively along an injection `α ↪ ℕ` with super-exponential target `ρ'_n = min(ρ_n, 2^{-n²})`, bound the
+  elementary symmetric sums `σ_k(m) ≤ 2^k μ_0 ⋯ μ_{k-1}`, build the Hilbert–Schmidt operator `𝔚` on `ℓ²(α)`,
+  prove compactness via finite-rank row truncations (`isCompactOperator_of_tendsto`), prove power entry bounds
+  and interval-compression multiplicativity `(W3)`, and deduce quasinilpotence from Gelfand's formula.
+  `RunBlockIntervals`/`RunBlockVolterra` verify the singular-interval partition of `(0, L)` up to a null set,
+  closedness of `runKSpace m`, invariance of `runKSpace m` under `𝒱` (via `sin(θ(t) - θ(r)) = sin θ(t) cos θ(r)
+  - cos θ(t) sin θ(r)` and vanishing on `I_γ × I_γ`), and the Fubini integral formula for `𝒱^*`.
+  `RunBlockSigma`/`RunBlockNest`/`RunBlockLat` prove that `{𝒦_s : s ∈ Σ'}` (`Σ' = [0, L+1] \ ⋃ I_γ`) is a
+  maximal nest in `𝒦` (using strong continuity and connectedness of gap intervals `(a, b) = I_γ`), deduce
+  `Lat 𝒱^* = {𝒦_s}` from `stmt_AB25_unicellular`, and conjugate `-𝒱^*|_{𝒦_L}` to `𝔚` via the orthonormal basis
+  `φ_γ = m_γ^{-1/2} 1_{I_γ}` of `𝒦_L`.
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `ISP`). The verification
@@ -676,7 +709,7 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that verification.
 - **Axioms:** `audit/AxiomsISP.lean` (e.g. `lake env lean audit/AxiomsISP.lean`) prints the axioms of the
-  ninety-three theorems and checks, by `example`, that each proves its statement, in every universe.
-- **Audits:** independent reviews compared every statement with the paper (all ninety-three faithful; the
+  ninety-eight theorems and checks, by `example`, that each proves its statement, in every universe.
+- **Audits:** independent reviews compared every statement with the paper (all ninety-eight faithful; the
   encoding notes are in §3) and checked every proof, the composition of the final theorems and their
   axioms (no problem found); their corrections to this documentation are applied.
