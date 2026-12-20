@@ -11,15 +11,21 @@ Theorem A for quasinilpotent such operators); that derivation (§3 of the paper)
 construction of [10] that the paper takes from [10] as named premises; the results of §5.3 (the class `𝒦`) and
 the remaining results of version 1 for the operators of [10], on the same terms; and, from version 2 (kept in
 version 3), all remaining results of version 2 (§7: Lemmas 7.1–7.3 and Theorem 7.5; §8: Theorem 8.1, Corollary 8.2,
-Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E) together with §9 of version 3 (admissible
-assignments and doubling, which does not use [10]). The present version accompanies version 3 of the paper (Zenodo
+Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E) together with §7.3 (dual test vectors),
+§9 (admissible assignments and doubling, which does not use [10]), §10 (countable posets with finite principal
+ideals, plus Donoghue's theorem on weighted backward shifts), and §11 (well-founded posets: Theorem 11.1,
+Corollary 11.2, Lemmas 11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8) of version 3. The present version
+accompanies version 3 of the paper (Zenodo
 10.5281/zenodo.25404283). Version 1 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper
 (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of
 Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in general form);
 version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper) added Corollary 3.2 and
-Proposition 5.6 for the operators of the construction; the present version adds Lemmas 7.1–7.3 and Theorem 7.5
-(v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4 (Theorem D), Proposition 8.5
-(`L_7`), and §9 of version 3 (Theorems 9.1 and 9.4, Lemma 9.2, Propositions 9.3 and 9.5, Example 9.6). Numbers refer to
+Proposition 5.6 for the operators of the construction; version 4 (Zenodo 10.5281/zenodo.25425103) added
+Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4
+(Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; the present version adds §7.3 of version 3 (Lemmas 7.5
+and 7.6, dual test vectors and `W_2*`), Donoghue's theorem on weighted backward shifts, §10 of version 3
+(Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6,
+and Theorem 11.7 / Theorem F relative to Lemma 11.8). Numbers refer to
 version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement
 of version 1 is unchanged and keeps its number, except Propositions 7.1, 7.2, which are numbered 9.1, 9.2 in
 version 2 and 12.1, 12.2 in version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 keep their numbers in
@@ -62,21 +68,38 @@ formalized results are:
   doubling preserves admissibility iff (D1)–(D3)), Lemma 9.2 (doubling-generated ⇒ bad-pair-free), Proposition 9.3
   (semimodular lattices), Theorem 9.4 (doubling-generated characterization for quotient-bad-pair-free, semimodular
   and modular lattices, plus a `14`-element counterexample; without the computer-search clause `|L| ≤ 13`),
-  Proposition 9.5 (twisted doubling `M[C; R]`), and Example 9.6 (`H_2`).
+  Proposition 9.5 (twisted doubling `M[C; R]`), and Example 9.6 (`H_2`);
+- new in version 3 of the paper (§7.3 and §10): Lemma 7.5 (`ker T_n = ℂ k_n` under (P7) and the `ran T_n^*`
+  criterion), Lemma 7.6 (dual test vectors `φ_n^{(t)}`, finite-stage estimates and WOT limits `W_(s)` under
+  `(S^*_v)`, completing all of §7 of version 3), Donoghue's theorem on weighted backward shifts on `ℓ²`,
+  Lemma 10.2 (path expansion and high-index tail bound on convex `V`), and **Theorem 10.1** in full (both
+  necessity and sufficiency: for a countable poset `P` with finite principal ideals and `δ : P → {1, ∞}`, `P`
+  with gap dimensions `δ` is realized by a quasinilpotent operator on `ℓ²` iff `δ⁻¹(1)` is a chain and either
+  `P` is infinite or `δ⁻¹(∞) ≠ ∅`);
+- new in version 3 of the paper (§11, well-founded posets): adjoint duality for `RealizesCountable`, necessity
+  of **Theorem 11.7 / Theorem F** for both well-founded and co-well-founded countable posets (without [10] or
+  Aleman–Bergman), Lemmas 11.3–11.6 (quasinilpotence, well-founded path expansion with `s_i = 12 π(i)²`,
+  graph exclusion `lem:Aprime`, and `R`-component bound `lem:Rcomp`), **Theorem 11.1** in full (every countable
+  well-founded poset with `δ⁻¹(1)` a chain of order type `< ω · 2` and either `P` infinite or `δ⁻¹(∞) ≠ ∅`, plus
+  all-`∞` realizations for nonempty well-founded and co-well-founded countable posets — without Aleman–Bergman),
+  **Corollary 11.2** (every `{1, ∞}` gap pattern on the chain `ω + 2 = 𝒪(ω + 1)`), and **Theorem 11.7 /
+  Theorem F** in full for well-founded and co-well-founded countable posets relative to Lemma 11.8
+  (`stmt_runblock`) and `stmt_A5_dual_exists`.
 
 The description of the construction of [10] in §2.3, the facts (P1)–(P7) about it and the transitivity of its
 operators ([10, Theorem 1.1]) are taken from [10], and the Lean statements about the construction are formalized
-relative to them as named premises (for Theorem D sufficiency, packaged as `stmt_A5_exists`). Not formalized are
-the remarks, Example 5.8 (iv), the example after Proposition 5.6, the inline example after Theorem 8.4, the
-discussions in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3), the `|L| ≤ 13`
-computer-search clause of Theorem 9.4, and, in version 3, §7.3 (dual test vectors) and §§10–11 (countable and
-well-founded posets, Theorem F). All
+relative to them as named premises (packaged as `stmt_A5_exists` for Theorem D and Theorem 10.1 sufficiency, and
+as `stmt_A5_dual_exists` for Theorem 11.1, Corollary 11.2 and Theorem 11.7 / Theorem F sufficiency); Theorem 11.7
+/ Theorem F additionally takes Lemma 11.8 (`stmt_runblock`, whose proof in the paper uses Aleman–Bergman on
+canonical systems) as a named premise. Not formalized are the remarks, Example 5.8 (iv), the example after
+Proposition 5.6, the inline example after Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3 and
+§12.4 of version 3), the `|L| ≤ 13` computer-search clause of Theorem 9.4, and Lemma 11.8. All
 theorems use
 only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
 `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec19.lean`: definitions and the statements
+- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec22.lean`: definitions and the statements
   `stmt_*` (no proofs).
 - `lean/ISP/ThmD.lean`: Lemma 2.1 and Theorem C (Lean names `thmD`, `stmt_thmD` follow its LaTeX label `thmD`).
 - `lean/ISP/MatLin.lean`, `MatJordan.lean`, `MatFin.lean`, `Matrices.lean`: Proposition 2.2.
@@ -122,9 +145,28 @@ only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there i
   Lemma 9.2, Propositions 9.3 and 9.5, Example 9.6 `H_2`).
 - `lean/ISP/ThmHeteroAux.lean`, `ThmHetero.lean`: Theorem 7.5 (v3: Theorem 7.7); `lean/ISP/PropL7Aux.lean`,
   `PropL7Lat.lean`, `PropL7.lean`: Proposition 8.5 (`L_7`), all assembled in `lean/ISP/Main4.lean`.
-- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`: import all of the above (`Main4` imports `Main3`,
-  which imports `Main2`, which imports `Main`; the root `ISP.lean` imports `Main4`).
-- `lean/audit/AxiomsISP.lean`: axioms of the sixty-seven theorems and identity checks.
+- `lean/ISP/DualKer.lean`, `DualW2Aux.lean`, `DualW2.lean`: §7.3 of version 3 (Lemmas 7.5 and 7.6, dual test
+  vectors and `W_2*` limits).
+- `lean/ISP/Donoghue.lean`: Donoghue's theorem on weighted backward shifts on `ℓ²`; `lean/ISP/CountNec.lean`:
+  necessity of Theorem 10.1 (and downset-isomorphism invariance); `lean/ISP/CountPathAux.lean`,
+  `CountPathBounds.lean`, `CountPath.lean`: Lemma 10.2; `lean/ISP/CountOpAux.lean`, `CountOp.lean`,
+  `CountTransport.lean`, `CountDataExists.lean`, `CountRealizesBound.lean`, `CountRealizesInf.lean`,
+  `CountRealizesOne.lean`, `CountRealizesAux.lean`, `CountRealizes.lean`: sufficiency and full equivalence of
+  Theorem 10.1, all assembled in `lean/ISP/Main5.lean`.
+- `lean/ISP/WFNec.lean`: adjoint duality and necessity of Theorem 11.7 / Theorem F; `lean/ISP/WFDualSupply.lean`:
+  dual test-vector supply; `lean/ISP/WFOpAux.lean`, `WFQn.lean`: Lemma 11.3; `lean/ISP/WFPathAux.lean`,
+  `WFPathBounds.lean`, `WFPath.lean`: Lemma 11.4; `lean/ISP/WFAprime.lean`: Lemma 11.5; `lean/ISP/WFRcompAux.lean`,
+  `WFRcompInf.lean`, `WFRcomp.lean`: Lemma 11.6; `lean/ISP/WFOrder.lean`, `WFFinData.lean`, `WFFinAux.lean`,
+  `WFFinBound.lean`, `WFFinStep1.lean`, `WFFinStep2.lean`, `WFFinRealizes.lean`: Theorem 11.1 for finite
+  `δ⁻¹(1)`; `lean/ISP/WFOmegaOrd.lean`, `WFOmegaSpec.lean`, `WFOmegaBlocks.lean`, `WFOmegaData.lean`,
+  `WFOmegaZeta.lean`, `WFOmegaBound.lean`, `WFOmegaStep1.lean`, `WFOmegaSuccOne.lean`, `WFOmegaTK.lean`,
+  `WFOmegaSuccInf.lean`, `WFOmegaDonoghue.lean`, `WFOmegaLimit.lean`, `WFOmegaRealizes.lean`: Theorem 11.1 in full
+  and Corollary 11.2 (`ω + 2`); `lean/ISP/WFThmFRun.lean`, `WFThmFBlocks.lean`, `WFThmFData.lean`,
+  `WFThmFStep1.lean`, `WFThmFSuccInf.lean`, `WFThmFSucc.lean`, `WFThmFLift.lean`, `WFThmFRealizes.lean`:
+  Theorem 11.7 / Theorem F relative to Lemma 11.8, all assembled in `lean/ISP/Main6.lean`.
+- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`: import all of the
+  above (`Main6` imports `Main5`, …, which imports `Main`; the root `ISP.lean` imports `Main6`).
+- `lean/audit/AxiomsISP.lean`: axioms of the ninety-three theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

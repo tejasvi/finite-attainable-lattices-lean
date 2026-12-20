@@ -1,4 +1,4 @@
-import ISP.Main4
+import ISP.Main6
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -67,6 +67,32 @@ import ISP.Main4
 #print axioms ISP.thm_hetero_construction
 #print axioms ISP.prop_L7_gen
 #print axioms ISP.prop_L7_construction
+#print axioms ISP.lem_kerTn
+#print axioms ISP.dual_testvectors
+#print axioms ISP.w2star_construction
+#print axioms ISP.w2star_limits
+#print axioms ISP.donoghue
+#print axioms ISP.thm_countable_nec
+#print axioms ISP.count_path
+#print axioms ISP.thm_countable_suff_of_supply
+#print axioms ISP.thm_countable_of_supply
+#print axioms ISP.thm_countable_suff
+#print axioms ISP.thm_countable
+#print axioms ISP.realizesCountable_adjoint
+#print axioms ISP.thm_wf_nec
+#print axioms ISP.tv_dual_supply
+#print axioms ISP.wf_qn
+#print axioms ISP.wf_path
+#print axioms ISP.wf_Aprime
+#print axioms ISP.wf_Rcomp
+#print axioms ISP.thm_wellfounded_fin_of_supply
+#print axioms ISP.thm_wellfounded_fin
+#print axioms ISP.thm_wellfounded_of_dual
+#print axioms ISP.thm_wellfounded
+#print axioms ISP.cor_omega2_of_dual
+#print axioms ISP.cor_omega2
+#print axioms ISP.thm_wfiff_of_dual
+#print axioms ISP.thm_wfiff
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -135,3 +161,29 @@ example : ISP.stmt_thm_hetero_gen := ISP.thm_hetero_gen
 example : ISP.stmt_thm_hetero_construction := ISP.thm_hetero_construction
 example : ISP.stmt_prop_L7_gen := ISP.prop_L7_gen
 example : ISP.stmt_prop_L7_construction := ISP.prop_L7_construction
+example : ISP.stmt_lem_kerTn := ISP.lem_kerTn
+example : ISP.stmt_dual_testvectors := ISP.dual_testvectors
+example : ISP.stmt_W2star_construction := ISP.w2star_construction
+example : ISP.stmt_W2star_limits := ISP.w2star_limits
+example : ISP.stmt_donoghue := ISP.donoghue
+example : ISP.stmt_thm_countable_nec := ISP.thm_countable_nec
+example : ISP.stmt_count_path := ISP.count_path
+example : ISP.stmt_tv_supply → ISP.stmt_thm_countable_suff := ISP.thm_countable_suff_of_supply
+example : ISP.stmt_tv_supply → ISP.stmt_thm_countable := ISP.thm_countable_of_supply
+example : ISP.stmt_A5_exists → ISP.stmt_thm_countable_suff := ISP.thm_countable_suff
+example : ISP.stmt_A5_exists → ISP.stmt_thm_countable := ISP.thm_countable
+example : ISP.stmt_realizesCountable_adjoint.{w} := ISP.realizesCountable_adjoint.{w}
+example : ISP.stmt_thm_wf_nec := ISP.thm_wf_nec
+example : ISP.stmt_A5_dual_exists → ISP.stmt_tv_dual_supply := ISP.tv_dual_supply
+example : ISP.stmt_wf_qn := ISP.wf_qn
+example : ISP.stmt_wf_path := ISP.wf_path
+example : ISP.stmt_wf_Aprime.{w} := ISP.wf_Aprime.{w}
+example : ISP.stmt_wf_Rcomp := ISP.wf_Rcomp
+example : ISP.stmt_tv_supply → ISP.stmt_thm_wellfounded_fin := ISP.thm_wellfounded_fin_of_supply
+example : ISP.stmt_A5_exists → ISP.stmt_thm_wellfounded_fin := ISP.thm_wellfounded_fin
+example : ISP.stmt_tv_dual_supply → ISP.stmt_thm_wellfounded := ISP.thm_wellfounded_of_dual
+example : ISP.stmt_A5_dual_exists → ISP.stmt_thm_wellfounded := ISP.thm_wellfounded
+example : ISP.stmt_tv_dual_supply → ISP.stmt_cor_omega2 := ISP.cor_omega2_of_dual
+example : ISP.stmt_A5_dual_exists → ISP.stmt_cor_omega2 := ISP.cor_omega2
+example : ISP.stmt_runblock → ISP.stmt_tv_dual_supply → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_dual
+example : ISP.stmt_runblock → ISP.stmt_A5_dual_exists → ISP.stmt_thm_wfiff := ISP.thm_wfiff

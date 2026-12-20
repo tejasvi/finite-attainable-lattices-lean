@@ -12,9 +12,12 @@ version 3); the last column of the table in §2 gives the numbers in versions 2 
 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper (Zenodo 10.5281/zenodo.25381446);
 version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of Theorem 6.7, §5.3 and further results
 for the construction of [10]; version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper)
-added Corollary 3.2 and Proposition 5.6 for the construction of [10]; the present version adds Lemmas 7.1–7.3 and
-Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4 (Theorem D),
-Proposition 8.5 (`L_7`), and §9 of version 3 (admissible assignments and doubling; see §1). Below, [10] is the
+added Corollary 3.2 and Proposition 5.6 for the construction of [10]; version 4 (Zenodo 10.5281/zenodo.25425103)
+added Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of
+Theorem 8.4 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; the present version adds §7.3 of version 3
+(Lemmas 7.5 and 7.6, dual test vectors and `W_2*`), Donoghue's theorem on weighted backward shifts, §10 of
+version 3 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas
+11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8; see §1). Below, [10] is the
 preprint Claude
 (Anthropic), "A counterexample to the invariant subspace problem on ℓ²", Hexagon 2612.00240 (reference [11] in
 version 3 of the paper, [10] in version 2 and [7] in version 1). The Lean project is the folder `lean/`; paths
@@ -91,21 +94,35 @@ below are relative to `lean/`.
     (semimodular lattices), Theorem 9.4 (doubling-generated characterization for quotient-bad-pair-free, upper/lower
     semimodular and modular lattices, plus a `14`-element non-doubling-generated admissible assignment; omitting
     only the `|L| ≤ 13` computer-search clause), Proposition 9.5 (twisted doubling `M[C; R]`), and Example 9.6
-    (`H_2 = 2^3[C; R]`). With this, every full result of version 3 whose proof does not use [10], Aleman–Bergman,
-    or the `|L| ≤ 13` computer search is formalized (the necessity parts of Theorems 10.1, 11.7 and F for infinite
-    countable/well-founded posets are not formalized).
+    (`H_2 = 2^3[C; R]`);
+  - §7.3 and §10 of version 3: Lemma 7.5 (`ker T_n = ℂ k_n` under (P7) and the `ran T_n^*` criterion) and
+    Lemma 7.6 (dual test vectors `φ_n^{(t)}`, finite-stage bounds and WOT limits `W_(s)` under `(S^*_v)`),
+    completing all of §7 of version 3; Donoghue's theorem on weighted backward shifts on `ℓ²` (does not use
+    [10]); Lemma 10.2 (path expansion and high-index tail bound on convex `V`, does not use [10]); and
+    Theorem 10.1 in full (necessity, which does not use [10], plus sufficiency and the full equivalence relative
+    to `stmt_tv_supply` and `stmt_A5_exists`);
+  - §11 of version 3 (well-founded posets): adjoint duality for `RealizesCountable` and necessity of Theorem 11.7
+    / Theorem F for both well-founded and co-well-founded countable posets (without [10] or Aleman–Bergman); the
+    dual test-vector supply `ISP.tv_dual_supply`; Lemmas 11.3–11.6 (`wf_qn`, `wf_path`, `wf_Aprime`, `wf_Rcomp`);
+    Theorem 11.1 in full (`δ⁻¹(1)` of order type `< ω · 2`, plus all-`∞` realizations for nonempty well-founded
+    and co-well-founded countable posets, without Aleman–Bergman); Corollary 11.2 (every gap pattern on `ω + 2`);
+    and Theorem 11.7 / Theorem F in full relative to Lemma 11.8 (`stmt_runblock`) and `stmt_A5_dual_exists`.
+    Together with the earlier items, all six main theorems (Theorems A–F) and every numbered theorem, lemma,
+    proposition, and corollary of version 3 except Lemma 11.8 are formalized (omitting only the `|L| ≤ 13`
+    computer-search clause of Theorem 9.4, with Lemma 11.8 as a named premise for Theorem 11.7 / Theorem F).
 - **Not formalized:** the facts that the paper takes from [10] (the description of the construction and
-  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the remarks
-  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples after
-  Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 (§12.3 and §12.4 of version 3),
-  the `|L| ≤ 13` computer-search clause of Theorem 9.4, and, in version 3, §7.3 (dual test vectors) and §§10–11
-  (countable and well-founded posets, Theorem F). See §4.
+  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); Lemma 11.8
+  (compact quasinilpotent run block, whose proof in the paper uses Aleman–Bergman on canonical systems); the
+  remarks (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples
+  after Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3
+  and §12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
   (`audit/AxiomsISP.lean`). There is no `sorry`, no `axiom` and no `native_decide`.
 - **No extra axiom** is used. Apart from the results for the operators of the construction of [10] (§3,
-  Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3, Theorem 7.5 (v3: 7.7),
-  Theorem D sufficiency and Proposition 8.5), the proofs of the
-  formalized results, in the paper as here, do not use [10].
+  Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3, Lemmas 7.5–7.6, Theorem 7.5
+  (v3: 7.7), Theorem D sufficiency, Proposition 8.5, Theorem 10.1 sufficiency, Theorem 11.1, Corollary 11.2, and
+  Theorem 11.7 / Theorem F sufficiency, with the last also taking Lemma 11.8 as a named premise), the proofs of
+  the formalized results, in the paper as here, do not use [10] or Aleman–Bergman.
   Proposition 4.3 and Theorem 6.2 are criteria; the paper applies them to operators built from the
   operator of [10] (Theorems 4.4 and 6.7). Theorem 6.7 is formalized in general form (the properties of
   `A` used by its proof, those of Lemma 6.5, and the conclusion of Lemma 6.3 for `x₁`, `U` are hypotheses) and
@@ -148,13 +165,19 @@ auxiliary statements `stmt_hat_star`, `stmt_level_estimate_adj`, `stmt_tvbase_co
 `doubAssign`, `twistedAssign`, `IsTwistedLat`, `TwistAdj`, `AdmLat`, `AdmLatIso`, `IsDoubGen`, `IsUpTrans`,
 `IsDownTrans`, `SameClass`, `HasBadPair`, `BadPairFree`, `IsUpperSemimod`, `IsLowerSemimod`, `h2C`, `h2R`),
 Theorem 7.5 (v3: 7.7) and Proposition 8.5 in `ISP/Spec19.lean` (with `opL7`, `phiL7`, `uSubL7`, `y1SubL7`,
-`aSubL7`, `cSubL7`, `bSubL7`, `IsL7Lat`),
+`aSubL7`, `cSubL7`, `bSubL7`, `IsL7Lat`), §7.3 of version 3 in `ISP/Spec20.lean` (with `kerVec`, `HasP7Jordan`,
+`dualTestSet`, `SatisfiesSuStar`), Donoghue's theorem and §10 of version 3 in `ISP/Spec21.lean` (with
+`closedSumSub`, `RealizesCountable`, `initSpan`, `bShift`, `CountSp`, `blockAsEll2`, `lpIncl`, `lpProj`,
+`countBlockSub`, `lpDiagCLM`, `lpProjOn`, `CountData`, `CountData.op`, `CountData.Good`), §11 of version 3 in
+`ISP/Spec22.lean` (with `DualTVProps`, `TVDualBase`, `stmt_tv_dual_supply`, `stmt_A5_dual_exists`, `ChainTypeLt`,
+`ell2ProjOn`, `stmt_runblock`, `blockAsC`, `barRatioConst`, `WFBaseData`, `WFBaseData.op`, `WFBaseData.GoodBase`,
+`WFBaseData.GoodFin`, `rankOneCLM`),
 and the necessity results of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
 `IsDimOneCover`, `IsOneCover`, `IsInfCover`, `IsCoverChain`, `IsMkInterval`, `IsDownsetIso`, `HasDim`, and the
 parts `stmt_thm_nec_a`, `stmt_thm_nec_b` of Theorem 8.1, which organize its proof). Proofs are theorems `ISP.X :
 stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB`, `stmt_thmD_nec` and those of
-`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec19.lean`, which are about `ℓ²` or in `Type`, have
-no universe parameter).
+`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec22.lean` except `stmt_realizesCountable_adjoint` and
+`stmt_wf_Aprime`, which are about `ℓ²` or in `Type`, have no universe parameter).
 The paper letters its main theorems A, B, C in order (`\Alph` counter);
 the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of Theorem C (constraints).
 
@@ -227,6 +250,32 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 | Proposition 9.5 (twisted doubling `M[C; R]`; new in version 3): under (R1)–(R3), `M[C; R]` is a lattice with `π` a lattice hom; if `\|M\| ≥ 2`, `δ_R` is admissible, classes correspond to components of `G(C, R)`, `f_c⁺ ≤ f_d⁻ ↔ R c d`, and a component meeting `R` is not doubling-generated | — | `stmt_prop_twisted` | `ISP.prop_twisted` | `ISP/DoubTwisted.lean` | v3: Proposition 9.5 |
 | Example 9.6 (`H_2`; new in version 3): `2^3[h2C; h2R]` is a `14`-element lattice whose assignment `δ_R` is admissible and not doubling-generated | — | `stmt_ex_H2` | `ISP.ex_H2` | `ISP/DoubTwisted.lean` | v3: Example 9.6 |
 | Theorem 9.4 (doubling characterization; new in version 3, without `\|L\| ≤ 13` computer search): doubling-generated ⇒ admissible & bad-pair-free; quotient-bad-pair-free, upper/lower semimodular and modular lattices have all admissible assignments doubling-generated; a `14`-element non-doubling-generated admissible assignment exists | — | `stmt_thm_doubling` | `ISP.thm_doubling` | `ISP/DoubQuot.lean`, `DoubQuotLift.lean`, `DoubQuotAdm.lean`, `DoubThm.lean`, `ISP/Main4.lean` | v3: Theorem 9.4 |
+| Lemma 7.5 (kernel of `T_n`; new in version 3): under (P1)–(P4) and (P7), `ker T_n = ℂ k_n` (`k_n = [k_{n-1}]_{D_n - 1}`), and for `v ∈ K_1`, `(∀ k, v^{(k+1)} ∉ ran T_{k+1}^*) ↔ v ∉ ran T_1^*` | — | `stmt_lem_kerTn` | `ISP.lem_kerTn` | `ISP/DualKer.lean` | v3: Lemma 7.5 |
+| Lemma 7.6, part 1 (dual test vectors; new in version 3): under (P1)–(P4) and (P7), for `v ∈ K_1 \ ran T_1^*`, `n = k + 1 ≥ 2` and `1 ≤ t ≤ m_n − 1`, unique `φ_1` with `dualTestSet c v k t = {T_n^{t-1} φ_1}` and `‖T_n^{t-1} φ_1‖ ≤ ‖φ_1‖` | — | `stmt_dual_testvectors` | `ISP.dual_testvectors` | `ISP/DualKer.lean` | v3: Lemma 7.6 |
+| Lemma 7.6, part 2 (`W_2*` finite-stage bounds; new in version 3): under (P1)–(P4), (P7), (S) and `(S^*_v)`, `‖A^{m_{k'}} (J_n φ)‖ ≤ 2^{3-n} ‖A^{m_{k'}}‖` and `\|⟨A^{m_{k'}-s} (J_n φ), J_1 v⟩ − δ_{st} ‖A^{m_{k'}}‖\| ≤ (4·2^{-n} + e) ‖A^{m_{k'}}‖` | — | `stmt_W2star_construction` | `ISP.w2star_construction` | `ISP/DualW2Aux.lean`, `DualW2.lean`, `ISP/Main5.lean` | v3: Lemma 7.6 |
+| Lemma 7.6, part 3 (`W_2*` WOT limits and scaling; new in version 3): for `A = β A'` (`0 < β ≤ 1`) under `(S^*_v)`, along every ultrafilter `𝒰 ≤ atTop`, WOT limits `W_(s)` satisfy (a*), (b*), (c*) and `J_1 v ∉ ran A^*` | — | `stmt_W2star_limits` | `ISP.w2star_limits` | `ISP/DualW2Aux.lean`, `DualW2.lean`, `ISP/Main5.lean` | v3: Lemma 7.6 |
+| Donoghue's theorem (used in §10 of version 3): for positive nonincreasing square-summable weights `w`, `Lat (bShift w) = {⊤} ∪ {initSpan k : k ∈ ℕ}` on `ℓ²` | — | `stmt_donoghue` | `ISP.donoghue` | `ISP/Donoghue.lean` | v3: §10 (cited) |
+| Theorem 10.1, necessity (new in version 3): if a countable poset `P` with finite principal ideals and gap dimensions `δ : P → {1, ∞}` is realized by a quasinilpotent operator on `ℓ²`, then `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅` | — | `stmt_thm_countable_nec` | `ISP.thm_countable_nec` | `ISP/CountNec.lean` | v3: Theorem 10.1 (necessity) |
+| Lemma 10.2 (path expansion and high-index tail bound; new in version 3): on a convex set `V ⊆ ℕ` for `T' = P_V T P_V`, `(T'^m x)_i = A_i^m x_i + ∑_{s=1}^m γ_s(x) A_i^{m-s} u_i` with `‖γ_s(x)‖ ≤ c_i (s+1)^s ζ^{(i)}_s ‖x‖` and `‖(T'^m x)_j‖ ≤ c_hi (m+1)^{m+1} ζ^{(i)}_m 2^{-j} ‖x‖` (`j > i`) | — | `stmt_count_path` | `ISP.count_path` | `ISP/CountPathAux.lean`, `CountPathBounds.lean`, `CountPath.lean` | v3: Lemma 10.2 |
+| Theorem 10.1, sufficiency (new in version 3), from `stmt_tv_supply` | — | `stmt_tv_supply → stmt_thm_countable_suff` | `ISP.thm_countable_suff_of_supply` | `ISP/CountOpAux.lean`, `CountOp.lean`, `CountTransport.lean`, `CountDataExists.lean`, `CountRealizes*.lean`, `ISP/Main5.lean` | v3: Theorem 10.1 (sufficiency) |
+| Theorem 10.1, full equivalence (new in version 3), from `stmt_tv_supply` | — | `stmt_tv_supply → stmt_thm_countable` | `ISP.thm_countable_of_supply` | `ISP/CountDataExists.lean`, `CountNec.lean`, `ISP/Main5.lean` | v3: Theorem 10.1 |
+| Theorem 10.1, sufficiency (new in version 3), from `stmt_A5_exists` | — | `stmt_A5_exists → stmt_thm_countable_suff` | `ISP.thm_countable_suff` | `ISP/Main5.lean` | v3: Theorem 10.1 (sufficiency) |
+| Theorem 10.1, full equivalence (new in version 3): for a countable poset `P` with finite principal ideals and `δ : P → {1, ∞}`, `P` with gap dimensions `δ` is realized by a quasinilpotent operator on `ℓ²` iff `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅`, from `stmt_A5_exists` | — | `stmt_A5_exists → stmt_thm_countable` | `ISP.thm_countable` | `ISP/Main5.lean` | v3: Theorem 10.1 |
+| Adjoint duality for `RealizesCountable` (used in §11 of version 3): if `T` realizes `P` through `K`, then `T^*` realizes `Pᵒᵈ` through the same subspaces `K` | — | `stmt_realizesCountable_adjoint` | `ISP.realizesCountable_adjoint` | `ISP/WFNec.lean` | v3: §11 |
+| Theorem 11.7 / Theorem F, necessity (new in version 3): for a countable well-founded or co-well-founded poset `P` and `δ : P → {1, ∞}`, quasinilpotent realization on `ℓ²` implies `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅` | — | `stmt_thm_wf_nec` | `ISP.thm_wf_nec` | `ISP/WFNec.lean` | v3: Theorem 11.7 / Theorem F (necessity) |
+| Dual test-vector supply (new in version 3): from `stmt_A5_dual_exists`, operators `B'` with `TVDualBase` (both forward and dual test vectors) and prescribed decay `‖(β B')^a‖ ≤ ρ_a` | — | `stmt_A5_dual_exists → stmt_tv_dual_supply` | `ISP.tv_dual_supply` | `ISP/WFDualSupply.lean` | v3: §11(i), Lemmas 7.1, 7.3, 7.6 |
+| Lemma 11.3 (well-founded quasinilpotence; new in version 3): under `WFBaseData.GoodBase`, `T = d.op hB` is quasinilpotent | — | `stmt_wf_qn` | `ISP.wf_qn` | `ISP/WFOpAux.lean`, `WFQn.lean` | v3: Lemma 11.3 |
+| Lemma 11.4 (well-founded path expansion and `≻ i` tail bound; new in version 3): on a convex `V ⊆ ℕ` with `s_i = 12 (i+1)²`, `(T_V^m x)_i = A_i^m x_i + ∑_{s=1}^m γ_s(x) A_i^{m-s} u_i` with `‖γ_s(x)‖ ≤ c_i (s+1)^{s+1} ζ^{(i)}_s ‖x‖` (`s ≥ s_i`) and `‖P_{≻ i}(T_V^m x)‖ ≤ c_i (m+1)^{m+2} ζ^{(i)}_m ‖x‖` (`m ≥ s_i`) | — | `stmt_wf_path` | `ISP.wf_path` | `ISP/WFPathAux.lean`, `WFPathBounds.lean`, `WFPath.lean` | v3: Lemma 11.4 |
+| Lemma 11.5 (graph exclusion; new in version 3): no closed subspace `G ⊆ K ⊕ ℓ²` meeting `K ⊕ 0` in `0` with dense projection to `ℓ²` is invariant under `[[T_Y, c' ⊗ v^*], [0, A]]` (`c' ≠ 0`) under the dual test-vector decay bounds | — | `stmt_wf_Aprime` | `ISP.wf_Aprime` | `ISP/WFAprime.lean` | v3: Lemma 11.5 |
+| Lemma 11.6 (`R`-component bound; new in version 3): under `WFBaseData.GoodBase` and the `(iii)` decay bounds on `S_R` and `ζ^{(i)}`, `‖P_R(T_V^{m_n} x)‖ = O(‖A_i^{m_n}‖)` | — | `stmt_wf_Rcomp` | `ISP.wf_Rcomp` | `ISP/WFRcompAux.lean`, `WFRcompInf.lean`, `WFRcomp.lean`, `ISP/Main6.lean` | v3: Lemma 11.6 |
+| Theorem 11.1, finite `δ⁻¹(1)` case (new in version 3), from `stmt_tv_supply` | — | `stmt_tv_supply → stmt_thm_wellfounded_fin` | `ISP.thm_wellfounded_fin_of_supply` | `ISP/WFOrder.lean`, `WFFinData.lean`, `WFFin*.lean`, `ISP/Main6.lean` | v3: Theorem 11.1 (finite `δ⁻¹(1)`) |
+| Theorem 11.1, finite `δ⁻¹(1)` case (new in version 3), from `stmt_A5_exists` | — | `stmt_A5_exists → stmt_thm_wellfounded_fin` | `ISP.thm_wellfounded_fin` | `ISP/Main6.lean` | v3: Theorem 11.1 (finite `δ⁻¹(1)`) |
+| Theorem 11.1 in full (new in version 3), from `stmt_tv_dual_supply` | — | `stmt_tv_dual_supply → stmt_thm_wellfounded` | `ISP.thm_wellfounded_of_dual` | `ISP/WFOmega*.lean`, `ISP/Main6.lean` | v3: Theorem 11.1 |
+| Theorem 11.1 in full (new in version 3): for a countable well-founded poset `P` with `δ⁻¹(1)` a chain of order type `< ω · 2` and either `P` infinite or `δ⁻¹(∞) ≠ ∅`, quasinilpotent realization on `ℓ²` exists; in particular every nonempty countable well-founded or co-well-founded poset has an all-`∞` quasinilpotent realization, from `stmt_A5_dual_exists` | — | `stmt_A5_dual_exists → stmt_thm_wellfounded` | `ISP.thm_wellfounded` | `ISP/Main6.lean` | v3: Theorem 11.1 |
+| Corollary 11.2 (`ω + 2`; new in version 3), from `stmt_tv_dual_supply` | — | `stmt_tv_dual_supply → stmt_cor_omega2` | `ISP.cor_omega2_of_dual` | `ISP/WFOmegaRealizes.lean`, `ISP/Main6.lean` | v3: Corollary 11.2 |
+| Corollary 11.2 (`ω + 2`; new in version 3): every `{1, ∞}` assignment of gap dimensions to the chain `ω + 2 = 𝒪(ω + 1)` (`WithTop ℕ`) is attained by a quasinilpotent operator on `ℓ²`, from `stmt_A5_dual_exists` | — | `stmt_A5_dual_exists → stmt_cor_omega2` | `ISP.cor_omega2` | `ISP/Main6.lean` | v3: Corollary 11.2 |
+| Theorem 11.7 / Theorem F, full equivalence (new in version 3), from `stmt_runblock` and `stmt_tv_dual_supply` | — | `stmt_runblock → stmt_tv_dual_supply → stmt_thm_wfiff` | `ISP.thm_wfiff_of_dual` | `ISP/WFThmF*.lean`, `ISP/Main6.lean` | v3: Theorem 11.7 / Theorem F |
+| Theorem 11.7 / Theorem F, full equivalence (new in version 3): for a countable well-founded or co-well-founded poset `P` and `δ : P → {1, ∞}`, a quasinilpotent realization on `ℓ²` exists iff `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅`, from `stmt_runblock` and `stmt_A5_dual_exists` | — | `stmt_runblock → stmt_A5_dual_exists → stmt_thm_wfiff` | `ISP.thm_wfiff` | `ISP/Main6.lean` | v3: Theorem 11.7 / Theorem F |
 
 ## 3. Encoding choices
 - Hilbert spaces are complex inner product spaces with `CompleteSpace` (for the finite-dimensional
@@ -392,21 +441,54 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   universal inequalities without finite-maximum boilerplate (`stmt_thm_hetero_construction` assumes `(S_u)` without
   `(Q)`, as in the paper); `opL7 A ψ` acts on `H ⊕ ℂ ⊕ H = WithLp 2 (WithLp 2 (H × ℂ) × H)`, and `IsL7Lat` states
   the exact lattice relations and all nine covering pairs and gap dimensions of `L_7`.
+- In §7.3 of version 3 (`ISP/Spec20.lean`): `HasP7Jordan` packages the Jordan-chain basis relations of (P7)
+  (`g_{i, j} = x^i y_{n+1}^j [e_n]_0`, `T_{n+1} g_{i, j} = g_{i+1, j}`, `T_{n+1} g_{d_n-1, j} = ε_{n+1} g_{0, j+1}`,
+  `T_{n+1} g_{d_n-1, D_{n+1}-1} = 0`, with `T_0 = 0`, `τ_{n+1} ≠ 0`, `ε_1 ≠ 0`); `kerVec c n` is the canonical
+  unit vector `k_n` (`k_0 = 1`, `k_{n+1} = [k_n]_{D_{n+1}-1}`); `dualTestSet c v k t` encodes the defining
+  equations of `φ_n^{(t)}` (`T_n^{m_n} φ = 0` and `⟨T_n^{*j} v^{(n)}, φ⟩ = δ_{j, m_n - t} ‖T_n^{m_n}‖`); and
+  `SatisfiesSuStar c v` encodes `(S^*_v)`.
+- In Donoghue's theorem and §10 of version 3 (`ISP/Spec21.lean`): `bShift w` is the weighted backward shift
+  `(bShift w x) n = w n * x (n + 1)` on `ℓ²` and `initSpan k = {x : ℓ² | ∀ n ≥ k, x n = 0}`. For a countable
+  poset `P` (`[PartialOrder P] [Countable P]`) with finite principal ideals (`∀ p, Set.Finite {q | q ≤ p}`),
+  `RealizesCountable T K` asks for nonzero closed pairwise orthogonal subspaces `K : P → Submodule ℂ H` with
+  dense linear span such that `Lat T = {closedSumSub K S : IsLowerSet S}` (`stmt_realizesCountable_downsetIso`
+  shows this gives `IsDownsetIso T (closedSumSub K)` with covering gap `K p`). For countably infinite `P`,
+  enumerating `P` as a linear extension puts the partial order `ord` on `ℕ` with `ord.lt i j → i < j`; the
+  ambient space is `CountSp κ := lp (blk κ) 2`, and `CountData` packages the block operators, weights `w k j`,
+  couplings, and decay sequences `ζ` (with `K = 4` in `CountData.Good`; finite `P` is reduced to Theorem 8.4).
+- In §11 of version 3 (`ISP/Spec22.lean`): a well-founded poset is `WellFounded ((· < ·) : P → P → Prop)`, and
+  a poset in which every nonempty subset has a maximal element (co-well-founded) is `WellFounded ((· > ·))`.
+  `ChainTypeLt P S (Ordinal.omega0 * 2)` encodes that `S` is a chain of order type `< ω · 2` (equivalent on a
+  well-founded `P` to `S` finite or order-isomorphic to `ω + k` for some `k : ℕ`). Corollary 11.2 uses
+  `WithTop ℕ` for the poset `ω + 1` (whose down-set lattice is `ω + 2`). `DualTVProps`, `TVDualBase`,
+  `stmt_tv_dual_supply` and `stmt_A5_dual_exists` package blocks built under both `(S_u)` and `(S^*_v)` along
+  a common exponent sequence `m`. For countably infinite `P`, fixing `P ≃ ℕ` puts the potential at `π(p) = p + 1`
+  on `CountSp κ = lp (blk κ) 2`, with a well-order `wo : LinearOrder ℕ` extending `ord`; `WFBaseData.op` adds the
+  diagonal to the unconditionally operator-norm-convergent `ℕ × ℕ` coupling sum, and `WFBaseData.GoodBase`
+  encodes `(eq:wf1)`–`(eq:wf2)` (`K = 4`) uniformly across all three cases of §11. `stmt_runblock` encodes
+  Lemma 11.8 `(W1)–(W3)` on `ℓ²(α) = lp (fun _ : α => ℂ) 2` for every nonempty countable well-ordered `(α, <)`
+  (its interval-compression lattice property follows directly from `(W2)`).
 
 ## 4. Not formalized
 - The facts that the paper takes from [10]: the description of the construction and (P1)–(P7) in §2.3, and the
   transitivity of the operators of the construction ([10, Theorem 1.1]). The results for these operators (§3,
   Theorems A and B, Theorem 4.4, Corollary 4.5, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3,
-  Theorem 7.5 (v3: 7.7), Theorem D and Proposition 8.5) are formalized relative to these facts as named premises
-  (for Theorem D sufficiency, packaged as `stmt_A5_exists`).
+  Lemmas 7.5–7.6, Theorem 7.5 (v3: 7.7), Theorem D, Proposition 8.5, Theorem 10.1 sufficiency, Theorem 11.1,
+  Corollary 11.2, and Theorem 11.7 / Theorem F sufficiency) are formalized relative to these facts as named
+  premises (packaged as `stmt_A5_exists` for Theorem D, Theorem 10.1 sufficiency and the finite-`δ⁻¹(1)` case of
+  Theorem 11.1, and as `stmt_A5_dual_exists` when `(S^*_v)` dual test vectors are also used).
+- Lemma 11.8 (`lem:runblock`, compact quasinilpotent run block, whose proof in the paper uses Aleman–Bergman on
+  canonical systems): Theorem 11.7 / Theorem F (`ISP.thm_wfiff_of_dual`, `ISP.thm_wfiff`) is formalized relative
+  to `stmt_runblock` as a named premise.
 - Example 5.8 (iv) (iterates), the example after Proposition 5.6 (`Lat(A ⊕ cA)`, l.657–659; a case of Theorem 5.7
-  for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4.
+  for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of
+  version 3).
 - The remarks (among them Remark 4.6).
 - In version 2: only the inline example after Theorem 8.4 (`diag(α, β) ⊕ A`, three-element antichain without
   quasinilpotence); every numbered/lettered theorem, lemma, proposition and corollary of version 2 is formalized.
 - In version 3: the `|L| ≤ 13` computer-search clause of Theorem 9.4 (and the minimality remark in Example 9.6),
-  §7.3 (dual test vectors, Lemmas 7.5–7.6), the inline example after Theorem 8.4, and §§10–11 (countable posets
-  with finite principal ideals, well-founded posets and Theorem F).
+  the inline example after Theorem 8.4, and Lemma 11.8 (the proof of `stmt_runblock` via canonical systems and
+  Aleman–Bergman).
 - The §2.1 conventions are used inside the proofs only as far as needed (for example the interval
   isomorphism `[M, N] ≅ Lat` of the gap compression is used in one direction).
 
@@ -553,6 +635,40 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   without `(Q)`. Proposition 8.5 (`ISP/PropL7*.lean`): quasinilpotence via direct bijectivity of `z − T`; `Lat(A ⊕ 2A)`
   via `ISP.prop_disjoint_gen`; classification via `Ψ : a ⊕ 𝒞 → H` and preimage checks; all 9 covers and gap
   dimensions (`bᗮ` contains `(-A^* y, 0, y)`).
+- §7.3 of version 3 (`ISP/DualKer.lean`, `DualW2Aux.lean`, `DualW2.lean`): Lemma 7.5 derives `ker T_n = ℂ k_n`
+  inductively from the Jordan-chain relations (P7) and deduces the `ran T_n^*` equivalence via orthogonality to
+  `ker T_n`; Lemma 7.6 solves the linear system for `φ_n^{(1)}` and propagates `T_n^{t-1} φ_n^{(1)}`, then
+  proves the finite-stage bounds and ultrafilter WOT limits `W_(s)` under `(S^*_v)` using `DistW2Aux` and
+  `LevelEstimateAdj`.
+- Donoghue's theorem (`ISP/Donoghue.lean`): by duality (`adjoint (bShift w) = fShift w`), any nonzero closed
+  invariant subspace `N` of `fShift w` with first active coordinate `k₀` yields perturbations `z_m` with
+  `‖z_m‖ ≤ C w_{k₀+m}` via weight-ratio cancellation; the tail operator `K x = ∑' m, x(k₀+m₀+m) • z_{m₀+m}` has
+  `‖K‖ < 1` for large `m₀`, making `1 + K` invertible and giving `tailSpan (k₀ + m₀) ≤ N`, after which downward
+  induction yields `tailSpan k₀ ≤ N`.
+- §10 of version 3 (`ISP/Count*.lean`): necessity (`CountNec`) proves the chain condition directly for any pair
+  of incomparable `1`-gaps `p₁, p₂` via the down-set `S₀ = {q | q < p₁ ∨ q < p₂}` and the invariant fifth
+  subspace `M S₀ ⊔ ℂ(v₁ + v₂)` (using quasinilpotence for eigenvalue `0`), and rules out finite `P` with all gaps
+  `1`-dimensional by finite-dimensionality of `M Set.univ = ⊤` (contradicting `¬ FiniteDimensional ℂ ℓ²`). For
+  sufficiency, finite `P` is delegated to Theorem 8.4; for countably infinite `P`, `CountDataExists` enumerates
+  `P ≃ ℕ` as a linear extension and builds `CountData` sequentially; `CountOpAux`/`CountOp`/`CountTransport`
+  prove quasinilpotence of `CountData.op` on `CountSp κ` and transport to `ℓ²`; `CountPath*` proves Lemma 10.2
+  using the elementary telescoping bound `∑_{d=1}^M 1/d² ≤ 2` (`K = 4`, avoiding `π`); `CountRealizes*` extracts
+  `∞`-blocks via Lemma 10.2 and test-vector limits and classifies the `1`-chain via Donoghue's theorem.
+- §11 of version 3 (`ISP/WF*.lean`): `WFNec` proves adjoint duality (`(closedSumSub K S)ᗮ = closedSumSub K Sᶜ`)
+  and Theorem 11.7 / Theorem F necessity for both well-founded and co-well-founded posets via the same fifth
+  subspace `M S₀ ⊔ ℂ(v₁ + v₂)` and finite-dimensionality check; `WFDualSupply` combines `testvectors`,
+  `w2_construction_of`, `decay_construction`, `dual_testvectors`, `w2star_construction` and `w2star_limits` along
+  the common sequence `mSeq c.D`. `WFQn` proves Lemma 11.3 by ordinal-free transfinite induction on `wo`-initial
+  segments (using Gelfand power-norm monotonicity on `H_{D_n}` and the `4^{-n}` compression bound on `I \ D_n`). `WFPath*`
+  proves Lemma 11.4 with the exact constant `s_i = 12 (i + 1)²` (`K = 4`) via the elementary rational telescoping
+  bound `∑_{d=1}^M 1/d² ≤ 5969/3600` (giving `1/2 − 5969/14400 = 1231/14400 > 1/12`, avoiding `π`). `WFAprime`
+  proves Lemma 11.5 via ultrafilter WOT limits, dominated convergence and evaluation on `φ_n^{(1)}`. `WFRcomp*`
+  proves Lemma 11.6 uniformly for both `ω + k` and `F = ∅, k = 0`. `WFOrder`/`WFFinData`/`WFFin*` prove
+  Theorem 11.1 for finite `δ⁻¹(1)` (well-order via `WellFounded.rank` + `Prod.Lex`, condition `(†)`, ordinal-free
+  transfinite induction). `WFOmega*` handles `δ⁻¹(1)` of order type `ω + k` (cases `(C1)` and `(C2)`, Donoghue
+  limit step, all-`∞` well-founded and co-well-founded corollary) and deduces Corollary 11.2 on `WithTop ℕ`.
+  `WFThmF*` derives the interval-compression minimal-vector property directly from `(W2)` of `stmt_runblock` and
+  proves Theorem 11.7 / Theorem F for both well-founded and co-well-founded posets.
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `ISP`). The verification
@@ -560,7 +676,7 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that verification.
 - **Axioms:** `audit/AxiomsISP.lean` (e.g. `lake env lean audit/AxiomsISP.lean`) prints the axioms of the
-  sixty-seven theorems and checks, by `example`, that each proves its statement, in every universe.
-- **Audits:** independent reviews compared every statement with the paper (all sixty-seven faithful; the
+  ninety-three theorems and checks, by `example`, that each proves its statement, in every universe.
+- **Audits:** independent reviews compared every statement with the paper (all ninety-three faithful; the
   encoding notes are in §3) and checked every proof, the composition of the final theorems and their
   axioms (no problem found); their corrections to this documentation are applied.
