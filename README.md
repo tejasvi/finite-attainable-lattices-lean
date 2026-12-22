@@ -15,7 +15,9 @@ Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E) together with �
 §9 (admissible assignments and doubling, which does not use [10]), §10 (countable posets with finite principal
 ideals, plus Donoghue's theorem on weighted backward shifts), and §11 (well-founded posets: Theorem 11.1,
 Corollary 11.2, Lemmas 11.3–11.6, Lemma 11.8 relative to Aleman–Bergman canonical-system unicellularity, and
-Theorem 11.7 / Theorem F) of version 3. The present version accompanies version 3 of the paper (Zenodo
+Theorem 11.7 / Theorem F) of version 3; and three inline examples of the paper (the example after
+Proposition 5.6, Example 5.8 (iv), and the example after Theorem 8.4 of versions 2 and 3). The present version
+accompanies version 3 of the paper (Zenodo
 10.5281/zenodo.25404283). Version 1 (Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper
 (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of
 Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in general form);
@@ -25,10 +27,12 @@ Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part 
 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo 10.5281/zenodo.25440457) added
 §7.3 of version 3 (Lemmas 7.5 and 7.6), Donoghue's theorem on weighted backward shifts, §10 of version 3
 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6,
-and Theorem 11.7 / Theorem F relative to Lemma 11.8); the present version adds Lemma 11.8 (compact
-quasinilpotent run block: Hilbert–Schmidt construction, elementary symmetric function decay, `L²` Volterra
-operator, maximal nest, and unitary identification, relative to the Aleman–Bergman unicellularity input
-`stmt_AB25_unicellular`) and Theorem 11.7 / Theorem F directly from `stmt_AB25_unicellular`. Numbers refer to
+and Theorem 11.7 / Theorem F relative to Lemma 11.8); version 6 (Zenodo 10.5281/zenodo.25445101) added
+Lemma 11.8 (compact quasinilpotent run block: Hilbert–Schmidt construction, elementary symmetric function decay,
+`L²` Volterra operator, maximal nest, and unitary identification, relative to the Aleman–Bergman unicellularity
+input `stmt_AB25_unicellular`) and Theorem 11.7 / Theorem F directly from `stmt_AB25_unicellular`; the present
+version adds three inline examples: the example after Proposition 5.6 (`Lat(A ⊕ cA)`), Example 5.8 (iv)
+(iterates), and the example after Theorem 8.4 (`diag(α, β) ⊕ A`). Numbers refer to
 version 1 (Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement
 of version 1 is unchanged and keeps its number, except Propositions 7.1, 7.2, which are numbered 9.1, 9.2 in
 version 2 and 12.1, 12.2 in version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 keep their numbers in
@@ -89,23 +93,32 @@ formalized results are:
   quasinilpotent run block `𝔚` with `(W1)`–`(W3)`, relative to `stmt_AB25_unicellular`, with `(W1)`,
   compactness, quasinilpotence, `(W3)`, and the `L²` Volterra operator and its adjoint proved without
   Aleman–Bergman), and **Theorem 11.7 / Theorem F** in full for well-founded and co-well-founded countable
-  posets relative to `stmt_AB25_unicellular` and `stmt_A5_dual_exists` (and also relative to `stmt_runblock`).
+  posets relative to `stmt_AB25_unicellular` and `stmt_A5_dual_exists` (and also relative to `stmt_runblock`);
+- three inline examples: the example after Proposition 5.6 (`Lat(A ⊕ cA) = {L₁ ⊕ L₂ : L₁, L₂ ∈ {0, ℓ²}}` for
+  `0 < c ≠ 1`, although `A` and `cA` both have spectrum `{0}`) and Example 5.8 (iv) (the iterates
+  `1 ⊕ ({p} ⊔ C_n) ⊕ 1` and `(1 ⊕ (P₁ ⊔ C_n)) ⊔ C_{n'}` are attainable), for every operator `A` with the
+  properties `IsKBase` and for the operator of the construction under (Q) when it is transitive; and the example
+  after Theorem 8.4 (new in version 2: `diag(α, β) ⊕ A` realizes the three-element antichain with gaps
+  `(1, 1, ∞)` for nonzero `α ≠ β`), for every transitive quasinilpotent operator `A` on an infinite-dimensional
+  space and for the operator of the construction under (S) and (Q) when it is transitive.
 
-The description of the construction of [10] in §2.3, the facts (P1)–(P7) about it and the transitivity of its
-operators ([10, Theorem 1.1]) are taken from [10], and the unicellularity of the rank-one canonical-system
-Volterra operator `𝒱` on `𝒦 ⊆ L²(0, L + 1)` in §11.1 is taken from Aleman–Bergman (reference `[1]` in version 3);
-the Lean statements that use them are formalized relative to them as named premises (`stmt_A5_exists`,
-`stmt_A5_dual_exists`, and `stmt_AB25_unicellular`). With this, all six main theorems (A–F) and every numbered
-theorem, lemma, proposition, and corollary of version 3 are formalized (omitting only the `|L| ≤ 13`
-computer-search clause of Theorem 9.4). Not formalized are the remarks, Example 5.8 (iv), the example after
-Proposition 5.6, the inline example after Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3 and
-§12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. All
-theorems use
-only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
+The description of the construction of [10] in §2.3, the facts (P1)–(P7) about it and the transitivity of its operators
+([10, Theorem 1.1]) are taken from [10], and the unicellularity of the rank-one canonical-system Volterra operator `𝒱`
+on `𝒦 ⊆ L²(0, L + 1)` in §11.1 is taken from Aleman–Bergman (reference `[1]` in version 3); the Lean statements that use
+them are formalized relative to them as named premises (`stmt_A5_exists`, `stmt_A5_dual_exists`, and
+`stmt_AB25_unicellular`). With this, all six main theorems (A–F) and every numbered theorem, lemma, proposition, and
+corollary of version 3 are formalized (omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4 and the last
+statements of Example 9.6 (`H_2` is not congruence normal; it is the smallest case and the only one with `14`
+elements)). Not formalized are the remarks, the discussions in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version
+3), the unnumbered paragraph at the end of §8 showing that, for `L = O(P)`, admissibility is condition (ii) of Theorem
+8.4, the inline example in §9 of version 3 after the definition of doubling-generated assignments (`N_5`, `L_7` and the
+lattices of Proposition 5.2 as doublings), the `|L| ≤ 13` computer-search clause of Theorem 9.4, and the last statements
+of Example 9.6 (`H_2` is not congruence normal; it is the smallest case and the only one with `14` elements). All
+theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry` and no
 `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec23.lean`: definitions and the statements
+- `lean/ISP/Spec.lean`, `Spec2.lean`, …, `Spec23.lean`, `SpecEx.lean`: definitions and the statements
   `stmt_*` (no proofs).
 - `lean/ISP/ThmD.lean`: Lemma 2.1 and Theorem C (Lean names `thmD`, `stmt_thmD` follow its LaTeX label `thmD`).
 - `lean/ISP/MatLin.lean`, `MatJordan.lean`, `MatFin.lean`, `Matrices.lean`: Proposition 2.2.
@@ -174,10 +187,13 @@ only the standard axioms `propext`, `Classical.choice` and `Quot.sound`; there i
   `RunBlockVolterra.lean`, `RunBlockSigma.lean`, `RunBlockNest.lean`, `RunBlockLat.lean`: §11.1 of version 3
   (Lemma 11.8 from `stmt_AB25_unicellular`, and Theorem 11.7 / Theorem F directly from `stmt_AB25_unicellular`,
   assembled in `lean/ISP/Main7.lean`).
-- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`, `Main7.lean`:
-  import all of the above (`Main7` imports `Main6`, …, which imports `Main`; the root `ISP.lean` imports
-  `Main7`).
-- `lean/audit/AxiomsISP.lean`: axioms of the ninety-eight theorems and identity checks.
+- `lean/ISP/ExDisj.lean`: the example after Proposition 5.6; `lean/ISP/ExIter.lean`: Example 5.8 (iv);
+  `lean/ISP/ExAnti.lean`: the example after Theorem 8.4; all assembled, with their forms for the operator of the
+  construction, in `lean/ISP/ExMain.lean`.
+- `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`, `Main7.lean`,
+  `Main8.lean`: import all of the above (`Main8` imports `Main7` and `ExMain`, `Main7` imports `Main6`, …, which
+  imports `Main`; the root `ISP.lean` imports `Main8`).
+- `lean/audit/AxiomsISP.lean`: axioms of the one hundred and four theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

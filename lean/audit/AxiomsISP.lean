@@ -1,4 +1,4 @@
-import ISP.Main7
+import ISP.Main8
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -98,6 +98,12 @@ import ISP.Main7
 #print axioms ISP.lem_runblock
 #print axioms ISP.thm_wfiff_of_AB25_dual
 #print axioms ISP.thm_wfiff_of_AB25
+#print axioms ISP.ex_lat_disjoint
+#print axioms ISP.ex_lat_disjoint_construction
+#print axioms ISP.ex_K_iter
+#print axioms ISP.ex_K_iter_construction
+#print axioms ISP.ex_antichain
+#print axioms ISP.ex_antichain_construction
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -197,3 +203,9 @@ example : ISP.stmt_runblock_volterra := ISP.runblock_volterra
 example : ISP.stmt_AB25_unicellular → ISP.stmt_runblock := ISP.lem_runblock
 example : ISP.stmt_AB25_unicellular → ISP.stmt_tv_dual_supply → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_AB25_dual
 example : ISP.stmt_AB25_unicellular → ISP.stmt_A5_dual_exists → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_AB25
+example : ISP.stmt_ex_lat_disjoint := ISP.ex_lat_disjoint
+example : ISP.stmt_ex_lat_disjoint_construction := ISP.ex_lat_disjoint_construction
+example : ISP.stmt_ex_K_iter := ISP.ex_K_iter
+example : ISP.stmt_ex_K_iter_construction := ISP.ex_K_iter_construction
+example : ISP.stmt_ex_antichain := ISP.ex_antichain
+example : ISP.stmt_ex_antichain_construction := ISP.ex_antichain_construction

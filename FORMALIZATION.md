@@ -17,11 +17,13 @@ added Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency
 Theorem 8.4 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo
 10.5281/zenodo.25440457) added §7.3 of version 3 (Lemmas 7.5 and 7.6), Donoghue's theorem on weighted backward
 shifts, §10 of version 3 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary
-11.2, Lemmas 11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8); the present version adds Lemma
-11.8 (`ISP.lem_runblock`, relative to the Aleman–Bergman canonical-system unicellularity input
-`stmt_AB25_unicellular`, with its Hilbert–Schmidt construction, elementary symmetric function decay, and `L²`
-Volterra operator proved without Aleman–Bergman) and Theorem 11.7 / Theorem F directly from
-`stmt_AB25_unicellular` (see §1). Below, [10] is the
+11.2, Lemmas 11.3–11.6, and Theorem 11.7 / Theorem F relative to Lemma 11.8); version 6 (Zenodo
+10.5281/zenodo.25445101) added Lemma 11.8 (`ISP.lem_runblock`, relative to the Aleman–Bergman canonical-system
+unicellularity input `stmt_AB25_unicellular`, with its Hilbert–Schmidt construction, elementary symmetric function
+decay, and `L²` Volterra operator proved without Aleman–Bergman) and Theorem 11.7 / Theorem F directly from
+`stmt_AB25_unicellular`; the present version adds three inline examples: the example after Proposition 5.6
+(`Lat(A ⊕ cA)`), Example 5.8 (iv) (iterates), and the example after Theorem 8.4 (`diag(α, β) ⊕ A`) (see §1).
+Below, [10] is the
 preprint Claude
 (Anthropic), "A counterexample to the invariant subspace problem on ℓ²", Hexagon 2612.00240 (reference [11] in
 version 3 of the paper, [10] in version 2 and [7] in version 1). The Lean project is the folder `lean/`; paths
@@ -114,19 +116,31 @@ below are relative to `lean/`.
     `ISP.runblock_volterra` proved without [10] or Aleman–Bergman); and Theorem 11.7 / Theorem F in full
     relative to `stmt_AB25_unicellular` (or `stmt_runblock`) and `stmt_A5_dual_exists`. Together with the earlier
     items, all six main theorems (Theorems A–F) and every numbered theorem, lemma, proposition, and corollary of
-    version 3 are formalized (omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4).
-- **Not formalized:** the facts that the paper takes from [10] (the description of the construction and
-  (P1)–(P7) in §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the
-  Aleman–Bergman canonical-system unicellularity theorem cited in §11.1 (`stmt_AB25_unicellular`); the remarks
-  (among them Remark 4.6, products of chains under (S) alone), Example 5.8 (iv), the inline examples after
-  Proposition 5.6 (`Lat(A ⊕ cA)`) and Theorem 8.4, the discussions in §7.3 and §7.4 of version 1 (§12.3 and
-  §12.4 of version 3), and the `|L| ≤ 13` computer-search clause of Theorem 9.4. See §4.
+    version 3 are formalized (omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4);
+  - three inline examples: the example after Proposition 5.6 (`Lat(A ⊕ cA) = {L₁ ⊕ L₂ : L₁, L₂ ∈ {0, ℓ²}}`
+    for `0 < c ≠ 1`, although `A` and `cA` both have spectrum `{0}`) and Example 5.8 (iv) (the iterates
+    `1 ⊕ ({p} ⊔ C_n) ⊕ 1` and `(1 ⊕ (P₁ ⊔ C_n)) ⊔ C_{n'}` for `(P₁, T₁, c_*) ∈ 𝒦` are attainable, with the gap
+    dimensions given by Theorem 5.7), for every operator `A` with the properties `IsKBase` on a separable space
+    and for the operator of the construction under (Q) when it is transitive; and the example after Theorem 8.4
+    (new in version 2: for nonzero `α ≠ β`, `diag(α, β) ⊕ A` realizes the three-element antichain with gaps
+    `(1, 1, ∞)`), for every transitive quasinilpotent operator `A` on an infinite-dimensional Hilbert space and
+    for the operator of the construction under (S) and (Q) when it is transitive.
+- **Not formalized:** the facts that the paper takes from [10] (the description of the construction and (P1)–(P7) in
+  §2.3, and the transitivity of the operators of the construction, [10, Theorem 1.1]); the Aleman–Bergman
+  canonical-system unicellularity theorem cited in §11.1 (`stmt_AB25_unicellular`); the remarks (among them Remark 4.6,
+  products of chains under (S) alone), the discussions in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3), the
+  unnumbered paragraph at the end of §8 showing that, for `L = O(P)`, admissibility is condition (ii) of Theorem 8.4,
+  the inline example in §9 of version 3 after the definition of doubling-generated assignments (`N_5`, `L_7` and the
+  lattices of Proposition 5.2 as doublings), the `|L| ≤ 13` computer-search clause of Theorem 9.4, and the last
+  statements of Example 9.6 (`H_2` is not congruence normal; it is the smallest case and the only one with `14`
+  elements). See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
   (`audit/AxiomsISP.lean`). There is no `sorry`, no `axiom` and no `native_decide`.
 - **No extra axiom** is used. Apart from the results for the operators of the construction of [10] (§3,
   Theorems A and B, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3, Lemmas 7.5–7.6, Theorem 7.5
-  (v3: 7.7), Theorem D sufficiency, Proposition 8.5, Theorem 10.1 sufficiency, Theorem 11.1, Corollary 11.2, and
-  Theorem 11.7 / Theorem F sufficiency) and the two results that take the Aleman–Bergman unicellularity input
+  (v3: 7.7), Theorem D sufficiency, the example after Theorem 8.4, Proposition 8.5, Theorem 10.1 sufficiency,
+  Theorem 11.1, Corollary 11.2, and Theorem 11.7 / Theorem F sufficiency) and the two results that take the
+  Aleman–Bergman unicellularity input
   `stmt_AB25_unicellular` as a named premise (Lemma 11.8 and Theorem 11.7 / Theorem F sufficiency), the proofs of
   the formalized results, in the paper as here, do not use [10] or Aleman–Bergman.
   Proposition 4.3 and Theorem 6.2 are criteria; the paper applies them to operators built from the
@@ -178,13 +192,15 @@ Theorem 7.5 (v3: 7.7) and Proposition 8.5 in `ISP/Spec19.lean` (with `opL7`, `ph
 `ISP/Spec22.lean` (with `DualTVProps`, `TVDualBase`, `stmt_tv_dual_supply`, `stmt_A5_dual_exists`, `ChainTypeLt`,
 `ell2ProjOn`, `stmt_runblock`, `blockAsC`, `barRatioConst`, `WFBaseData`, `WFBaseData.op`, `WFBaseData.GoodBase`,
 `WFBaseData.GoodFin`, `rankOneCLM`), §11.1 of version 3 in `ISP/Spec23.lean` (with `cumMass`, `singInterval`,
-`runH`, `runTheta`, `runThetaVal`, `runMeas`, `runKSpace`, `IsVolterraOp`, `stmt_AB25_unicellular`),
-and the necessity results of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
+`runH`, `runTheta`, `runThetaVal`, `runMeas`, `runKSpace`, `IsVolterraOp`, `stmt_AB25_unicellular`), the three
+inline examples in `ISP/SpecEx.lean` (with `diagSumOp`, `antichainFam`, `AntichainProps`, `LatDisjointProps`,
+`iterBigA`, `iterBigB`), and the necessity results of §8 of version 2 in `ISP/Spec7.lean` (with `latIcc`, `latSup`,
 `IsDimOneCover`, `IsOneCover`, `IsInfCover`, `IsCoverChain`, `IsMkInterval`, `IsDownsetIso`, `HasDim`, and the
 parts `stmt_thm_nec_a`, `stmt_thm_nec_b` of Theorem 8.1, which organize its proof). Proofs are theorems `ISP.X :
 stmt_X.{u}` (every universe; `stmt_thmA_first`, `stmt_thmA_second`, `stmt_thmB`, `stmt_thmD_nec` and those of
-`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec23.lean` except `stmt_realizesCountable_adjoint` and
-`stmt_wf_Aprime`, which are about `ℓ²` or in `Type`, have no universe parameter).
+`ISP/Spec10.lean`, `ISP/Spec13.lean`, …, `ISP/Spec23.lean` and `ISP/SpecEx.lean` except
+`stmt_realizesCountable_adjoint` and `stmt_wf_Aprime`, which are about `ℓ²` or in `Type`, have no universe
+parameter).
 The paper letters its main theorems A, B, C in order (`\Alph` counter);
 the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of Theorem C (constraints).
 
@@ -288,6 +304,12 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
 | Lemma 11.8 in full (compact quasinilpotent run block; new in version 3): for every nonempty countable well-ordered `(α, <)` and positive `κ`, `ρ`, existence of `0 < m_γ ≤ κ_γ`, angles `θ_γ`, and compact quasinilpotent `𝔚` on `ℓ²(α)` satisfying `(W1)`–`(W3)`, from `stmt_AB25_unicellular` | — | `stmt_AB25_unicellular → stmt_runblock` | `ISP.lem_runblock` | `ISP/RunBlock*.lean`, `ISP/Main7.lean` | v3: Lemma 11.8 |
 | Theorem 11.7 / Theorem F, full equivalence (new in version 3), directly from `stmt_AB25_unicellular` and `stmt_tv_dual_supply` | — | `stmt_AB25_unicellular → stmt_tv_dual_supply → stmt_thm_wfiff` | `ISP.thm_wfiff_of_AB25_dual` | `ISP/Main7.lean` | v3: Theorem 11.7 / Theorem F |
 | Theorem 11.7 / Theorem F, full equivalence (new in version 3), directly from `stmt_AB25_unicellular` and `stmt_A5_dual_exists` | — | `stmt_AB25_unicellular → stmt_A5_dual_exists → stmt_thm_wfiff` | `ISP.thm_wfiff_of_AB25` | `ISP/Main7.lean` | v3: Theorem 11.7 / Theorem F |
+| The example after Proposition 5.6, general form: for `A` with the properties `IsKBase` on a separable space and `0 < c ≠ 1`, `Lat(A ⊕ cA) = {L₁ ⊕ L₂ : L₁, L₂ ∈ {0, H}}`, and `A`, `cA` both have spectrum `{0}` | 657–659 | `stmt_ex_lat_disjoint` | `ISP.ex_lat_disjoint` | `ISP/ExDisj.lean` | example after Proposition 5.6 |
+| The example after Proposition 5.6 for the operator of data satisfying (P1)–(P4), (S) and (Q), if it is transitive | 657–659 | `stmt_ex_lat_disjoint_construction` | `ISP.ex_lat_disjoint_construction` | `ISP/ExDisj.lean`, `ISP/ExMain.lean` | example after Proposition 5.6 |
+| Example 5.8 (iv), general form: the iterates `1 ⊕ ({p} ⊔ C_n) ⊕ 1` (`n ≥ 1`) and, for every `(P₁, T₁, c_*) ∈ 𝒦`, `(1 ⊕ (P₁ ⊔ C_n)) ⊔ C_{n'}` (`n, n' ≥ 1`) are attainable, with the gap dimensions given by Theorem 5.7 | 686 | `stmt_ex_K_iter` | `ISP.ex_K_iter` | `ISP/ExIter.lean`, `ISP/ExMain.lean` | Example 5.8 |
+| Example 5.8 (iv) for the operator of data satisfying (P1)–(P4), (S) and (Q), if it is transitive | 686 | `stmt_ex_K_iter_construction` | `ISP.ex_K_iter_construction` | `ISP/ExIter.lean`, `ISP/ExMain.lean` | Example 5.8 |
+| The example after Theorem 8.4 (new in version 2; version 3, l.1357–1359), general form: for `A` transitive and quasinilpotent on an infinite-dimensional Hilbert space and nonzero `α ≠ β`, `diag(α, β) ⊕ A` realizes the three-element antichain with gaps `(1, 1, ∞)` | — | `stmt_ex_antichain` | `ISP.ex_antichain` | `ISP/ExAnti.lean` | example after Theorem 8.4 |
+| The example after Theorem 8.4 (new in version 2): if `A` is built under (S) and (Q) (data satisfying (P1)–(P4), (S) and (Q), with `A` transitive) and `α ≠ β` are nonzero, then `diag(α, β) ⊕ A` realizes the three-element antichain with gaps `(1, 1, ∞)` | — | `stmt_ex_antichain_construction` | `ISP.ex_antichain_construction` | `ISP/ExMain.lean` | example after Theorem 8.4 |
 
 ## 3. Encoding choices
 - Hilbert spaces are complex inner product spaces with `CompleteSpace` (for the finite-dimensional
@@ -487,28 +509,40 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   `I_γ`. `IsVolterraOp m V` characterizes `(𝒱 u)(t) = -∫_0^t sin(θ(t) - θ(r)) u(r) dr` on `𝒦`, and
   `stmt_AB25_unicellular` states that `Lat 𝒱` is a chain (the canonical-system unicellularity input cited from
   Aleman–Bergman).
+- In the three inline examples formalized here (`ISP/SpecEx.lean`): `A ⊕ cA` is `blockOp A 0 ((c : ℂ) • A)` on `H ⊕ H`
+  and `L₁ ⊕ L₂` is `prodSub L₁ L₂`; `diag(α, β) ⊕ A` is `diagSumOp α β A = blockOp (α • 1) 0 (blockOp (β • 1) 0 A)` on
+  `ℂ ⊕ (ℂ ⊕ H)`, the three-element antichain is `Unit ⊕ (Unit ⊕ Unit)` with the disjoint-sum order, and its summands `ℂ
+  ⊕ 0 ⊕ 0`, `0 ⊕ ℂ ⊕ 0`, `0 ⊕ 0 ⊕ H` are `antichainFam` (built with `sumFam`). In Example 5.8 (iv), `1 ⊕ ({p} ⊔ C_n) ⊕
+  1` is `WithTop (WithBot (Unit ⊕ Fin n))` and `(1 ⊕ (P₁ ⊔ C_n)) ⊔ C_{n'}` is `WithBot (P₁ ⊕ Fin n) ⊕ Fin n'` for `(P₁,
+  T₁, c_*) ∈ 𝒦` (`InK A t`, `P₁ = t.P`); attainability is `AttainsWithGaps` with the gap dimensions of Theorem 5.7
+  (`iterBigA`, `iterBigB`: infinite-dimensional exactly at the points of `C_n`, `C_{n'}` and at the chain points of
+  `P₁`). Each example is stated in a general form (for `IsKBase` operators on a separable space; for the antichain, for
+  transitive quasinilpotent operators on an infinite-dimensional space) and for the operator of the construction.
 
 ## 4. Not formalized
 - The facts that the paper takes from [10]: the description of the construction and (P1)–(P7) in §2.3, and the
   transitivity of the operators of the construction ([10, Theorem 1.1]). The results for these operators (§3,
   Theorems A and B, Theorem 4.4, Corollary 4.5, §5.3, Proposition 5.1, Lemma 6.5, Theorem 6.7, Lemmas 7.1–7.3,
-  Lemmas 7.5–7.6, Theorem 7.5 (v3: 7.7), Theorem D, Proposition 8.5, Theorem 10.1 sufficiency, Theorem 11.1,
-  Corollary 11.2, and Theorem 11.7 / Theorem F sufficiency) are formalized relative to these facts as named
+  Lemmas 7.5–7.6, Theorem 7.5 (v3: 7.7), Theorem D, the example after Theorem 8.4, Proposition 8.5, Theorem
+  10.1 sufficiency, Theorem 11.1, Corollary 11.2, and Theorem 11.7 / Theorem F sufficiency) are formalized
+  relative to these facts as named
   premises (packaged as `stmt_A5_exists` for Theorem D, Theorem 10.1 sufficiency and the finite-`δ⁻¹(1)` case of
   Theorem 11.1, and as `stmt_A5_dual_exists` when `(S^*_v)` dual test vectors are also used).
 - The canonical-system unicellularity theorem cited from Aleman–Bergman (reference `[1]` in version 3) in §11.1:
   Lemma 11.8 (`ISP.lem_runblock`) and Theorem 11.7 / Theorem F (`ISP.thm_wfiff_of_AB25_dual`,
   `ISP.thm_wfiff_of_AB25`) are formalized relative to `stmt_AB25_unicellular` as a named premise.
-- Example 5.8 (iv) (iterates), the example after Proposition 5.6 (`Lat(A ⊕ cA)`, l.657–659; a case of Theorem 5.7
-  for `C₁ ⊔ C₁`), and the discussions of the operators of [10] in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of
-  version 3).
+- The discussions of the operators of [10] in §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3).
 - The remarks (among them Remark 4.6).
-- In version 2: only the inline example after Theorem 8.4 (`diag(α, β) ⊕ A`, three-element antichain without
-  quasinilpotence); every numbered/lettered theorem, lemma, proposition and corollary of version 2 is formalized.
-- In version 3: the `|L| ≤ 13` computer-search clause of Theorem 9.4 (and the minimality remark in Example 9.6),
-  the inline example after Theorem 8.4, and the external canonical-system unicellularity input from
-  Aleman–Bergman (`stmt_AB25_unicellular`). Every main theorem (A–F) and every numbered theorem, lemma,
-  proposition, and corollary of version 3 is formalized.
+- In version 2: the remarks and the unnumbered paragraph at the end of §8 showing that, for `L = O(P)`, admissibility is
+  condition (ii) of Theorem 8.4; every numbered/lettered theorem, lemma, proposition and corollary of version 2, and its
+  inline example after Theorem 8.4, are formalized.
+- In version 3: the `|L| ≤ 13` computer-search clause of Theorem 9.4, the last statements of Example 9.6 (`H_2` is not
+  congruence normal; it is the smallest case and the only one with `14` elements), the inline example in §9 of version 3
+  after the definition of doubling-generated assignments (`N_5`, `L_7` and the lattices of Proposition 5.2 as
+  doublings), and the external canonical-system unicellularity input from Aleman–Bergman (`stmt_AB25_unicellular`).
+  Every main theorem (A–F), every numbered theorem, lemma, proposition, and corollary of version 3 (apart from the last
+  statements of Example 9.6), and three of its inline examples (the example after Proposition 5.6, Example 5.8 (iv) and
+  the example after Theorem 8.4) are formalized.
 - The §2.1 conventions are used inside the proofs only as far as needed (for example the interval
   isomorphism `[M, N] ≅ Lat` of the gap compression is used in one direction).
 
@@ -702,6 +736,18 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   maximal nest in `𝒦` (using strong continuity and connectedness of gap intervals `(a, b) = I_γ`), deduce
   `Lat 𝒱^* = {𝒦_s}` from `stmt_AB25_unicellular`, and conjugate `-𝒱^*|_{𝒦_L}` to `𝔚` via the orthonormal basis
   `φ_γ = m_γ^{-1/2} 1_{I_γ}` of `𝒦_L`.
+- The three inline examples formalized here (`ISP/ExDisj.lean`, `ExIter.lean`, `ExAnti.lean`, assembled in
+  `ISP/ExMain.lean`). `Lat(A ⊕ cA)`: for `0 < a < b`, Proposition 5.6 with `T₁ = aA` (`‖(aA)^k‖ = a^k ‖A^k‖`, `N = 0`,
+  `C = 1`, `c_* = a`), scale `b` and `n = 1`, transported from `𝒥₁(bA)` to `bA` on `H` as in Proposition 8.5
+  (`PropL7Proof.unpack1`), splits every closed invariant subspace of `aA ⊕ bA`; `(a, b) = (1, c)` for `c > 1`, and `(a,
+  b) = (c, 1)` with the summands swapped for `c < 1`; the spectra are `{0}` by quasinilpotence and the nonemptiness of
+  the spectrum. Example 5.8 (iv): Theorem 5.7 for `kTop (kBot (kUnion A kOne 1 n) y) x` and `kUnion A (kBot (kUnion A t
+  (c_* + 1) n) y) (c_* + 2) n'`, with the vectors of (K3) given by Theorem 5.7 (every triple of `𝒦` lives on a separable
+  space). The example after Theorem 8.4: for `x = (w, s, z)` in a closed invariant subspace `M` of `T = diag(α, β) ⊕ A`,
+  `(α^N (α − β))⁻¹ (T^{N+1} x − β T^N x) = (w, 0, (α^N (α − β))⁻¹ (A^{N+1} z − β A^N z)) → (w, 0, 0)` by Gelfand's
+  formula (`‖A^N‖ ≤ (|α|/2)^N` eventually), so `M` splits along `ℂ ⊕ (ℂ ⊕ H)`, and likewise for `β ⊕ A` along `ℂ ⊕ H`; a
+  general lemma (`ExAnti.realizes_sumFam_gen`) turns the splitting into the realization of the disjoint union `Unit ⊕
+  (Unit ⊕ Unit)`.
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `ISP`). The verification
@@ -709,7 +755,7 @@ the Lean names `stmt_thmD`, `thmD`, `thmD_fin` follow the LaTeX label `thmD` of 
   build directory, with Lean 4 v4.35.0, the lakefile's options and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that verification.
 - **Axioms:** `audit/AxiomsISP.lean` (e.g. `lake env lean audit/AxiomsISP.lean`) prints the axioms of the
-  ninety-eight theorems and checks, by `example`, that each proves its statement, in every universe.
-- **Audits:** independent reviews compared every statement with the paper (all ninety-eight faithful; the
+  one hundred and four theorems and checks, by `example`, that each proves its statement, in every universe.
+- **Audits:** independent reviews compared every statement with the paper (all one hundred and four faithful; the
   encoding notes are in §3) and checked every proof, the composition of the final theorems and their
   axioms (no problem found); their corrections to this documentation are applied.
