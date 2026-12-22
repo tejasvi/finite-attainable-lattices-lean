@@ -1,4 +1,4 @@
-import ISP.Main8
+import ISP.Main9
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -104,6 +104,34 @@ import ISP.Main8
 #print axioms ISP.ex_K_iter_construction
 #print axioms ISP.ex_antichain
 #print axioms ISP.ex_antichain_construction
+#print axioms ISP.ex9_N5
+#print axioms ISP.ex9_L7
+#print axioms ISP.ex9_addtop
+#print axioms ISP.ex9_H2_day
+#print axioms ISP.ex9_H2_not_doubling
+#print axioms ISP.genpos_TinvH
+#print axioms ISP.lem_genposeq
+#print axioms ISP.fw71
+#print axioms ISP.lem_codim
+#print axioms ISP.lem_genpos_a
+#print axioms ISP.strong_lim
+#print axioms ISP.adm_iff_three
+#print axioms ISP.gap_functor
+#print axioms ISP.gap_lattice
+#print axioms ISP.gap_iii_ii
+#print axioms ISP.gap_ii_iii
+#print axioms ISP.thm_gap_ii_iff_iii
+#print axioms ISP.thm_gap_ii_iff_iii3
+#print axioms ISP.gap_doubling
+#print axioms ISP.gap_cong_translate
+#print axioms ISP.doub_kernel
+#print axioms ISP.gapcases_simple
+#print axioms ISP.gapcases_a
+#print axioms ISP.gapcases_b
+#print axioms ISP.gapcases_c
+#print axioms ISP.ex_H2_gap
+#print axioms ISP.ex_sixteen
+#print axioms ISP.gap_chain
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -209,3 +237,31 @@ example : ISP.stmt_ex_K_iter := ISP.ex_K_iter
 example : ISP.stmt_ex_K_iter_construction := ISP.ex_K_iter_construction
 example : ISP.stmt_ex_antichain := ISP.ex_antichain
 example : ISP.stmt_ex_antichain_construction := ISP.ex_antichain_construction
+example : ISP.stmt_ex9_N5 := ISP.ex9_N5
+example : ISP.stmt_ex9_L7 := ISP.ex9_L7
+example : ISP.stmt_ex9_addtop := ISP.ex9_addtop
+example : ISP.stmt_ex9_H2_day := ISP.ex9_H2_day
+example : ISP.stmt_ex9_H2_not_doubling := ISP.ex9_H2_not_doubling
+example : ISP.stmt_genpos_TinvH := ISP.genpos_TinvH
+example : ISP.stmt_lem_genposeq := ISP.lem_genposeq
+example : ISP.stmt_fw71 := ISP.fw71
+example : ISP.stmt_lem_codim := ISP.lem_codim
+example : ISP.stmt_lem_genpos_a := ISP.lem_genpos_a
+example : ISP.stmt_strong_lim := ISP.strong_lim
+example : ISP.stmt_adm_iff_three := ISP.adm_iff_three
+example : ISP.stmt_gap_functor := ISP.gap_functor
+example : ISP.stmt_gap_lattice := ISP.gap_lattice
+example : ISP.stmt_gap_iii_ii := ISP.gap_iii_ii
+example : ISP.stmt_gap_ii_iii := ISP.gap_ii_iii
+example : ISP.stmt_thm_gap_ii_iff_iii := ISP.thm_gap_ii_iff_iii
+example : ISP.stmt_thm_gap_ii_iff_iii3 := ISP.thm_gap_ii_iff_iii3
+example : ISP.stmt_gap_doubling := ISP.gap_doubling
+example : ISP.stmt_gap_cong_translate := ISP.gap_cong_translate
+example : ISP.stmt_doub_kernel := ISP.doub_kernel
+example : ISP.stmt_gapcases_simple := ISP.gapcases_simple
+example : ISP.stmt_gapcases_a := ISP.gapcases_a
+example : ISP.stmt_gapcases_b := ISP.gapcases_b
+example : ISP.stmt_gapcases_c := ISP.gapcases_c
+example : ISP.stmt_ex_H2_gap := ISP.ex_H2_gap
+example : ISP.stmt_ex_sixteen := ISP.ex_sixteen
+example : ISP.stmt_gap_chain := ISP.gap_chain

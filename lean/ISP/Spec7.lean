@@ -191,8 +191,8 @@ def stmt_cor_nec_qn : Prop :=
 `dim(x' ⊖ x) = 1` and eigenvalue `λ`. If `y ∈ Lat T`, `x ≤ y` and `x' ≰ y`, then `[x, x' ∨ y] ≅ [x, y] × 2`
 via `w ↦ w` and `w ↦ w ∨ x'`, and no one-dimensional gap of `[x, y]` has eigenvalue `λ`; dually for
 `z ≤ x'` with `z ≰ x`. Consequently, all gaps in an interval of `Lat T` isomorphic to `M_k`, `k ≥ 3`, are
-infinite-dimensional, and if `T` is quasinilpotent, no member of `Lat T` has two distinct one-dimensional
-gaps above it or below it. -/
+infinite-dimensional, and if `T` is quasinilpotent, no member of `Lat T` has two distinct upper covers with
+one-dimensional gaps, and none has two distinct lower covers with one-dimensional gaps. -/
 def stmt_thmE : Prop :=
   ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H),
     (Lat T).Finite →
