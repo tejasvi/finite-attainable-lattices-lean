@@ -6,9 +6,10 @@ import ISP.GapChainB
 * `gapIso_of_maps_cov`: an isomorphism `(L, δ) ≅ L(M; k, κ)` from inverse maps `f : L → M × ℕ`, `g : M → ℕ → L` that
   carry the order of `L` to `gapLE`, with `δ` compared to `gapAssign` on covers only.
 * `lowerSet_covBy`: a cover `S ⋖ T` of down-sets of a finite poset adds one point (a minimal point of `T ∖ S`).
-* `fOf lab S = (S ∖ Ξ, |S ∩ Ξ| − α(S ∖ Ξ))` and `gOf lab hc m i = m ∪ Ξ_{α(m) + i}` are inverse (`gOf_fOf`,
-  `fOf_gOf`); `S ≤ T` iff `S ∖ Ξ ≤ T ∖ Ξ` and `|S ∩ Ξ| ≤ |T ∩ Ξ|`, which is `gapLE` (`le_iff`); on a cover adding `p`,
-  the label of `p` is `1` iff `S ∖ Ξ = T ∖ Ξ` (`label_cov`).
+* `fOf lab S = (S ∖ Ξ, |S ∩ Ξ| − α(S ∖ Ξ))` and `gOf lab hc m i = m ∪ Ξ_{min(α(m) + i, bnum(m))}` (equal to
+  `m ∪ Ξ_{α(m) + i}` for `i ≤ k(m)`) are inverse (`gOf_fOf`, `fOf_gOf`); `S ≤ T` iff `S ∖ Ξ ≤ T ∖ Ξ` and
+  `|S ∩ Ξ| ≤ |T ∩ Ξ|`, which is `gapLE` (`le_iff`); on a cover adding `p`, the label of `p` is `1` iff `S ∖ Ξ = T ∖ Ξ`
+  (`label_cov`).
 * `gap_chain : stmt_gap_chain`.
 -/
 
