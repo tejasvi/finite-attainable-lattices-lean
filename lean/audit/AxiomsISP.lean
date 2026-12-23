@@ -1,4 +1,4 @@
-import ISP.Main11
+import ISP.Main12
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -149,7 +149,30 @@ import ISP.Main11
 #print axioms ISP.gapcases_b2_real
 #print axioms ISP.gapcases_c_real
 #print axioms ISP.thm_gap_i_ii
-universe w
+#print axioms ISP.thm_gap_i_ii_four
+#print axioms ISP.thmFin
+#print axioms ISP.thmDist_of_inf
+#print axioms ISP.thm_functor_all
+#print axioms ISP.thm_functor_all_lat
+#print axioms ISP.genpos_exists
+#print axioms ISP.thmB_v4
+#print axioms ISP.thm_gap_iii_i_all
+#print axioms ISP.thm_gap_iii_i_dist_all
+#print axioms ISP.gapcases_a_all
+#print axioms ISP.gapcases_b_all
+#print axioms ISP.gapcases_b2_all
+#print axioms ISP.gapcases_c_all
+#print axioms ISP.ex_H2_all
+#print axioms ISP.ex_sixteen_all
+#print axioms ISP.genpos_exists_dist
+#print axioms ISP.thmDist_all
+#print axioms ISP.finite_lattice_realized
+#print axioms ISP.finite_chain_realized
+#print axioms ISP.prod_chains_realized
+#print axioms ISP.exists_transitive_quasinilpotent
+#print axioms ISP.exists_isTransitive_quasinilpotent
+#print axioms ISP.functor_lattice_realized
+universe u v w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
 example : ISP.stmt_prop_matrices.{w} := ISP.prop_matrices.{w}
@@ -299,3 +322,61 @@ example : ISP.stmt_thm_functor_gap_b.{w} → ISP.stmt_thm_functor_gap.{w} := ISP
 example : ISP.stmt_gapcases_b2_real := ISP.gapcases_b2_real
 example : ISP.stmt_gapcases_c_real := ISP.gapcases_c_real
 example : ISP.stmt_thm_gap_i_ii := ISP.thm_gap_i_ii
+example (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] (δ : L → L → Bool) (h : ISP.GapRealizable L δ) :
+    ISP.IsAdmissible L δ := ISP.thm_gap_i_ii_four L δ h
+example : ISP.stmt_thmFin := ISP.thmFin
+example : ISP.stmt_thmDist_of_inf := ISP.thmDist_of_inf
+example : ISP.stmt_thm_functor_all.{u, v, w} := ISP.thm_functor_all
+example : ISP.stmt_thm_functor_all_lat.{u, v, w} := ISP.thm_functor_all_lat
+example : ISP.stmt_genpos_exists := ISP.genpos_exists
+example : ISP.stmt_thm_gap_iii_i := ISP.thm_gap_iii_i_all
+example : ISP.stmt_thm_gap_iii_i_dist := ISP.thm_gap_iii_i_dist_all
+example : ISP.GapRealizable ISP.N5 ISP.n5Assign := ISP.gapcases_a_all
+example : ISP.GapRealizable ISP.Lat6 ISP.lat6Both := ISP.gapcases_b_all
+example : ISP.GapRealizable ISP.Lat6 ISP.lat6One := ISP.gapcases_b2_all
+example : ISP.GapRealizable ISP.M3x ISP.m3xAssign := ISP.gapcases_c_all
+example : ISP.stmt_genpos_exists_dist := ISP.genpos_exists_dist
+example : ISP.stmt_thmDist := ISP.thmDist_all
+
+/-! The theorems below are not of the form `stmt_X`; their statements are repeated here. -/
+
+namespace ISP
+
+example (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] (δ : L → L → Bool) :
+    GapRealizable L δ ↔ IsAdmissible3 L δ := thmB_v4 L δ
+example (instL : Lattice (GapLat gapH2)) (hL : IsGapLat gapH2 instL) :
+    @GapRealizable (GapLat gapH2) instL gapAssign := ex_H2_all instL hL
+example (instL : Lattice (GapLat gap16)) (hL : IsGapLat gap16 instL) :
+    @GapRealizable (GapLat gap16) instL gapAssign := ex_sixteen_all instL hL
+example (L : Type) [Lattice L] [BoundedOrder L] [Fintype L] (h : (⊥ : L) ≠ ⊤) :
+    ∃ (T : ell2 →L[ℂ] ell2) (e : L ≃o ↥(Lat T)), spectralRadius ℂ T = 0 ∧
+      ∀ a b : L, a ⋖ b → ¬ FiniteDimensional ℂ ↥((e b : Submodule ℂ ell2) ⊓ (e a : Submodule ℂ ell2)ᗮ) :=
+  finite_lattice_realized L h
+example (L : Type) [LinearOrder L] [BoundedOrder L] [Fintype L] [Nontrivial L] :
+    ∃ (T : ell2 →L[ℂ] ell2) (e : L ≃o ↥(Lat T)), spectralRadius ℂ T = 0 ∧
+      ∀ a b : L, a ⋖ b → ¬ FiniteDimensional ℂ ↥((e b : Submodule ℂ ell2) ⊓ (e a : Submodule ℂ ell2)ᗮ) :=
+  finite_chain_realized L
+example (ι : Type) [Fintype ι] [DecidableEq ι] (C : ι → Type) [∀ i, LinearOrder (C i)]
+    [∀ i, BoundedOrder (C i)] [∀ i, Fintype (C i)] [Nontrivial (∀ i, C i)] :
+    ∃ (T : ell2 →L[ℂ] ell2) (e : (∀ i, C i) ≃o ↥(Lat T)), spectralRadius ℂ T = 0 ∧
+      ∀ a b : ∀ i, C i, a ⋖ b →
+        ¬ FiniteDimensional ℂ ↥((e b : Submodule ℂ ell2) ⊓ (e a : Submodule ℂ ell2)ᗮ) := prod_chains_realized ι C
+example :
+    ∃ T : lp (fun _ : ℕ => ℂ) 2 →L[ℂ] lp (fun _ : ℕ => ℂ) 2, spectralRadius ℂ T = 0 ∧
+      ∀ K : Submodule ℂ (lp (fun _ : ℕ => ℂ) 2), IsClosed (K : Set (lp (fun _ : ℕ => ℂ) 2)) →
+        (∀ x ∈ K, T x ∈ K) → K = ⊥ ∨ K = ⊤ := exists_transitive_quasinilpotent
+example : ∃ T : ell2 →L[ℂ] ell2, spectralRadius ℂ T = 0 ∧ IsTransitive T := exists_isTransitive_quasinilpotent
+example (M : Type) [Lattice M] [BoundedOrder M] [Fintype M] (hM : (⊥ : M) ≠ ⊤)
+    (F : ModFunctor.{v} M) (h0 : Subsingleton (F.obj ⊥)) (hz : ∀ m, IsNilpotent (F.z m)) :
+    ∃ (R : Type) (_ : NormedAddCommGroup R) (_ : InnerProductSpace ℂ R) (_ : CompleteSpace R) (S : R →L[ℂ] R),
+      TopologicalSpace.SeparableSpace R ∧ spectralRadius ℂ S = 0 ∧
+      ∃ φ : ↥(Lat S) ≃ FunLat F,
+        (∀ L L' : ↥(Lat S), L ≤ L' ↔ funLatLE F (φ L) (φ L')) ∧
+        (∀ L L' : ↥(Lat S), L ≤ L' →
+          ((φ L).1 = (φ L').1 → HasDim (L'.val ⊓ L.valᗮ)
+            ((Module.finrank ℂ ↥(φ L').2.val - Module.finrank ℂ ↥(φ L).2.val : ℕ) : ℕ∞)) ∧
+          ((φ L).1 ≠ (φ L').1 → HasDim (L'.val ⊓ L.valᗮ) ⊤)) ∧
+        ∀ L L' : ↥(Lat S), IsCoverIn S L.val L'.val → (φ L).1 = (φ L').1 → HasDim (L'.val ⊓ L.valᗮ) 1 :=
+  functor_lattice_realized M hM F h0 hz
+
+end ISP

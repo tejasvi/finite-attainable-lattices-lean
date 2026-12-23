@@ -11,8 +11,8 @@ and for the second assignment in (b)".
 
 These are the cases whose gap data have a lattice `M` that is not distributive (`M = N₅` for the second assignment of
 (b), `M = M₃` for (c)), so they follow from Theorem 9.1 (iii) ⇒ (i) for general gap data (`stmt_thm_gap_iii_i`,
-`ISP/SpecFunctor.lean`). They are stated relative to the named premise `stmt_genpos_exists` of the record (the input
-from Lemma 9.7, which uses the construction of [LG26], `ISP/SpecFunctor.lean`).
+`ISP/SpecFunctor.lean`). They are stated with the hypothesis `stmt_genpos_exists` (the input from Lemma 9.7,
+`ISP/SpecFunctor.lean`), which is proved in `ISP/GenPosExists.lean`.
 
 * `stmt_gapcases_b2_real` (**Corollary 9.2(b)**, second assignment): the lattice `Lat6` of two incomparable two-element
   chains with only the middle gap `d ⊖ c` one-dimensional and the other gaps infinite-dimensional (`lat6One`).
