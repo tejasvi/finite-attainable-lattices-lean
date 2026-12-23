@@ -1,4 +1,4 @@
-import ISP.Main10
+import ISP.Main11
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -144,6 +144,11 @@ import ISP.Main10
 #print axioms ISP.prop_nonqn_vee
 #print axioms ISP.prop_nonqn_suff
 #print axioms ISP.thm_allcountable_nec
+#print axioms ISP.thm_functor_gap_b
+#print axioms ISP.thm_functor_gap_of_b
+#print axioms ISP.gapcases_b2_real
+#print axioms ISP.gapcases_c_real
+#print axioms ISP.thm_gap_i_ii
 universe w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -289,3 +294,8 @@ example : ISP.stmt_prop_nonqn_nec := ISP.prop_nonqn_nec
 example : ISP.stmt_prop_nonqn_vee := ISP.prop_nonqn_vee
 example : ISP.stmt_A5_exists → ISP.stmt_prop_nonqn_suff := ISP.prop_nonqn_suff
 example : ISP.stmt_thm_allcountable_nec := ISP.thm_allcountable_nec
+example : ISP.stmt_thm_functor_gap_b := ISP.thm_functor_gap_b
+example : ISP.stmt_thm_functor_gap_b.{w} → ISP.stmt_thm_functor_gap.{w} := ISP.thm_functor_gap_of_b.{w}
+example : ISP.stmt_gapcases_b2_real := ISP.gapcases_b2_real
+example : ISP.stmt_gapcases_c_real := ISP.gapcases_c_real
+example : ISP.stmt_thm_gap_i_ii := ISP.thm_gap_i_ii
