@@ -1,4 +1,4 @@
-import ISP.Main13
+import ISP.Main14
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -188,6 +188,42 @@ import ISP.Main13
 #print axioms ISP.operator_exists
 #print axioms ISP.ex_K_all
 #print axioms ISP.ex_K_iter_all
+#print axioms ISP.allC_realizes
+#print axioms ISP.allC
+#print axioms ISP.allC_finite
+#print axioms ISP.allC_omega
+#print axioms ISP.allC_omegaOp
+#print axioms ISP.allC_top
+#print axioms ISP.runBlock_wellOrdered
+#print axioms ISP.allC_wellOrdered
+#print axioms ISP.allC_of_runBlock
+#print axioms ISP.AllC.runBlock_finite
+#print axioms ISP.AllC.runBlock_omega
+#print axioms ISP.AllC.runBlock_dual
+#print axioms ISP.AB25_chain_imp
+#print axioms ISP.lem_runblock_chain
+#print axioms ISP.allC_of_AB25
+#print axioms ISP.chain_one_compact
+#print axioms ISP.chain_one_of_AB25
+#print axioms ISP.runBlock_every
+#print axioms ISP.runBlock_strong
+#print axioms ISP.allC_full
+#print axioms ISP.chain_one_compact_all
+#print axioms ISP.lem_runblock_all
+#print axioms ISP.lem_runblock_decay
+#print axioms ISP.runBlock_chain_all
+#print axioms ISP.thm_wfiff_all
+#print axioms ISP.thm_wfiff_realizes_all
+#print axioms ISP.runblock_all
+#print axioms ISP.decay_exists
+#print axioms ISP.hetero_exists
+#print axioms ISP.ex_nonqn_square
+#print axioms ISP.ex_nonqn_V
+#print axioms ISP.kbase_exists
+#print axioms ISP.genpos_sum
+#print axioms ISP.restriction_real
+#print axioms ISP.doub_cover
+#print axioms ISP.gap_cover
 universe u v w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -370,6 +406,43 @@ example : ISP.stmt_AB25_unicellular → ISP.stmt_thm_wfiff_realizes := ISP.thm_w
 example : ISP.stmt_operator := ISP.operator_exists
 example : ISP.stmt_ex_K_all := ISP.ex_K_all
 example : ISP.stmt_ex_K_iter_all := ISP.ex_K_iter_all
+
+example : ISP.stmt_allC_realizes := ISP.allC_realizes
+example : ISP.stmt_allC := ISP.allC
+example : ISP.stmt_allC_finite := ISP.allC_finite
+example : ISP.stmt_allC_omega := ISP.allC_omega
+example : ISP.stmt_allC_omegaOp := ISP.allC_omegaOp
+example : ISP.stmt_allC_top := ISP.allC_top
+example : ISP.stmt_runBlock_wellOrdered := ISP.runBlock_wellOrdered
+example : ISP.stmt_allC_wellOrdered := ISP.allC_wellOrdered
+example : ISP.stmt_allC_of_runBlock := ISP.allC_of_runBlock
+example : ISP.stmt_runBlock_finite := ISP.AllC.runBlock_finite
+example : ISP.stmt_runBlock_omega := ISP.AllC.runBlock_omega
+example : ISP.stmt_runBlock_dual := ISP.AllC.runBlock_dual
+example : ISP.stmt_AB25_chain_imp := ISP.AB25_chain_imp
+example : ISP.stmt_lem_runblock_chain := ISP.lem_runblock_chain
+example : ISP.stmt_allC_of_AB25 := ISP.allC_of_AB25
+example : ISP.stmt_chain_one_compact := ISP.chain_one_compact
+example : ISP.stmt_chain_one_of_AB25 := ISP.chain_one_of_AB25
+example : ISP.stmt_runBlock_every := ISP.runBlock_every
+example : ISP.stmt_runBlock_strong := ISP.runBlock_strong
+example : ISP.stmt_allC_full := ISP.allC_full
+example : ISP.stmt_chain_one_compact_all := ISP.chain_one_compact_all
+example : ISP.stmt_lem_runblock_all := ISP.lem_runblock_all
+example : ISP.stmt_lem_runblock_decay := ISP.lem_runblock_decay
+example : ISP.stmt_runBlock_chain := ISP.runBlock_chain_all
+example : ISP.stmt_thm_wfiff := ISP.thm_wfiff_all
+example : ISP.stmt_thm_wfiff_realizes := ISP.thm_wfiff_realizes_all
+example : ISP.stmt_runblock := ISP.runblock_all
+example : ISP.stmt_decay_exists := ISP.decay_exists
+example : ISP.stmt_hetero_exists := ISP.hetero_exists
+example : ISP.stmt_ex_nonqn_square := ISP.ex_nonqn_square
+example : ISP.stmt_ex_nonqn_V := ISP.ex_nonqn_V
+example : ISP.stmt_kbase_exists := ISP.kbase_exists
+example : ISP.stmt_genpos_sum := ISP.genpos_sum
+example : ISP.stmt_restriction_real := ISP.restriction_real
+example : ISP.stmt_doub_cover := ISP.doub_cover
+example : ISP.stmt_gap_cover := ISP.gap_cover
 
 /-! The theorems below are not of the form `stmt_X`; their statements are repeated here. -/
 

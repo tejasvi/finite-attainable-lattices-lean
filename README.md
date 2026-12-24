@@ -2,41 +2,50 @@
 
 **License:** Apache-2.0 (see `LICENSE`).
 
-**Changes from version 11** (Zenodo 10.5281/zenodo.25581908). Like versions 8 to 11, this version accompanies version 4
+**Changes from version 12** (Zenodo 10.5281/zenodo.25586880). Like versions 8 to 12, this version accompanies version 4
 of the paper (Zenodo 10.5281/zenodo.25511091; `main.tex` sha256
-`112336d563a9a2aa82fcf937486aac4e912ed09793e299cae04078d6e2e50aa6`). The statements `stmt_A5_exists` and
-`stmt_A5_dual_exists`, which collect what the proofs of this record take from the construction of [10], were named
-premises in earlier versions and are now theorems (`ISP.A5_exists`, `ISP.A5_dual_exists`; files
-`lean/ISP/A5A.lean`–`A5F.lean`). The construction itself is that of [10]; the form used in the proof is the one-block
-case of the argument of Liu and Guo. The operator is constructed by the proof given here; the text of [10] is not
-verified, and it is not claimed that every admissible choice of the parameters gives an operator without nontrivial
-closed invariant subspaces. `PROOF_A5.md` is a readable account of this proof, with a table of the Lean names. Hence the
-following no longer depend on a premise (file `lean/ISP/A5Use.lean`): the sufficiency in Theorem 8.4 with its last
-sentence (a quasinilpotent operator on `ℓ²` that realizes `P` with `dim H_p = δ(p)`; `ISP.thmDist_suff_all`),
-Proposition 8.5(ii) of version 4 (`ISP.prop_nonqn_suff_all`), and, from version 3, Theorem 10.1 (countable posets with
-finite principal ideals; `ISP.thm_countable_all`), Theorem 11.1 (`ISP.thm_wellfounded_all`) and Corollary 11.2
-(`ISP.cor_omega2_all`). Theorem 11.7 of version 3 depends only on the unicellularity theorem of Aleman and Bergman
-(`stmt_AB25_unicellular`), the one named premise that remains. Moreover, there is one transitive quasinilpotent operator
-`A` on `ℓ²` with `‖A‖ ≤ 1` for which Lemma 3.4, Theorem 4.4, Corollary 4.5, Propositions 5.1 and 5.6, Theorem 5.7, the
-second lattice of Example 5.8 (iv), the examples on `A ⊕ cA` and `diag(α, β) ⊕ A`, the example of Lemma 6.5, Theorem 6.7
-in the form of Theorem B of versions 1–3 (the pentagon; for some `x₁` and `U` as in Lemma 6.3, without the sentences on
-similarity), Theorem 7.7 (7.5 in version 2) and Proposition 8.5 of versions 2 and 3 hold (`ISP.operator_exists`), and
-Example 5.8 (i), (iii) and the first lattice of (iv) (`ISP.ex_K_all`, `ISP.ex_K_iter_all`) are proved without premises
-(file `lean/ISP/A5Use2.lean`). It is not stated that the operator of [10] is such an operator.
+`112336d563a9a2aa82fcf937486aac4e912ed09793e299cae04078d6e2e50aa6`). **Theorem C of version 4** (Theorem 10.1) is now
+formalized in full and without a premise (`ISP.allC_full`): for every countable poset `P` and `δ : P → {1, ∞}`, there
+are a quasinilpotent operator `T` on `ℓ²` and a lattice isomorphism `S ↦ M_S` of `𝒪(P)` onto `Lat T` with `dim (M_{S ∪
+{p}} ⊖ M_S) = δ(p)` iff `δ⁻¹(1)` is a chain and either `P` is infinite or `δ⁻¹(∞) ≠ ∅`; and then `T` can be chosen to
+realize `P` with `dim H_p = δ(p)`. Before, only the necessity was formalized for every countable poset. Theorem F and
+Theorem 11.7 of version 3 are special cases (`ISP.thm_wfiff_all`, `ISP.thm_wfiff_realizes_all`) and no longer depend on
+a premise. The proof uses, for the chain of the one-dimensional gaps, an operator with small entries above the diagonal
+whose closed invariant subspaces are given by the down-sets of the chain; such an operator is constructed here for every
+countable chain (`ISP.runBlock_every`). This construction is elementary and does not use canonical systems.
+`PROOF_RUNBLOCK.md` is a readable account of the construction and the proof used here. Barría and Davidson (1984)
+constructed unicellular operators whose lattices are the ordinal sums `α + X + β*`, where `α` and `β` are countable
+ordinals and `X` is one of the few chains then known to be attained. That every countable chain is attained in this way
+by a compact quasinilpotent operator, without the bounds on the entries, is contained in a claim of the preprint of Z.
+He cited in the paper. That preprint has not been refereed; for the chain of the rational numbers it also gives a matrix
+of the form (W1) of Lemma 10.2. If all gaps are infinite-dimensional, the realizations are also contained in a theorem
+of Yuan and Ren (Hexagon 2612.04896, Theorem 4); Liu, Guo and Deng realize the same lattices by operators that are not
+quasinilpotent. The argument of this construction also proves Lemma 10.2 of version 4 and Lemma 11.8 of version 3, as
+stated in the paper (in one statement for every countable chain: the masses, the angles, compactness, quasinilpotence,
+(W1), (W2) for every convex set, and (W3) with prescribed `ρ_n`; `ISP.lem_runblock_all`, `ISP.lem_runblock_decay`). The
+paper proves Lemma 10.2 by the unicellularity of the operator `𝒱`, which the paper derives from results of Aleman and
+Bergman and the Krein–de Branges formula; that `𝒱` is unicellular is not proved here.
 
-**Correction.** Theorem 11.7 of version 3 says that some quasinilpotent operator *realizes* `P` with `dim H_p = δ(p)`;
-the statement `stmt_thm_wfiff` has a lattice isomorphism with these gap dimensions instead, which is the form of Theorem
-F. Versions 5 to 11 of this record called it Theorem 11.7 in full. This was wrong from version 5 on: the sufficiency in
-`stmt_thm_wfiff` states less than the sufficiency in Theorem 11.7. (Docstrings in `ISP/Spec22.lean`, `Main6.lean`,
-`Main7.lean` and `WFThmFRealizes.lean`, which are unchanged, still name it "Theorem 11.7 / Theorem F".) The full wording
-is now a theorem as well (`stmt_thm_wfiff_realizes`, `ISP.thm_wfiff_realizes_of_unicellular`), relative to
-`stmt_AB25_unicellular` only. No Lean statement or proof of the earlier versions was wrong.
+**No result of this record depends on a named premise:** every result with a named premise is also proved without it.
+The statement `stmt_AB25_unicellular` on the operator `𝒱` was the last one; earlier versions called it the
+unicellularity theorem of Aleman and Bergman, which is less exact than the wording above. It is not proved, but it is
+only a hypothesis of forms that are kept next to the theorems without it. Also new are, from version 4: a transitive
+operator with prescribed decay of its powers (Lemma 7.1, first sentence); Theorem 7.7 as an existence statement; the
+example after Proposition 8.5; that `c_1A ⊕ ⋯ ⊕ c_nA` is in general position (Lemma 9.7(a)); the realizations of the
+assignments of Corollary 9.2(a), of the first one in (b), and of Examples 9.3 and 9.4 by restrictions of `A ⊕ 2A` and `A
+⊕ 2A ⊕ 3A`; and that every cover of a twisted doubling, or of `L(M; k, κ)`, that is not a new (vertical) one lies over a
+cover of `M` (Subsection 9.2) (`lean/ISP/SpecSmall4.lean`).
 
-The forms with premises are kept. The main theorems of version 4 are lettered differently (see `FORMALIZATION.md`, §1);
-below, letters refer to versions 1–3 unless version 4 is named. `lean/audit/AxiomsISP.lean` now covers one hundred and
-eighty-eight theorems, and the root `lean/ISP.lean` imports the new assembly `lean/ISP/Main13.lean`. The modules of
-version 11 in `lean/ISP/` are unchanged; comments in some of them still call the statements that are proved now
-premises.
+The table in `FORMALIZATION.md` called the form of Lemma 11.8 in versions 6 to 12 (`stmt_runblock`) "Lemma 11.8 in
+full"; this form leaves out the clause of (W2) on compressions to intervals, which follows from the rest, as §3 of that
+file said. The new statement contains it.
+
+The main theorems of version 4 are lettered differently (see `FORMALIZATION.md`, §1); below, letters refer to versions
+1–3 unless version 4 is named. `lean/audit/AxiomsISP.lean` now covers 224 theorems, and the root `lean/ISP.lean` imports
+the new assembly `lean/ISP/Main14.lean`. The modules of version 12 in `lean/ISP/` are unchanged; comments in some of
+them still call statements premises that are proved now, say that Theorem F, Theorem 11.7 or Lemma 11.8 needs
+`stmt_AB25_unicellular`, call the unicellularity of `𝒱` a theorem of Aleman and Bergman, or say of facts that are proved
+in later files that they are not proved.
 
 This folder contains a Lean 4 formalization of part of the paper above (titled "Finite attainable lattices after a
 counterexample to the invariant subspace problem" in versions 1 and 2): results whose proofs do not use [10], the
@@ -50,51 +59,56 @@ the paper takes from [10] as hypotheses on the operator (operators with these pr
 and Theorem 7.5; §8: Theorem 8.1, Corollary 8.2, Theorem 8.4 / Theorem D in full, Proposition 8.5, and Theorem E)
 together with §7.3 (dual test vectors), §9 (admissible assignments and doubling, which does not use [10]), §10
 (countable posets with finite principal ideals, plus Donoghue's theorem on weighted backward shifts), and §11
-(well-founded posets: Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6, Lemma 11.8 relative to Aleman–Bergman
-canonical-system unicellularity, and Theorem 11.7 / Theorem F) of version 3; three inline examples of the paper (the
-example after Proposition 5.6, Example 5.8 (iv), and the example after Theorem 8.4 of versions 2 and 3); the inline
-example in §9 of version 3 and the statements of its Example 9.6 that `H_2` is not congruence normal; and parts of
-Section 8 (Proposition 8.5), Section 9 (finite lattices) and Section 10 (the necessity in Theorem 10.1) of version 4,
-listed below. The present version accompanies version 4 of the paper; version 7, which was written for version 3 of the
-paper (Zenodo 10.5281/zenodo.25404283), is the one cited in version 4. Version 1 (Zenodo 10.5281/zenodo.25381451) was
-released with version 2 of the paper (Zenodo 10.5281/zenodo.25381446); version 2 (Zenodo 10.5281/zenodo.25393178) added
-§3, the last sentence of Theorem 6.7, §5.3 and the remaining results of version 1 (Corollary 3.2 and Proposition 5.6 in
-general form); version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3 of the paper) added Corollary 3.2 and
-Proposition 5.6 for the operators of the construction; version 4 (Zenodo 10.5281/zenodo.25425103) added Lemmas 7.1–7.3
-and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full equivalence of Theorem 8.4 (Theorem D),
-Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo 10.5281/zenodo.25440457) added §7.3 of version 3 (Lemmas
-7.5 and 7.6), Donoghue's theorem on weighted backward shifts, §10 of version 3 (Theorem 10.1 in full and Lemma 10.2),
-and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6, and Theorem F, the form of Theorem 11.7 with a
-lattice isomorphism, relative to Lemma 11.8); version 6 (Zenodo 10.5281/zenodo.25445101) added Lemma 11.8 (compact
-quasinilpotent run block: Hilbert–Schmidt construction, elementary symmetric function decay, `L²` Volterra operator,
-maximal nest, and unitary identification, relative to the Aleman–Bergman unicellularity input `stmt_AB25_unicellular`)
-and Theorem F directly from `stmt_AB25_unicellular`; version 7 (Zenodo 10.5281/zenodo.25509314) added three inline
-examples: the example after Proposition 5.6 (`Lat(A ⊕ cA)`), Example 5.8 (iv) (iterates), and the example after Theorem
-8.4 (`diag(α, β) ⊕ A`); version 8 (Zenodo 10.5281/zenodo.25515601), which accompanied version 4 of the paper, added,
-from Section 9 of version 4, the equivalence of (ii) and (iii) in Theorem 9.1 with the description of the gap datum, the
-facts about gap data stated before it, the lattice part of Corollary 9.2, Subsection 9.2 (apart from one remark),
-Examples 9.3 and 9.4, the display (5) and Lemmas 9.5 and 9.6, the first sentence of Lemma 9.7(a), the strong limit in
-Step 3 of the proof of Theorem 9.8 and the lattice part of the closing paragraph of Section 9, and, from version 3, the
-inline example in §9 after the definition of doubling-generated assignments and the statements of Example 9.6 that `H_2`
-is not congruence normal (the statements reworded in version 4 are covered by the existing Lean statements, see
-`FORMALIZATION.md`, §1); version 9 (Zenodo 10.5281/zenodo.25533729), which also accompanied version 4 of the paper,
-added, from version 4, Proposition 8.5 ((i) and (iii) without premises and (ii) relative to `stmt_A5_exists`), Theorem
-9.8 for the functor of a gap datum with `k(0) = 0` (part (a) and the last two sentences, for bounded `T`, with
-quasinilpotence of `T|_𝓡` when `T` is quasinilpotent), Theorem 9.1 (iii) ⇒ (i) (relative to `stmt_genpos_exists`, and,
-for gap data whose lattice is distributive, relative to `stmt_A5_exists`), the second sentence of Lemma 9.7(a)
-(existence, relative to `stmt_A5_exists`), the realization of the assignments of Corollary 9.2(a), of the first
-assignment of Corollary 9.2(b) and of Examples 9.3 and 9.4 by quasinilpotent operators, relative to `stmt_A5_exists`,
-and the necessity in Theorem 10.1 (Theorem C of version 4) for every countable poset; version 10 (Zenodo
-10.5281/zenodo.25563011), which also accompanied version 4 of the paper, added part (b) of Theorem 9.8 for the functor
-of a gap datum with `k(0) = 0`, in generator form, the realization of the second assignment of Corollary 9.2(b) and of
-the assignment of Corollary 9.2(c) by quasinilpotent operators, relative to `stmt_genpos_exists`, and Theorem 9.1 (i) ⇒
-(ii), without premises; version 11 (Zenodo 10.5281/zenodo.25581908), which also accompanied version 4 of the paper,
-proved `stmt_genpos_exists` (`ISP.genpos_exists`) and with it, without premises, Theorem 9.1, Theorem B of version 4 as
-a single statement, the realizations of Corollary 9.2 and of Examples 9.3 and 9.4, the second sentence of Lemma 9.7(a),
-the equivalence of (i) and (ii) in Theorem 8.4, and that every finite lattice with at least two elements is isomorphic
-to `Lat T` for a quasinilpotent operator `T` on `ℓ²`, and added Theorem 9.8 for every functor and the deduction in the
-last paragraph of Section 9; for the present version see "Changes from version 11" above. Numbers refer to version 1
-(Zenodo 10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement of version 1 is
+(well-founded posets: Theorem 11.1, Corollary 11.2, Lemmas 11.3–11.6, Lemma 11.8, and Theorem 11.7 / Theorem F) of
+version 3; three inline examples of the paper (the example after Proposition 5.6, Example 5.8 (iv), and the example
+after Theorem 8.4 of versions 2 and 3); the inline example in §9 of version 3 and the statements of its Example 9.6 that
+`H_2` is not congruence normal; and parts of Section 8 (Proposition 8.5), Section 9 (finite lattices) and Section 10
+(countable posets) of version 4, listed below. The present version accompanies version 4 of the paper; version 7, which
+was written for version 3 of the paper (Zenodo 10.5281/zenodo.25404283), is the one cited in version 4. Version 1
+(Zenodo 10.5281/zenodo.25381451) was released with version 2 of the paper (Zenodo 10.5281/zenodo.25381446); version 2
+(Zenodo 10.5281/zenodo.25393178) added §3, the last sentence of Theorem 6.7, §5.3 and the remaining results of version 1
+(Corollary 3.2 and Proposition 5.6 in general form); version 3 (Zenodo 10.5281/zenodo.25404282, released with version 3
+of the paper) added Corollary 3.2 and Proposition 5.6 for the operators of the construction; version 4 (Zenodo
+10.5281/zenodo.25425103) added Lemmas 7.1–7.3 and Theorem 7.5 (v3: Theorem 7.7) of §7, the sufficiency part and full
+equivalence of Theorem 8.4 (Theorem D), Proposition 8.5 (`L_7`), and §9 of version 3; version 5 (Zenodo
+10.5281/zenodo.25440457) added §7.3 of version 3 (Lemmas 7.5 and 7.6), Donoghue's theorem on weighted backward shifts,
+§10 of version 3 (Theorem 10.1 in full and Lemma 10.2), and §11 of version 3 (Theorem 11.1, Corollary 11.2, Lemmas
+11.3–11.6, and Theorem F, the form of Theorem 11.7 with a lattice isomorphism, relative to Lemma 11.8); version 6
+(Zenodo 10.5281/zenodo.25445101) added Lemma 11.8 (compact quasinilpotent run block: Hilbert–Schmidt construction,
+elementary symmetric function decay, `L²` Volterra operator, maximal nest, and unitary identification, relative to the
+Aleman–Bergman unicellularity input `stmt_AB25_unicellular`) and Theorem F directly from `stmt_AB25_unicellular`;
+version 7 (Zenodo 10.5281/zenodo.25509314) added three inline examples: the example after Proposition 5.6 (`Lat(A ⊕
+cA)`), Example 5.8 (iv) (iterates), and the example after Theorem 8.4 (`diag(α, β) ⊕ A`); version 8 (Zenodo
+10.5281/zenodo.25515601), which accompanied version 4 of the paper, added, from Section 9 of version 4, the equivalence
+of (ii) and (iii) in Theorem 9.1 with the description of the gap datum, the facts about gap data stated before it, the
+lattice part of Corollary 9.2, Subsection 9.2 (apart from one remark), Examples 9.3 and 9.4, the display (5) and Lemmas
+9.5 and 9.6, the first sentence of Lemma 9.7(a), the strong limit in Step 3 of the proof of Theorem 9.8 and the lattice
+part of the closing paragraph of Section 9, and, from version 3, the inline example in §9 after the definition of
+doubling-generated assignments and the statements of Example 9.6 that `H_2` is not congruence normal (the statements
+reworded in version 4 are covered by the existing Lean statements, see `FORMALIZATION.md`, §1); version 9 (Zenodo
+10.5281/zenodo.25533729), which also accompanied version 4 of the paper, added, from version 4, Proposition 8.5 ((i) and
+(iii) without premises and (ii) relative to `stmt_A5_exists`), Theorem 9.8 for the functor of a gap datum with `k(0) =
+0` (part (a) and the last two sentences, for bounded `T`, with quasinilpotence of `T|_𝓡` when `T` is quasinilpotent),
+Theorem 9.1 (iii) ⇒ (i) (relative to `stmt_genpos_exists`, and, for gap data whose lattice is distributive, relative to
+`stmt_A5_exists`), the second sentence of Lemma 9.7(a) (existence, relative to `stmt_A5_exists`), the realization of the
+assignments of Corollary 9.2(a), of the first assignment of Corollary 9.2(b) and of Examples 9.3 and 9.4 by
+quasinilpotent operators, relative to `stmt_A5_exists`, and the necessity in Theorem 10.1 (Theorem C of version 4) for
+every countable poset; version 10 (Zenodo 10.5281/zenodo.25563011), which also accompanied version 4 of the paper, added
+part (b) of Theorem 9.8 for the functor of a gap datum with `k(0) = 0`, in generator form, the realization of the second
+assignment of Corollary 9.2(b) and of the assignment of Corollary 9.2(c) by quasinilpotent operators, relative to
+`stmt_genpos_exists`, and Theorem 9.1 (i) ⇒ (ii), without premises; version 11 (Zenodo 10.5281/zenodo.25581908), which
+also accompanied version 4 of the paper, proved `stmt_genpos_exists` (`ISP.genpos_exists`) and with it, without
+premises, Theorem 9.1, Theorem B of version 4 as a single statement, the realizations of Corollary 9.2 and of Examples
+9.3 and 9.4, the second sentence of Lemma 9.7(a), the equivalence of (i) and (ii) in Theorem 8.4, and that every finite
+lattice with at least two elements is isomorphic to `Lat T` for a quasinilpotent operator `T` on `ℓ²`, and added Theorem
+9.8 for every functor and the deduction in the last paragraph of Section 9; version 12 (Zenodo 10.5281/zenodo.25586880),
+which also accompanied version 4 of the paper, proved `stmt_A5_exists` and `stmt_A5_dual_exists` (`ISP.A5_exists`,
+`ISP.A5_dual_exists`) and with them, without premises, the sufficiency in Theorem 8.4 with its last sentence,
+Proposition 8.5(ii) of version 4, and Theorems 10.1 and 11.1 and Corollary 11.2 of version 3; it added
+`ISP.operator_exists` and Theorem 11.7 of version 3 in its full wording, relative to `stmt_AB25_unicellular`, and
+corrected the description of `stmt_thm_wfiff`, which versions 5 to 11 had wrongly called Theorem 11.7 in full (it is
+Theorem F); for the present version see "Changes from version 12" above. Numbers refer to version 1 (Zenodo
+10.5281/zenodo.25136334) unless stated otherwise; in versions 2 and 3 every formalized statement of version 1 is
 unchanged and keeps its number, except Propositions 7.1, 7.2, which are numbered 9.1, 9.2 in version 2 and 12.1, 12.2 in
 version 3 (Lemmas 7.1–7.3 and the §8 results new in version 2 keep their numbers in version 3); results of version 4 are
 cited with "version 4". The formalized results are:
@@ -150,11 +164,9 @@ cited with "version 4". The formalized results are:
   `δ⁻¹(1)` a chain of order type `< ω · 2` and either `P` infinite or `δ⁻¹(∞) ≠ ∅`, plus all-`∞` realizations for
   nonempty well-founded and co-well-founded countable posets — without Aleman–Bergman), **Corollary 11.2** (every `{1,
   ∞}` gap pattern on the chain `ω + 2 = 𝒪(ω + 1)`), **Lemma 11.8** (compact quasinilpotent run block `𝔚` with
-  `(W1)`–`(W3)`, relative to `stmt_AB25_unicellular`, with `(W1)`, compactness, quasinilpotence, `(W3)`, and the `L²`
-  Volterra operator and its adjoint proved without Aleman–Bergman), and **Theorem 11.7 / Theorem F** in full for
-  well-founded and co-well-founded countable posets relative to `stmt_AB25_unicellular` only
-  (`ISP.thm_wfiff_of_unicellular` in the form of Theorem F, `ISP.thm_wfiff_realizes_of_unicellular` in the wording of
-  Theorem 11.7);
+  `(W1)`–`(W3)`; `ISP.lem_runblock_decay`), and **Theorem 11.7 / Theorem F** in full for well-founded and
+  co-well-founded countable posets (`ISP.thm_wfiff_all` in the form of Theorem F, `ISP.thm_wfiff_realizes_all` in the
+  wording of Theorem 11.7), all without a premise;
 - three inline examples: the example after Proposition 5.6 (`Lat(A ⊕ cA) = {L₁ ⊕ L₂ : L₁, L₂ ∈ {0, ℓ²}}` for
   `0 < c ≠ 1`, although `A` and `cA` both have spectrum `{0}`) and Example 5.8 (iv) (the iterates
   `1 ⊕ ({p} ⊔ C_n) ⊕ 1` and `(1 ⊕ (P₁ ⊔ C_n)) ⊔ C_{n'}` are attainable), for every operator `A` with the
@@ -169,13 +181,12 @@ cited with "version 4". The formalized results are:
   {1, ∞}`): (i), without premises: if a bounded operator on `ℓ²` has a lattice isomorphism of `𝒪(P)` onto `Lat T` with
   gap dimensions `δ`, then `δ⁻¹(∞) ≠ ∅` and every cover-connected component of `δ⁻¹(1)` is a chain (this condition is
   also sufficient by Corollary 1.2 of T. S. Tomar, "Operators with finitely many invariant subspaces" (Zenodo
-  10.5281/zenodo.25516295) and the paragraph after it; the conclusion for this proposition is not formalized; Corollary
-  1.2 and the first sentence of that paragraph are formalized in version 4 of the Lean record of that paper (Zenodo
-  10.5281/zenodo.25582346; `FinInv.cor_posets_suff`, `FinInv.gap_sets`)); (ii), without premises
-  (`ISP.prop_nonqn_suff_all`): if `δ⁻¹(∞) ≠ ∅` and `δ⁻¹(1) ∩ K` is a chain for every connected component `K` of `P`, a
-  bounded operator on `ℓ²` realizes `P` with `dim H_p = δ(p)`; (iii), without premises: `V = {a < p, a < q}` with gaps
-  `(∞; 1, 1)`, and likewise `V^op`, is attained by a bounded operator on `ℓ²` iff some transitive operator on `ℓ²` has
-  at least two points in its spectrum (neither side is asserted);
+  10.5281/zenodo.25516295) and the paragraph after it; this is not formalized here; the equivalence is
+  `FinInv.nonqn_iff` in version 5 of the Lean record of that paper (Zenodo 10.5281/zenodo.25592516)); (ii), without
+  premises (`ISP.prop_nonqn_suff_all`): if `δ⁻¹(∞) ≠ ∅` and `δ⁻¹(1) ∩ K` is a chain for every connected component `K` of
+  `P`, a bounded operator on `ℓ²` realizes `P` with `dim H_p = δ(p)`; (iii), without premises: `V = {a < p, a < q}` with
+  gaps `(∞; 1, 1)`, and likewise `V^op`, is attained by a bounded operator on `ℓ²` iff some transitive operator on `ℓ²`
+  has at least two points in its spectrum (neither side is asserted);
 - from Section 9 of version 4 (finite lattices, no use of [10]): **Theorem 9.1**, (ii) ⇔ (iii) (an assignment of `1` or
   `∞` to the covers of a finite lattice is admissible iff it is isomorphic to `L(M; k, κ)` for a gap datum `(M; k, κ)`),
   with the description of the datum and in both forms of admissibility (the three conditions of version 4,
@@ -183,17 +194,17 @@ cited with "version 4". The formalized results are:
   (i) ⇒ (ii), without premises (an assignment realized by a quasinilpotent operator on `ℓ²` is admissible; contained in
   Theorem 8.1 and Corollary 8.2(a)), and (iii) ⇒ (i), also without premises, see below; the facts about gap data stated
   before it, and that `L(M; k, κ)` is a lattice; Corollary 9.2 (the lattice part: the data and lattices of its proof);
-  Subsection 9.2 (gap data with `k ≤ 1` are twisted doublings; congruences generated by vertical covers; not its remark
-  that the other covers of an iterated doubling lie over covers of `M`); Examples 9.3 (`H_2`) and 9.4 (`16` elements),
-  whose assignments are not obtained by iterating Day's doublings, and doublings and twisted doublings, respectively;
-  the display (5) and Lemmas 9.5 and 9.6, for every bounded operator `T` under the other hypotheses of §9.4 (more
-  general than the paper, which assumes `T` quasinilpotent), with the theorem of Fillmore and Williams that an operator
-  range of finite codimension is closed; the first sentence of Lemma 9.7(a) (general position of a quasinilpotent
-  realization of a finite poset with infinite-dimensional gaps); the strong limit in Step 3 of the proof of Theorem 9.8,
-  for every bounded operator between Hilbert spaces; and the lattice part of the closing paragraph of Section 9 (for a
-  finite poset `P` whose `1`-labelled points form a chain `Ξ ≠ P`, `𝒪(P)` with its gap assignment is `L(𝒪(P ∖ Ξ); k,
-  κ)`, with the down-sets described as in the paper) and the deduction there of the equivalence of (i) and (ii) in
-  Theorem 8.4 for every `δ` from Theorem 8.4 for `δ ≡ ∞`;
+  Subsection 9.2 (gap data with `k ≤ 1` are twisted doublings; congruences generated by vertical covers; covers that are
+  not new or vertical lie over covers of `M`); Examples 9.3 (`H_2`) and 9.4 (`16` elements), whose assignments are not
+  obtained by iterating Day's doublings, and doublings and twisted doublings, respectively; the display (5) and Lemmas
+  9.5 and 9.6, for every bounded operator `T` under the other hypotheses of §9.4 (more general than the paper, which
+  assumes `T` quasinilpotent), with the theorem of Fillmore and Williams that an operator range of finite codimension is
+  closed; the first sentence of Lemma 9.7(a) (general position of a quasinilpotent realization of a finite poset with
+  infinite-dimensional gaps); the strong limit in Step 3 of the proof of Theorem 9.8, for every bounded operator between
+  Hilbert spaces; and the lattice part of the closing paragraph of Section 9 (for a finite poset `P` whose `1`-labelled
+  points form a chain `Ξ ≠ P`, `𝒪(P)` with its gap assignment is `L(𝒪(P ∖ Ξ); k, κ)`, with the down-sets described as in
+  the paper) and the deduction there of the equivalence of (i) and (ii) in Theorem 8.4 for every `δ` from Theorem 8.4
+  for `δ ≡ ∞`;
 - from Section 9 of version 4 (realizing functors): **Theorem 9.8** in full, for every functor `F : M → Mod` with `F(0)
   = 0` and without premises (`stmt_thm_functor_all_lat`): for `T` in general position for an isomorphism `m ↦ H_m` of
   `M` onto `Lat T` with only infinite-dimensional gaps, and for `r ≥ 1` with `z^r F(m) = 0` for all `m`, there is a
@@ -242,46 +253,51 @@ cited with "version 4". The formalized results are:
   1–3 (the pentagon; for some `x₁` and `U` as in Lemma 6.3, without the sentences on similarity), Theorem 7.7 (7.5 in
   version 2) and Proposition 8.5 of versions 2 and 3 hold (`ISP.operator_exists`), and Example 5.8 (i), (iii) and the
   first lattice of (iv) (`ISP.ex_K_all`, `ISP.ex_K_iter_all`);
-- from Section 10 of version 4: the necessity in **Theorem 10.1** (Theorem C of version 4) for every countable poset `P`
-  (if a quasinilpotent operator on `ℓ²` attains `𝒪(P)` with gap dimensions `δ : P → {1, ∞}`, then `δ⁻¹(1)` is a chain
-  and either `P` is infinite or `δ⁻¹(∞) ≠ ∅`), without [10] or Aleman–Bergman.
+- from Section 10 of version 4: **Theorem 10.1** (Theorem C of version 4) in full, without a premise (`ISP.allC_full`):
+  for every countable poset `P` and `δ : P → {1, ∞}`, there are a quasinilpotent operator `T` on `ℓ²` and a lattice
+  isomorphism `S ↦ M_S` of `𝒪(P)` onto `Lat T` with `dim (M_{S ∪ {p}} ⊖ M_S) = δ(p)` iff `δ⁻¹(1)` is a chain and either
+  `P` is infinite or `δ⁻¹(∞) ≠ ∅`; and then `T` can be chosen to realize `P` with `dim H_p = δ(p)`; every countably
+  infinite chain is realized by a compact quasinilpotent operator on `ℓ²` with one-dimensional spaces `H_p`
+  (`ISP.chain_one_compact_all`); and Lemma 10.2 of version 4 and Lemma 11.8 of version 3, as stated in the paper (in one
+  statement for every countable chain: the masses, the angles, compactness, quasinilpotence, (W1), (W2) for every convex
+  set, and (W3) with prescribed `ρ_n`; `ISP.lem_runblock_all`, `ISP.lem_runblock_decay`); from Sections 7, 8 and 9 of
+  version 4 also: a transitive operator with prescribed decay of its powers (Lemma 7.1, first sentence); Theorem 7.7 as
+  an existence statement; the example after Proposition 8.5; that `c_1A ⊕ ⋯ ⊕ c_nA` is in general position (Lemma
+  9.7(a)); the realizations of the assignments of Corollary 9.2(a), of the first one in (b), and of Examples 9.3 and 9.4
+  by restrictions of `A ⊕ 2A` and `A ⊕ 2A ⊕ 3A`; and that every cover of a twisted doubling, or of `L(M; k, κ)`, that is
+  not a new (vertical) one lies over a cover of `M` (Subsection 9.2).
 
 The paper takes the description of the construction in §2.3, the facts (P1)–(P7) about it and the transitivity of its
 operators ([10, Theorem 1.1]) from [10]. What the proofs of this record use of it is stated as `stmt_A5_exists` and
 `stmt_A5_dual_exists`, which are proved here. The theorems on the operators of the construction (§3 and the results of
 §§4–8 for these operators) have these facts as hypotheses on the operator. The unicellularity of the rank-one
-canonical-system Volterra operator `𝒱` on `𝒦 ⊆ L²(0, L + 1)` in §11.1 is taken from Aleman–Bergman (reference `[1]` in
-version 3); the Lean statements that use it are formalized relative to it as a named premise (`stmt_AB25_unicellular`),
-the only one that remains. With this, all six main theorems (A–F) and every numbered theorem, lemma, proposition, and
-corollary of version 3 are formalized (omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4). Of the main
-theorems of version 4, Theorems A, D, E and F (Theorems E, A, B and C of version 3) are formalized, and Theorem C for
-countable posets in which every nonempty subset has a minimal element, or every nonempty subset has a maximal element
-(Theorem F of version 3), relative to `stmt_AB25_unicellular`, and the necessity in Theorem C for every countable poset;
-Theorem B of version 4 is formalized without premises. The input from Lemma 9.7(b) of version 4 used in Theorem 9.1
-(iii) ⇒ (i) (operators on `ℓ²` in general position for every finite lattice with at least two elements) is stated as
-`stmt_genpos_exists` and proved here (`ISP.genpos_exists`). It is the case Σ = {0}, ℋ' = 0 of Theorem 4.1 of T. S.
-Tomar, "Operators with finitely many invariant subspaces" (Zenodo 10.5281/zenodo.25516295). The construction follows Liu
-and Guo, whose work develops the construction of [10]; it starts from finite-dimensional models and does not use the
-existence of a transitive operator. The negative answer to the invariant subspace problem for `ℓ²` is a result of [10],
-and the realization of every finite lattice with at least two elements by a quasinilpotent operator on `ℓ²` is a theorem
-of Liu and Guo, also proved by Yuan and Ren (Hexagon 2612.04896, Theorem 4); neither is new here. According to their
-manuscript, Liu and Guo have formalized their theorem on finite lattices in Lean 4
-(`github.com/liushanshan999/invariant-subspace-lattices`, commit `503c8f7`, `JoinTheorem.explicit` in
-`operator-powers/JoinTheorem.lean`): every finite lattice with at least two elements is `Lat T` for a quasinilpotent
-operator `T` on `ℓ²` with infinite-dimensional gaps. As stated there, the theorem does not contain general position,
-which is part of `stmt_genpos_exists`. According to the page of the repository
+canonical-system Volterra operator `𝒱` on `𝒦 ⊆ L²(0, L + 1)`, which the paper derives from results of Aleman and Bergman
+(reference `[1]` in versions 3 and 4) and the Krein–de Branges formula, is not proved here; the forms that have it as a
+hypothesis (`stmt_AB25_unicellular`, `stmt_AB25_unicellular_chain`) are kept, and no result depends on it. With this,
+all six main theorems (A–F) and every numbered theorem, lemma, proposition, and corollary of version 3 are formalized
+(omitting only the `|L| ≤ 13` computer-search clause of Theorem 9.4). Of version 4, all six main theorems (A–F) are
+formalized; Theorems B and C of version 4, which cover every finite lattice and every countable poset, are `ISP.thmB_v4`
+and `ISP.allC_full`. The input from Lemma 9.7(b) of version 4 used in Theorem 9.1 (iii) ⇒ (i) (operators on `ℓ²` in
+general position for every finite lattice with at least two elements) is stated as `stmt_genpos_exists` and proved here
+(`ISP.genpos_exists`). It is the case Σ = {0}, ℋ' = 0 of Theorem 4.1 of T. S. Tomar, "Operators with finitely many
+invariant subspaces" (Zenodo 10.5281/zenodo.25516295). The construction follows Liu and Guo, whose work develops the
+construction of [10]; it starts from finite-dimensional models and does not use the existence of a transitive operator.
+The negative answer to the invariant subspace problem for `ℓ²` is a result of [10], and the realization of every finite
+lattice with at least two elements by a quasinilpotent operator on `ℓ²` is a theorem of Liu and Guo, also proved by Yuan
+and Ren (Hexagon 2612.04896, Theorem 4); neither is new here. According to their manuscript, Liu and Guo have formalized
+their theorem on finite lattices in Lean 4 (`github.com/liushanshan999/invariant-subspace-lattices`, commit `503c8f7`,
+`JoinTheorem.explicit` in `operator-powers/JoinTheorem.lean`): every finite lattice with at least two elements is `Lat
+T` for a quasinilpotent operator `T` on `ℓ²` with infinite-dimensional gaps. As stated there, the theorem does not
+contain general position, which is part of `stmt_genpos_exists`. According to the page of the repository
 `github.com/CoolRmal/transitive-operators`, Y. Lin has formalized in Lean 4 that there is a quasinilpotent operator on
 `ℓ²` without nontrivial closed invariant subspaces (`spectra_seqLp` for `p = 2` and the set `{0}`). We have not built
 the files of either repository, and nothing in this record uses them. Not formalized are the remarks, the discussions in
 §7.3 and §7.4 of version 1 (§12.3 and §12.4 of version 3), the unnumbered paragraph at the end of §8 showing that, for
 `L = O(P)`, admissibility is condition (ii) of Theorem 8.4, the `|L| ≤ 13` computer-search clause of Theorem 9.4 and the
 last sentence of Example 9.6 of version 3 (`H_2` is the smallest case and the only one with `14` elements), which rest
-on a computer search, and, of version 4, the example after Proposition 8.5 and the application of (iii) to the
-transitive operators with `|σ(B)| ≥ 2` claimed in recent drafts, the remark in Subsection 9.2 that the other covers of
-an iterated doubling lie over covers of `M`, the example `c_1A ⊕ ⋯ ⊕ c_nA` in Lemma 9.7(a), Lemma 9.7(b) itself, which
-is about the numbers in the recursion of Liu and Guo (its conclusion is proved for a variant of their construction, see
-above), the realizations in the closing paragraph of Section 9, and Section 10 apart from the case of Theorem C above
-and the necessity in Theorem 10.1. All theorems use only the standard axioms `propext`, `Classical.choice` and
+on a computer search, and, of version 4, the application of Proposition 8.5(iii) to the transitive operators with
+`|σ(B)| ≥ 2` claimed in recent drafts, Lemma 9.7(b) itself (see above), and Lemmas 10.3–10.5 in their printed form (the
+formal proof has its own versions). All theorems use only the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no `native_decide`. The inventory is **`FORMALIZATION.md`**.
 
 ## Layout
@@ -410,24 +426,37 @@ and the necessity in Theorem 10.1. All theorems use only the standard axioms `pr
   nontrivial closed invariant subspaces: D; the recursion with all bounds: E; the remaining conditions and the two
   theorems: F). They use the modules `lean/ISP/Base41*.lean`. `PROOF_A5.md` is a readable account of this proof, with a
   table of the Lean names. `lean/ISP/A5Use.lean`: the consequences without premises, and Theorem 11.7 of version 3 in
-  full, relative to `stmt_AB25_unicellular`. `lean/ISP/A5Use2.lean`: one operator with most of the properties that the
-  paper proves for the operator of [10] (listed above), and Example 5.8 (i), (iii) and the first lattice of (iv),
-  without premises.
+  full, relative to `stmt_AB25_unicellular` (without it: `RunElemMain.lean`). `lean/ISP/A5Use2.lean`: one operator with
+  most of the properties that the paper proves for the operator of [10] (listed above), and Example 5.8 (i), (iii) and
+  the first lattice of (iv), without premises.
+- `lean/ISP/SpecAllC.lean`, `AllCOp.lean`, `AllCQn.lean`, `AllCPath.lean`, `AllCEst.lean`, `AllCPow.lean`,
+  `AllCTv.lean`, `AllCCapA.lean`, `AllCAbs.lean`, `AllCCapB.lean`, `AllCRun.lean`, `AllCRunB.lean`, `AllCLat.lean`,
+  `AllCData.lean`, `AllCMain.lean`: Theorem 10.1 of version 4 for every countable poset from a run block of the chain
+  `δ⁻¹(1)` (statements; the operator and Lemma 10.3; Lemma 10.4; Lemma 10.5; convex sets of one-dimensional blocks, and
+  run blocks for finite chains, `ω` and duals; the lattice; the recursion; the theorems). `lean/ISP/SpecRunElem.lean`,
+  `RunElemA.lean`, `RunElemB.lean`, `RunElemMain.lean`: a run block for every countable chain, and the theorems without
+  a premise. `PROOF_RUNBLOCK.md` is a readable account of the construction and the proof used here.
+  `lean/ISP/SpecRunSin.lean`, `RunSinA.lean`, `RunSinB.lean`, `RunSinMain.lean`: Lemma 10.2 of version 4 and Lemma 11.8
+  of version 3 without a premise. `lean/ISP/SpecRunAll.lean`, `RunAllOp.lean`, `RunAllMain.lean`: the forms relative to
+  the unicellularity of `𝒱` for every countable chain. `lean/ISP/SpecSmall4.lean`, `Small4A.lean`, `Small4B.lean`: the
+  sentences of Sections 7–9 of version 4 listed above.
 - `lean/ISP/CountAllNec.lean`: the necessity in Theorem 10.1 of version 4 for every countable poset.
 - `lean/ISP/Main.lean`, `Main2.lean`, `Main3.lean`, `Main4.lean`, `Main5.lean`, `Main6.lean`, `Main7.lean`,
-  `Main8.lean`, `Main9.lean`, `Main10.lean`, `Main11.lean`, `Main12.lean`, `Main13.lean`: import all of the above
-  (`Main13` imports `Main12`, `A5Use` and `A5Use2`; `Main12` imports `Main11`, `ThmDistInfB`, `ThmFin`, `FunctorAll`,
-  `GenPosExists`, `GenPosCor` and `GenPosUse`; `Main11` imports `Main10`, `FunctorB3`, `FunctorBImp`, `FunctorIIIF` and
-  `GapNecB`; `Main10` imports `Main9`, `FunctorFinal`, `NonQnB`, `NonQnVC`, `NonQn2D` and `CountAllNec`; `Main9` imports
-  `Main8`, `Ex9Main`, `GenPosC`–`GenPosG`, `StrongLimA`, `GapMain` and `GapChainC`; `Main8` imports `Main7` and
-  `ExMain`, `Main7` imports `Main6`, …, which imports `Main`; the root `ISP.lean` imports `Main13`).
-- `lean/audit/AxiomsISP.lean`: axioms of the one hundred and eighty-eight theorems and identity checks.
+  `Main8.lean`, `Main9.lean`, `Main10.lean`, `Main11.lean`, `Main12.lean`, `Main13.lean`, `Main14.lean`: import all of
+  the above (`Main14` imports `Main13`, `AllCMain`, `RunAllMain`, `RunElemMain` and `RunSinMain` and the files on the
+  short sentences of version 4; `Main13` imports `Main12`, `A5Use` and `A5Use2`; `Main12` imports `Main11`,
+  `ThmDistInfB`, `ThmFin`, `FunctorAll`, `GenPosExists`, `GenPosCor` and `GenPosUse`; `Main11` imports `Main10`,
+  `FunctorB3`, `FunctorBImp`, `FunctorIIIF` and `GapNecB`; `Main10` imports `Main9`, `FunctorFinal`, `NonQnB`,
+  `NonQnVC`, `NonQn2D` and `CountAllNec`; `Main9` imports `Main8`, `Ex9Main`, `GenPosC`–`GenPosG`, `StrongLimA`,
+  `GapMain` and `GapChainC`; `Main8` imports `Main7` and `ExMain`, `Main7` imports `Main6`, …, which imports `Main`; the
+  root `ISP.lean` imports `Main14`).
+- `lean/audit/AxiomsISP.lean`: axioms of the 224 theorems and identity checks.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).
 - Build: `cd lean && lake exe cache get && lake build`.
 - Verify: `lake env lean audit/AxiomsISP.lean` (prints the axioms of each theorem).
-- How this release was checked: every module (the 323 modules of `lean/ISP/` and the root `lean/ISP.lean`) was compiled
+- How this release was checked: every module (the 353 modules of `lean/ISP/` and the root `lean/ISP.lean`) was compiled
   from source with `lean` in dependency order (same toolchain, options and pinned Mathlib), and `audit/AxiomsISP.lean`
   was run; `lake` itself was not run in that check.
 - Checksums: `sha256sum -c SHA256SUMS`.
