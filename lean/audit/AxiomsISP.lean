@@ -1,4 +1,4 @@
-import ISP.Main12
+import ISP.Main13
 /-! `#print axioms` for the stated results (expected: propext, Classical.choice, Quot.sound). -/
 #print axioms ISP.lem_gaps_a
 #print axioms ISP.lem_gaps_b
@@ -172,6 +172,22 @@ import ISP.Main12
 #print axioms ISP.exists_transitive_quasinilpotent
 #print axioms ISP.exists_isTransitive_quasinilpotent
 #print axioms ISP.functor_lattice_realized
+#print axioms ISP.A5_dual_exists
+#print axioms ISP.A5_exists
+#print axioms ISP.tv_supply_all
+#print axioms ISP.tv_dual_supply_all
+#print axioms ISP.thmDist_suff_all
+#print axioms ISP.prop_nonqn_suff_all
+#print axioms ISP.thm_countable_suff_all
+#print axioms ISP.thm_countable_all
+#print axioms ISP.thm_wellfounded_fin_all
+#print axioms ISP.thm_wellfounded_all
+#print axioms ISP.cor_omega2_all
+#print axioms ISP.thm_wfiff_of_unicellular
+#print axioms ISP.thm_wfiff_realizes_of_unicellular
+#print axioms ISP.operator_exists
+#print axioms ISP.ex_K_all
+#print axioms ISP.ex_K_iter_all
 universe u v w
 example : ISP.stmt_thmD.{w} := ISP.thmD.{w}
 example : ISP.stmt_thmD_fin.{w} := ISP.thmD_fin.{w}
@@ -337,6 +353,23 @@ example : ISP.GapRealizable ISP.Lat6 ISP.lat6One := ISP.gapcases_b2_all
 example : ISP.GapRealizable ISP.M3x ISP.m3xAssign := ISP.gapcases_c_all
 example : ISP.stmt_genpos_exists_dist := ISP.genpos_exists_dist
 example : ISP.stmt_thmDist := ISP.thmDist_all
+
+example : ISP.stmt_A5_dual_exists := ISP.A5_dual_exists
+example : ISP.stmt_A5_exists := ISP.A5_exists
+example : ISP.stmt_tv_supply := ISP.tv_supply_all
+example : ISP.stmt_tv_dual_supply := ISP.tv_dual_supply_all
+example : ISP.stmt_thmDist_suff := ISP.thmDist_suff_all
+example : ISP.stmt_prop_nonqn_suff := ISP.prop_nonqn_suff_all
+example : ISP.stmt_thm_countable_suff := ISP.thm_countable_suff_all
+example : ISP.stmt_thm_countable := ISP.thm_countable_all
+example : ISP.stmt_thm_wellfounded_fin := ISP.thm_wellfounded_fin_all
+example : ISP.stmt_thm_wellfounded := ISP.thm_wellfounded_all
+example : ISP.stmt_cor_omega2 := ISP.cor_omega2_all
+example : ISP.stmt_AB25_unicellular → ISP.stmt_thm_wfiff := ISP.thm_wfiff_of_unicellular
+example : ISP.stmt_AB25_unicellular → ISP.stmt_thm_wfiff_realizes := ISP.thm_wfiff_realizes_of_unicellular
+example : ISP.stmt_operator := ISP.operator_exists
+example : ISP.stmt_ex_K_all := ISP.ex_K_all
+example : ISP.stmt_ex_K_iter_all := ISP.ex_K_iter_all
 
 /-! The theorems below are not of the form `stmt_X`; their statements are repeated here. -/
 
